@@ -1,8 +1,9 @@
-import { Component, inject, signal, effect, ElementRef, ViewChild, AfterViewChecked } from '@angular/core';
+import { Component, inject, signal, effect, ElementRef, ViewChild, AfterViewChecked, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
 import { LottiePlayerComponent } from '../lottie/lottie-player.component';
+import { loadThinkingOrbs } from '../animation/anim-loader';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -13,6 +14,7 @@ interface ChatMessage {
   selector: 'app-ai-bot',
   standalone: true,
   imports: [CommonModule, FormsModule, LottiePlayerComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <!-- Floating Chat Button: dark glass pill in the nav language, flame mark, full pill on every screen size -->
     <button *ngIf="!isOpen()" (click)="toggleChat()" class="press-spring fixed bottom-24 right-6 sm:bottom-8 sm:right-8 z-[200] h-14 w-auto pl-3 pr-6 rounded-full bg-[#050508]/70 backdrop-blur-2xl border border-white/10 shadow-[0_24px_55px_rgba(0,0,0,0.55),0_0_25px_rgba(255,77,0,0.25)] flex items-center justify-center gap-3 text-white hover:border-[#FF4D00]/40 hover:shadow-[0_24px_55px_rgba(0,0,0,0.55),0_0_35px_rgba(255,77,0,0.45)]">
@@ -76,12 +78,10 @@ interface ChatMessage {
           </div>
         </ng-container>
 
-        <!-- Typing Indicator -->
+        <!-- Typing Indicator: the thinking orb in its composing state -->
         <div *ngIf="isTyping()" class="flex flex-col gap-1 items-start">
-          <div class="bg-white/[0.05] border border-white/10 px-4 py-3 rounded-3xl rounded-tl-md shadow-sm flex items-center gap-1 w-fit">
-             <div class="w-1.5 h-1.5 bg-orange-500 rounded-full animate-bounce" style="animation-delay: 0s"></div>
-             <div class="w-1.5 h-1.5 bg-orange-500 rounded-full animate-bounce" style="animation-delay: 0.15s"></div>
-             <div class="w-1.5 h-1.5 bg-orange-500 rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
+          <div class="bg-white/[0.05] border border-white/10 px-3 py-1.5 rounded-3xl rounded-tl-md shadow-sm flex items-center w-fit">
+             <thinking-orb state="composing" size="32" theme="dark" aria-label="Phoenix is typing"></thinking-orb>
           </div>
         </div>
         
@@ -144,7 +144,12 @@ export class AiBotComponent implements AfterViewChecked {
   toggleChat() {
     const wasOpen = this.isOpen();
     this.isOpen.update(v => !v);
-    if (wasOpen) this.maybeSendChatSummary();
+    if (wasOpen) {
+      this.maybeSendChatSummary();
+    } else {
+      // Opening the panel: register the thinking orb before it is needed.
+      loadThinkingOrbs();
+    }
   }
 
   // When a chat that captured the visitor's contact details closes, send the

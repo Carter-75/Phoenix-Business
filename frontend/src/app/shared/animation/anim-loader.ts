@@ -49,3 +49,36 @@ export function loadProton(): Promise<any> {
 export function loadLottie(): Promise<any> {
   return loadScript('/vendor/lottie.min.js', 'lottie');
 }
+
+let thinkingOrbsPromise: Promise<boolean> | null = null;
+
+/**
+ * Registers the <thinking-orb> custom element (vendored thinking-orbs
+ * 0.1.0, bundled to a single file). The bundle defines the element as a
+ * side effect and sets no window global, so this loader resolves with
+ * whether the element is defined. Resolves false off-browser or on a
+ * failed load, and a later call may retry.
+ */
+export function loadThinkingOrbs(): Promise<boolean> {
+  if (typeof document === 'undefined' || typeof customElements === 'undefined') {
+    return Promise.resolve(false);
+  }
+  if (customElements.get('thinking-orb')) {
+    return Promise.resolve(true);
+  }
+  if (thinkingOrbsPromise) return thinkingOrbsPromise;
+
+  thinkingOrbsPromise = new Promise<boolean>((resolve) => {
+    const script = document.createElement('script');
+    script.src = '/vendor/thinking-orbs.min.js';
+    script.async = true;
+    script.onload = () => resolve(!!customElements.get('thinking-orb'));
+    script.onerror = () => {
+      thinkingOrbsPromise = null;
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+
+  return thinkingOrbsPromise;
+}

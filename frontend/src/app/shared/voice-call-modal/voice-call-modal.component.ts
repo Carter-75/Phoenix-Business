@@ -1,11 +1,13 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, computed, OnInit, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { VoiceCallService } from '../../services/voice-call.service';
+import { loadThinkingOrbs } from '../animation/anim-loader';
 
 @Component({
   selector: 'app-voice-call-modal',
   standalone: true,
   imports: [CommonModule],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <!-- Error Toast -->
     <div *ngIf="call.errorMessage()" 
@@ -41,12 +43,9 @@ import { VoiceCallService } from '../../services/voice-call.service';
           </p>
         </div>
 
-        <!-- Visualizer Wave -->
-        <div class="h-24 flex items-center justify-center gap-1.5 my-8 relative z-10">
-          <div *ngFor="let bar of visualizerBars" 
-               class="w-1.5 rounded-full bg-gradient-to-t from-orange-600 to-orange-400 transition-all duration-150"
-               [style.height.%]="call.isSpeaking() ? (bar * randomMultiplier()) : (call.isCallActive() ? 20 + bar * 0.3 : 10)">
-          </div>
+        <!-- Voice state visual: the thinking orb, mapped to the call state -->
+        <div class="h-24 flex items-center justify-center my-8 relative z-10">
+          <thinking-orb [attr.state]="orbState()" size="96" theme="dark" [attr.aria-label]="'Voice assistant is ' + orbState()"></thinking-orb>
         </div>
 
         <!-- Live Transcript Preview -->
@@ -79,12 +78,18 @@ import { VoiceCallService } from '../../services/voice-call.service';
     </div>
   `
 })
-export class VoiceCallModalComponent {
+export class VoiceCallModalComponent implements OnInit {
   call = inject(VoiceCallService);
 
-  visualizerBars = [30, 65, 45, 80, 95, 60, 100, 75, 85, 40, 90, 55, 70, 35, 80];
+  /** The orb state for the current call state. */
+  protected readonly orbState = computed(() => {
+    if (this.call.isConnecting()) return 'connecting';
+    if (this.call.isSpeaking()) return 'responding';
+    return 'listening';
+  });
 
-  randomMultiplier(): number {
-    return 0.5 + Math.random() * 0.7;
+  ngOnInit() {
+    // Register the thinking orb before the first call opens this modal.
+    loadThinkingOrbs();
   }
 }
