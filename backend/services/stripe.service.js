@@ -1803,7 +1803,7 @@ const stripeWebhook = async (req, res) => {
                             invoiceId: invoice.id
                         });
                         if (earned) {
-                            await sendAdminSMS(`Referral reward earned: $${(earned.rewardCents / 100).toFixed(0)} for ${earned.referrerEmail || 'a referrer'} (${earned.payoutKind})`);
+                            await sendAdminSMS(`Referral reward earned: $${(earned.rewardCents / 100).toFixed(0)} for ${earned.referrerEmail || 'a referrer'} (${earned.payoutKind}: ${earned.payoutStatus || 'sent'})`);
                         }
                     } catch (err) {
                         console.error('Failed to process referral reward:', err);

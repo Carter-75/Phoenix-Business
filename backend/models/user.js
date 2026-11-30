@@ -15,6 +15,12 @@ const userSchema = new mongoose.Schema({
   termsAcceptedVersion: { type: String },
   termsAcceptedFullText: { type: String },
   stripeCustomerId: { type: String },
+  // Stripe Connect Express account used to pay this account's referral
+  // rewards to its bank. Phoenix never stores bank details; Stripe
+  // collects them in the hosted onboarding.
+  stripeConnectAccountId: { type: String, default: '' },
+  stripeConnectPayoutsEnabled: { type: Boolean, default: false },
+  stripeConnectDetailsSubmitted: { type: Boolean, default: false },
   subscriptionStatus: { type: String, default: 'none' },
   usedDiscountCodes: [{ type: String }],
   // Group buy and event announcement emails. Set true when the user

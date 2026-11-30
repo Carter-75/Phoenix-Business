@@ -92,6 +92,7 @@
   ],
   "crons": [
     { "path": "/api/cron/check-refunds", "schedule": "0 12 * * *" },
-    { "path": "/api/cron/daily-renewals", "schedule": "0 8 * * *" }
+    { "path": "/api/cron/daily-renewals", "schedule": "0 8 * * *" },
+    { "path": "/api/cron/referral-payouts", "schedule": "30 8 * * *" }
   ]
 }

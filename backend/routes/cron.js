@@ -390,4 +390,22 @@ router.get('/clean-reservations', async (req, res) => {
     }
 });
 
+/**
+ * GET /api/cron/referral-payouts
+ * Retries earned referral payouts that are waiting on bank onboarding,
+ * on funding (a top-up landing), or that failed under the attempt cap.
+ * Run daily.
+ */
+router.get('/referral-payouts', async (req, res) => {
+    try {
+        const referral = require('../services/referral.service');
+        const summary = await referral.sweepPendingPayouts();
+        console.log('[CRON] Referral payout sweep:', JSON.stringify(summary));
+        res.json({ ok: true, ...summary });
+    } catch (err) {
+        console.error('[CRON] Referral payout sweep error:', err.message);
+        res.status(500).json({ error: err.message });
+    }
+});
+
 module.exports = router;
