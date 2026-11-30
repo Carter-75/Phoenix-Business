@@ -22,7 +22,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
           <h1 class="fluid-h1 font-black uppercase tracking-tighter leading-[0.9]">
             Privacy<br><span class="text-white/20">Policy</span>
           </h1>
-          <p class="mt-8 text-white/50 font-medium tracking-wide">Last Updated: May 7, 2026</p>
+          <p class="mt-8 text-white/50 font-medium tracking-wide">Last Updated: November 29, 2026</p>
         </header>
 
         <main class="space-y-16 relative z-10">
@@ -34,6 +34,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
                 <li>• Name and contact information (email address)</li>
                 <li>• Business details (business name, project requirements)</li>
                 <li>• Payment information (processed securely via Stripe)</li>
+                <li>• If you link a bank account to receive referral payouts, your bank and identity details are collected directly by Stripe during its hosted payout setup; Phoenix never receives or stores your bank account numbers</li>
                 <li>• Communications you send to us</li>
               </ul>
             </div>
@@ -54,6 +55,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
                 <li>• To provide and maintain our services</li>
                 <li>• To send requested resources (e.g., AI Implementation Guides)</li>
                 <li>• To process payments and subscriptions</li>
+                <li>• To pay referral rewards to your linked bank account</li>
                 <li>• To communicate about project updates or technical roadmaps</li>
                 <li>• To monitor service usage and performance</li>
               </ul>
@@ -107,7 +109,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
               </a>
             </div>
             <div class="text-white/30 text-[10px] font-black uppercase tracking-widest">
-              Last Updated: May 7, 2026 • Phoenix Websites AI
+              Last Updated: November 29, 2026 • Phoenix Websites AI
             </div>
           </footer>
         </main>
