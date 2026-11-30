@@ -97,13 +97,13 @@ REFUND POLICY
 Last Updated: ${currentDate}
 
 1. General Policy
-We maintain a strict no-refund policy for all payments made due to the high-resource intensity of our initial setup and dedicated reservation of capacity.
+We maintain a strict no-refund policy for all payments made due to the high-resource intensity of our initial setup and dedicated reservation of capacity. There are two exceptions: (a) complete failure to deliver the agreed core service, and (b) the Client Communication Policy in Section 7 of this policy, under which a project archived after the 5-day warning window passes without a reply carrying the required subject word is refunded for the amounts paid, minus a startup fee equal to the lesser of $100.00 or 50% of the total amount actually paid.
 
 2. Why we don't refund
 Engineering resources are immediately allocated upon subscription, including edge-network slots and isolated LLM data pipelines.
 
 3. Setup Fees
-All initial setup and startup fees are non-refundable, subject to published exceptions for complete failure to deliver the agreed core service. Refund requests must be sent to hello@phoenixwebsites.ai with the subject line "Refund Request".
+All initial setup and startup fees are non-refundable, subject to the exceptions in Section 1 (complete failure to deliver the agreed core service, and the Client Communication Policy refund in Section 7). Refund requests must be sent to hello@phoenixwebsites.ai with the subject line "Refund Request".
 
 4. Trial Periods
 The 30-day subscription trial delays the first monthly payment. It does not waive the 12-month commitment, setup fee, or cancellation terms in the service agreement.

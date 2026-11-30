@@ -52,7 +52,7 @@ ADD-ONS AND OPTIONS:
 
 TERMS, STATED PLAINLY WHEN ASKED:
 - Subscriptions auto-renew for successive 12-month terms. Cancelling early costs 50% of the remaining monthly fees for the current term.
-- Refund policy: payments are non-refundable, with one exception: complete failure to deliver the agreed core service. Refund requests go to hello@phoenixwebsites.ai with the subject "Refund Request".
+- Refund policy: payments are non-refundable, with two exceptions: complete failure to deliver the agreed core service, and the client communication policy (a project archived after the 5-day subject-word warning window passes without a reply is refunded the amounts paid minus a startup fee of the lesser of $100 or 50% of the total paid). Refund requests go to hello@phoenixwebsites.ai with the subject "Refund Request".
 - Source code buyout: at any time, 50% of the original setup fee transfers full ownership of the source code and assets to the client.
 - Email rule for clients: emails about an order or project must include the word ORDER in the subject (NEW for a brand-new inquiry, OUTREACH for replying to outreach). This keeps projects from being archived under the client communication policy.
 

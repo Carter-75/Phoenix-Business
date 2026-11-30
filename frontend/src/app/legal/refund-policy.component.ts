@@ -16,7 +16,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
         <div class="space-y-12 text-slate-400 font-medium leading-relaxed">
           <div class="space-y-4">
             <h2 class="text-2xl font-black text-white uppercase tracking-tight">1. General Policy</h2>
-            <p>At Phoenix, we provide specialized digital infrastructure and high-performance architectural services. Due to the high-resource intensity of our initial setup and the dedicated reservation of edge-network capacity, <strong>we maintain a strict no-refund policy for all payments made, on every tier, including Tier 4 (Enterprise Custom Platform).</strong> The only exception is the rare event that Phoenix completely fails to deliver the core services agreed upon. No other circumstance creates refund eligibility.</p>
+            <p>At Phoenix, we provide specialized digital infrastructure and high-performance architectural services. Due to the high-resource intensity of our initial setup and the dedicated reservation of edge-network capacity, <strong>we maintain a strict no-refund policy for all payments made, on every tier, including Tier 4 (Enterprise Custom Platform).</strong> There are two exceptions. The first is the rare event that Phoenix completely fails to deliver the core services agreed upon. The second is the Client Communication Policy in Section 8 of this policy: if a project is archived after the 5-day warning window passes without a reply carrying the required subject word, the subscription is cancelled and a refund is issued automatically for the amounts paid, minus a startup fee equal to the lesser of $100.00 or 50% of the total amount actually paid. No other circumstance creates refund eligibility.</p>
           </div>
 
           <div class="space-y-4">
@@ -32,7 +32,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
 
           <div class="space-y-4">
             <h2 class="text-2xl font-black text-white uppercase tracking-tight">3. Setup Fees</h2>
-            <p>All initial setup and startup fees are non-refundable, subject only to the complete-failure exception described in Section 1. Refund requests under that exception must be sent to <strong>hello&#64;phoenixwebsites.ai</strong> with the subject line <code>Refund Request</code>.</p>
+            <p>All initial setup and startup fees are non-refundable, subject only to the exceptions described in Section 1. Refund requests under the complete-failure exception must be sent to <strong>hello&#64;phoenixwebsites.ai</strong> with the subject line <code>Refund Request</code>.</p>
           </div>
 
           <div class="space-y-4">
@@ -53,7 +53,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
 
           <div class="space-y-4">
             <h2 class="text-2xl font-black text-white uppercase tracking-tight">7. Delivery Timelines &amp; Late Projects</h2>
-            <p>While we strive to meet estimated delivery timelines (e.g., 2 weeks for Starter), these represent standard engineering targets and not absolute guarantees. A project running past its estimated timeline does not by itself create refund eligibility; the only refund exception is the complete failure to deliver the agreed core services, as described in Section 1.</p>
+            <p>While we strive to meet estimated delivery timelines (e.g., 2 weeks for Starter), these represent standard engineering targets and not absolute guarantees. A project running past its estimated timeline does not by itself create refund eligibility; the only refund exceptions are the ones described in Section 1 (complete failure to deliver the agreed core services, and the Client Communication Policy in Section 8).</p>
             <p>If your project substantially exceeds the agreed timeline, you may submit a written request for a project audit to <strong>hello&#64;phoenixwebsites.ai</strong> detailing the circumstances. Phoenix will review the project in good faith in accordance with Wisconsin commercial standards and work to bring it back on schedule.</p>
           </div>
 
@@ -79,7 +79,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
             </a>
           </div>
           <div class="text-white/30 text-[10px] font-black uppercase tracking-widest">
-            Last Updated: November 29, 2026 • Phoenix Websites AI
+            Last Updated: November 30, 2026 • Phoenix Websites AI
           </div>
         </footer>
       </div>
