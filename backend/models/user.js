@@ -30,6 +30,9 @@ const userSchema = new mongoose.Schema({
   signupRef: { type: String, default: '' },
   outreachFreeCode: { type: String, default: '' },
   welcomeCouponCode: { type: String },
+  // The account's personal referral code (a Coupon with ownerUserId set
+  // to this account). Minted once, on first request; see referral.service.
+  referralCouponCode: { type: String },
   resetPasswordCode: { type: String },
   resetPasswordExpires: { type: Date },
   changePasswordCode: { type: String },

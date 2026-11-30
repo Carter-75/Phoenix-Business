@@ -52,6 +52,13 @@ const couponSchema = new mongoose.Schema({
     type: String, 
     default: '' 
   },
+  // Referral codes only: the account that OWNS the code and earns the
+  // reward. Opposite of issuedToUserId: everyone EXCEPT this account
+  // may redeem it, and redemption is attributed back to this account.
+  ownerUserId: { 
+    type: String, 
+    default: '' 
+  },
   amount: { 
     type: Number, 
     required: true 
