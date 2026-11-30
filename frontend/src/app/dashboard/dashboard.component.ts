@@ -6,12 +6,13 @@ import { ApiService } from '../services/api.service';
 import { PhoenixSettingsService } from '../services/phoenix-settings.service';
 import { SkeletonComponent } from '../shared/skeleton/skeleton.component';
 import { AddonsCardComponent } from './addons-card.component';
+import { ReferralCardComponent } from './referral-card.component';
 import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, SkeletonComponent, AddonsCardComponent],
+  imports: [CommonModule, FormsModule, RouterLink, SkeletonComponent, AddonsCardComponent, ReferralCardComponent],
   template: `
     <section class="min-h-screen pt-32 sm:pt-48 pb-24 px-4 sm:px-6 relative flex flex-col items-center justify-start">
       <div class="blur-glow w-[500px] h-[500px] bg-orange-600/5 top-[-10%] right-[-10%] absolute pointer-events-none"></div>
@@ -184,6 +185,9 @@ import { environment } from '../../environments/environment';
 
           <!-- ADD TO YOUR WEBSITE (post-purchase add-ons) -->
           <app-addons-card *ngIf="api.currentUser()"></app-addons-card>
+
+          <!-- REFER A BUSINESS (personal referral code and stats) -->
+          <app-referral-card *ngIf="api.currentUser()"></app-referral-card>
 
           <!-- SITE PHOENIXES (OWNER ONLY) -->
           <div *ngIf="isOwner()" class="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm mb-12 text-left max-w-lg mx-auto">
