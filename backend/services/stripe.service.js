@@ -1790,6 +1790,25 @@ const stripeWebhook = async (req, res) => {
                 } catch (err) {
                     console.error('Failed to process invoice.payment_succeeded event:', err);
                 }
+
+                // Referral reward: the first paid invoice after the
+                // trial earns the reward for whoever referred this
+                // client. Failure-isolated; the service flips a pending
+                // referral atomically, so renewals find nothing to do.
+                if (invoice.amount_paid > 0) {
+                    try {
+                        const referralService = require('./referral.service');
+                        const earned = await referralService.earnReferralForCustomer({
+                            stripeCustomerId: invoice.customer,
+                            invoiceId: invoice.id
+                        });
+                        if (earned) {
+                            await sendAdminSMS(`Referral reward earned: $${(earned.rewardCents / 100).toFixed(0)} for ${earned.referrerEmail || 'a referrer'} (${earned.payoutKind})`);
+                        }
+                    } catch (err) {
+                        console.error('Failed to process referral reward:', err);
+                    }
+                }
             }
         } else if (event.type === 'customer.subscription.deleted') {
             const subscription = event.data.object;
