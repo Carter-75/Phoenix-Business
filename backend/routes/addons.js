@@ -63,6 +63,9 @@ async function resolveCoupon(req, rawCode) {
     if (dbCoupon.issuedToUserId && String(dbCoupon.issuedToUserId) !== String(req.user._id)) {
       return { error: 'This discount code belongs to a different account.' };
     }
+    if (dbCoupon.ownerUserId || dbCoupon.createdBy === 'referral') {
+      return { error: 'Referral codes apply to new website orders, not add-ons.' };
+    }
     return { coupon: dbCoupon };
   }
 

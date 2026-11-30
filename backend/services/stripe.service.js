@@ -180,6 +180,11 @@ const validateDiscount = async (req, res) => {
                     return res.status(400).json({ error: 'This discount code belongs to a different account.' });
                 }
             }
+            // Referral codes invert that binding: everyone except the
+            // owner may redeem one, and the owner never can.
+            if (dbCoupon.ownerUserId && user && String(dbCoupon.ownerUserId) === String(user._id)) {
+                return res.status(400).json({ error: 'You cannot use your own referral code. Share it with a friend: they save $150 and you earn $150 when they become a paying client.' });
+            }
             return res.json({ 
                 valid: true, 
                 percentage: (dbCoupon.type === 'percentage' || dbCoupon.type === 'percentage_capped' || dbCoupon.type === 'intro') ? dbCoupon.amount : 0, 
@@ -351,6 +356,19 @@ const createServiceCheckout = async (req, res) => {
             // the account they were issued to.
             if (dbCoupon && dbCoupon.issuedToUserId && String(dbCoupon.issuedToUserId) !== String(user._id)) {
                 return res.status(403).json({ error: 'This discount code belongs to a different account.' });
+            }
+
+            // Referral codes: the owner can never redeem their own code,
+            // and each referred account redeems a given code at most once
+            // (the per-customer limit is only checked at validate time,
+            // so it is re-checked here where the money moves).
+            if (dbCoupon && dbCoupon.ownerUserId) {
+                if (String(dbCoupon.ownerUserId) === String(user._id)) {
+                    return res.status(403).json({ error: 'You cannot use your own referral code.' });
+                }
+                if ((user.usedDiscountCodes || []).includes(dbCoupon.code)) {
+                    return res.status(403).json({ error: 'This referral code was already redeemed on your account.' });
+                }
             }
 
             calcResult = calculateProjectPrice(calcInput, { coupon: dbCoupon });
@@ -1227,6 +1245,38 @@ const stripeWebhook = async (req, res) => {
                         reviewToken: require('crypto').randomUUID()
                     });
                     await newContract.save();
+
+                    // Referral attribution: if this order redeemed a
+                    // referral code, record the pending referral for the
+                    // code's owner. One record per referred account, ever
+                    // (unique on referredUserId), so a second order from
+                    // the same client can never create a second reward.
+                    if (discountCode) {
+                        try {
+                            const Coupon = require('../models/Coupon');
+                            const Referral = require('../models/Referral');
+                            const refCoupon = await Coupon.findOne({ code: discountCode });
+                            if (refCoupon && refCoupon.ownerUserId && String(refCoupon.ownerUserId) !== String(user._id)) {
+                                await Referral.updateOne(
+                                    { referredUserId: String(user._id) },
+                                    {
+                                        $setOnInsert: {
+                                            referrerUserId: String(refCoupon.ownerUserId),
+                                            referredUserId: String(user._id),
+                                            code: refCoupon.code,
+                                            contractId: String(newContract._id),
+                                            status: 'pending',
+                                            rewardCents: refCoupon.amount || 15000,
+                                            createdAt: new Date()
+                                        }
+                                    },
+                                    { upsert: true }
+                                );
+                            }
+                        } catch (err) {
+                            console.error('[STRIPE] Failed to record referral:', err);
+                        }
+                    }
 
                     // --- DATA TIER: Create DataPurchase records + deliver data via email ---
                     if (isDataTier && user) {
