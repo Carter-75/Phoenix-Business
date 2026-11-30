@@ -1,6 +1,12 @@
 const express = require('express');
 const router = express.Router();
 const passport = require('passport');
+const { rateLimit } = require('express-rate-limit');
+
+// Brute-force protection on credential endpoints (added Nov 30, 2026 security pass)
+const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false, message: { message: 'Too many sign-in attempts. Please wait a few minutes and try again.' } });
+const registerLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false, message: { message: 'Too many accounts created from this connection. Please try again later.' } });
+const passwordLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-8', legacyHeaders: false, message: { message: 'Too many password requests. Please wait a few minutes and try again.' } });
 const User = require('../models/user');
 const { getDynamicPolicies, ACCOUNT_TERMS_VERSION } = require('../services/legal.service');
 const { mintAndSendWelcome } = require('../services/welcome.service');
@@ -34,7 +40,7 @@ const { SUBJECT_WORD_NOTICE, subjectWordNoticeHtml } = require('../services/poli
 const getFullLegalText = () => Object.values(getDynamicPolicies()).join('\n\n---\n\n');
 
 // @route   POST /auth/register
-router.post('/register', async (req, res) => {
+router.post('/register', registerLimiter, async (req, res) => {
   try {
     const { email, password, firstName, lastName, businessName, acceptedTerms, termsAcceptedVersion, signupRef } = req.body;
     
@@ -79,7 +85,7 @@ router.post('/register', async (req, res) => {
 });
 
 // @route   POST /auth/login
-  router.post('/login', (req, res, next) => {
+  router.post('/login', loginLimiter, (req, res, next) => {
     passport.authenticate('local', async (err, user, info) => {
       if (err) return next(err);
       if (!user) {
@@ -234,7 +240,7 @@ router.post('/accept-terms', async (req, res) => {
 
 // @route   POST /auth/forgot-password
 // @desc    Generate a 6-digit verification code and email it to the user
-router.post('/forgot-password', async (req, res) => {
+router.post('/forgot-password', passwordLimiter, async (req, res) => {
   try {
     const { email } = req.body;
     if (!email) {
@@ -308,7 +314,7 @@ router.post('/forgot-password', async (req, res) => {
 
 // @route   POST /auth/reset-password
 // @desc    Verify 6-digit code and update password
-router.post('/reset-password', async (req, res) => {
+router.post('/reset-password', passwordLimiter, async (req, res) => {
   try {
     const { email, code, newPassword } = req.body;
     if (!email || !code || !newPassword) {
@@ -357,7 +363,7 @@ router.post('/reset-password', async (req, res) => {
 // @desc    Signed-in email/password users only: email a 6-digit verification
 //          code that authorizes a password change. Google-only accounts have
 //          no password and are told to manage it with Google instead.
-router.post('/change-password/request-code', async (req, res) => {
+router.post('/change-password/request-code', passwordLimiter, async (req, res) => {
   try {
     if (!req.isAuthenticated || !req.isAuthenticated()) {
       return res.status(401).json({ error: 'Not authenticated.' });
@@ -439,7 +445,7 @@ router.post('/change-password/request-code', async (req, res) => {
 // @route   POST /auth/change-password/confirm
 // @desc    Signed-in email/password users: verify the emailed code AND the
 //          current password, then set the new password.
-router.post('/change-password/confirm', async (req, res) => {
+router.post('/change-password/confirm', passwordLimiter, async (req, res) => {
   try {
     if (!req.isAuthenticated || !req.isAuthenticated()) {
       return res.status(401).json({ error: 'Not authenticated.' });
