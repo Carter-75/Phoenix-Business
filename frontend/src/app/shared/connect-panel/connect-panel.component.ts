@@ -20,11 +20,12 @@ interface ConnectLink {
   standalone: true,
   template: `
     <div class="cbar" [class.expanded]="expanded()" #barRoot>
-      <button type="button" class="cbar-pill press-spring" (click)="toggle()" [attr.aria-expanded]="expanded()" aria-label="Connect with Phoenix Websites AI">
-        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
-        <span class="cbar-pill-text">Connect</span>
-        <i class="fa-solid cbar-pill-chev" [class.fa-chevron-up]="expanded()" [class.fa-chevron-down]="!expanded()" aria-hidden="true"></i>
-      </button>
+      @if (!expanded()) {
+        <button type="button" class="cbar-pill press-spring" (click)="open()" aria-expanded="false" aria-label="Connect with Phoenix Websites AI">
+          <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+          <span class="cbar-pill-text">Connect</span>
+        </button>
+      }
 
       <button type="button" class="cbar-arrow" [class.cbar-arrow-on]="expanded() && canLeft()" (click)="scrollByAmount(-1)" aria-label="Scroll connect links back" tabindex="{{ expanded() && canLeft() ? 0 : -1 }}">
         <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
@@ -78,7 +79,6 @@ interface ConnectLink {
       transition: color 0.25s;
     }
     .cbar-pill:hover { color: #fb923c; }
-    .cbar-pill-chev { font-size: 0.6rem; letter-spacing: 0; }
     .cbar-scroll {
       display: flex;
       align-items: center;
@@ -248,13 +248,29 @@ export class ConnectPanelComponent implements AfterViewInit, OnDestroy {
     this.detachDrag?.();
   }
 
-  toggle(): void {
-    this.expanded.update(v => !v);
+  open(): void {
+    this.expanded.set(true);
     window.setTimeout(() => this.updateArrows(), 580);
   }
 
-  onLinkClick(): void {
+  close(): void {
     this.expanded.set(false);
+  }
+
+  onLinkClick(): void {
+    this.close();
+  }
+
+  // Carter's rule (Dec 1, 2026): no open/close chevron on the pill, the
+  // Connect word is gone entirely while the bar is open, and clicking
+  // anywhere off the bar closes it.
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.expanded()) return;
+    const root = this.barRoot?.nativeElement;
+    if (root && !root.contains(event.target as Node)) {
+      this.close();
+    }
   }
 
   scrollByAmount(dir: 1 | -1): void {
@@ -282,6 +298,6 @@ export class ConnectPanelComponent implements AfterViewInit, OnDestroy {
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
-    this.expanded.set(false);
+    this.close();
   }
 }
