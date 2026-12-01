@@ -51,6 +51,8 @@
     { "source": "/llms.txt", "destination": { "service": "frontend" } },
     { "source": "/robots.txt", "destination": { "service": "frontend" } },
     { "source": "/sitemap.xml", "destination": { "service": "frontend" } },
+    { "source": "/manifest.webmanifest", "destination": { "service": "frontend" } },
+    { "source": "/.well-known/assetlinks.json", "destination": { "service": "frontend" } },
     { "source": "/favicon.ico", "destination": { "service": "frontend" } },
     { "source": "/favicon:path*.png", "destination": { "service": "frontend" } },
     { "source": "/apple-touch-icon.png", "destination": { "service": "frontend" } },

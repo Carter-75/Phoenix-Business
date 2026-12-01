@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "ai.phoenixwebsites.app",
+    "sha256_cert_fingerprints": ["4B:59:C5:0E:BD:19:FC:9B:AC:7A:4B:DF:04:B2:0C:F1:2B:1E:62:65:74:7E:5C:00:15:0D:02:03:2B:3B:BD:4E"]
+  }
+}]
