@@ -68,12 +68,13 @@ interface ConnectLink {
     .cbar-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.6rem;
       flex: none;
       border: none;
       background: none;
       cursor: pointer;
-      padding: 0.55rem 0.9rem;
+      padding: 0.55rem calc(0.9rem + 13px) 0.55rem 0.9rem;
       border-radius: 999px;
       color: rgba(255, 255, 255, 0.85);
       font-size: 10px;
@@ -83,6 +84,11 @@ interface ConnectLink {
       transition: color 0.25s;
     }
     .cbar-pill:hover { color: #fb923c; }
+    /* The word Connect carries 0.35em tracking, which also adds
+       space after the final letter and pushes the visible word off
+       center inside the pill; the negative margin cancels that
+       trailing space so the word sits centered (Carter, Dec 1, 2026). */
+    .cbar-pill-text { margin-right: -0.35em; }
     .cbar-scroll {
       display: flex;
       align-items: center;
