@@ -32,10 +32,14 @@ interface ConnectLink {
       </button>
 
       <div class="cbar-scroll" #scrollEl (scroll)="updateArrows()" role="group" aria-label="Phoenix Websites AI platforms" [attr.inert]="expanded() ? null : ''">
-        @for (link of links; track link.url) {
-          <a [href]="link.url" target="_blank" rel="noopener noreferrer" draggable="false" class="cbar-icon" [attr.aria-label]="link.label" [title]="link.label" (click)="onLinkClick()">
-            <i [class]="link.icon" aria-hidden="true"></i>
-          </a>
+        @for (page of pages; track $index) {
+          <div class="cbar-page">
+            @for (link of page; track link.url) {
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer" draggable="false" class="cbar-icon" [attr.aria-label]="link.label" [title]="link.label" (click)="onLinkClick()">
+                <i [class]="link.icon" aria-hidden="true"></i>
+              </a>
+            }
+          </div>
         }
       </div>
 
@@ -82,7 +86,6 @@ interface ConnectLink {
     .cbar-scroll {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
@@ -92,12 +95,23 @@ interface ConnectLink {
       transition: max-width var(--dur-slow, 0.55s) var(--ease-spring-soft, ease), opacity 0.3s;
       cursor: grab;
       touch-action: pan-x pan-y;
+      scroll-snap-type: x mandatory;
     }
     .cbar-scroll::-webkit-scrollbar { display: none; }
-    .cbar-scroll.dragging { cursor: grabbing; scroll-behavior: auto; }
+    .cbar-scroll.dragging { cursor: grabbing; scroll-behavior: auto; scroll-snap-type: none; }
     .cbar.expanded .cbar-scroll {
-      max-width: min(600px, calc(100vw - 13rem));
+      max-width: 9.25rem;
       opacity: 1;
+    }
+    /* Pages of 3 icons (Carter, Dec 1, 2026): every page is evenly
+       centered, including the last page when it holds only 1 or 2. */
+    .cbar-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex: 0 0 100%;
+      scroll-snap-align: start;
     }
     .cbar-icon {
       display: flex;
@@ -168,6 +182,13 @@ export class ConnectPanelComponent implements AfterViewInit, OnDestroy {
     { label: 'GitHub', url: 'https://github.com/Carter-75', icon: 'fa-brands fa-github' }
   ];
 
+  // Icons are paged 3 at a time (11 links = pages of 3, 3, 3, 2).
+  readonly pages: ConnectLink[][] = (() => {
+    const out: ConnectLink[][] = [];
+    for (let i = 0; i < this.links.length; i += 3) out.push(this.links.slice(i, i + 3));
+    return out;
+  })();
+
   private resizeObserver?: ResizeObserver;
   private dragStartX = 0;
   private dragStartScroll = 0;
@@ -176,14 +197,13 @@ export class ConnectPanelComponent implements AfterViewInit, OnDestroy {
   private detachDrag: (() => void) | null = null;
 
   constructor() {
-    // Navbar Connect button: expand the bar and bring it into view.
+    // Navbar Connect button: scroll down to the bar only. It does not
+    // open the bar (Carter, Dec 1, 2026); the pill click opens it.
     effect(() => {
-      const n = this.barService.openRequests();
+      const n = this.barService.scrollRequests();
       if (n > 0) {
-        this.expanded.set(true);
         window.setTimeout(() => {
           this.barRoot?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          this.updateArrows();
         }, 60);
       }
     });
@@ -276,7 +296,7 @@ export class ConnectPanelComponent implements AfterViewInit, OnDestroy {
   scrollByAmount(dir: 1 | -1): void {
     const el = this.scrollEl?.nativeElement;
     if (!el) return;
-    el.scrollBy({ left: dir * 200, behavior: 'smooth' });
+    el.scrollBy({ left: dir * el.clientWidth, behavior: 'smooth' });
   }
 
   updateArrows(): void {

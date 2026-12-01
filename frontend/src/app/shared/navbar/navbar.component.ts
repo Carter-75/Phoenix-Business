@@ -219,12 +219,12 @@ export class NavbarComponent implements OnInit {
     }
   }
 
-  // Connect now lives in the footer as an expanding icon bar (the
-  // slide-out is gone): close the mobile menu if open, then ask the
-  // bar to expand and scroll itself into view.
+  // Connect lives in the footer as an expanding icon bar (the
+  // slide-out is gone): the nav button only scrolls down to it and
+  // does not open it (Carter, Dec 1, 2026).
   connectGo() {
     this.closeMobileMenu();
-    this.connectBar.requestOpen();
+    this.connectBar.requestScroll();
   }
 
   toggleMobileMenu() {
