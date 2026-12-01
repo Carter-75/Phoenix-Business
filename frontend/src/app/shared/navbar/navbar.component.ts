@@ -3,6 +3,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ApiService } from '../../services/api.service';
 import { VoiceCallService } from '../../services/voice-call.service';
+import { ConnectBarService } from '../connect-panel/connect-bar.service';
 
 // Navbar redesigned Nov 26, 2026 to Carter's approved target: a floating
 // glass pill bar, and on mobile a detached floating menu panel under it.
@@ -14,7 +15,7 @@ import { VoiceCallService } from '../../services/voice-call.service';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <header class="sticky top-3 sm:top-4 z-[110] px-3 sm:px-6">
+    <header class="sticky top-3 sm:top-4 z-[290] px-3 sm:px-6">
       <div class="relative max-w-[1400px] mx-auto">
         <nav class="rounded-full border border-white/10 bg-[#050508]/70 backdrop-blur-2xl shadow-[0_18px_50px_rgba(0,0,0,0.55)] transition-all duration-500"
              [class.bg-[#050508]/85]="scrolled()">
@@ -40,6 +41,12 @@ import { VoiceCallService } from '../../services/voice-call.service';
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+              <!-- Connect (expands the footer icon bar) -->
+              <button (click)="connectGo()" aria-label="Connect with Phoenix Websites AI" class="press-spring hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/50 text-white/70 hover:text-orange-400 text-[9px] font-black uppercase tracking-widest transition-colors">
+                <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                <span>Connect</span>
+              </button>
+
               <!-- Voice call -->
               <button (click)="voiceCall.startCall()" aria-label="Start a voice call with the AI assistant" class="press-spring hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-orange-600/20 border border-orange-500/40 hover:bg-orange-600 text-orange-400 hover:text-white text-[9px] font-black uppercase tracking-widest transition-colors">
                 <i class="fas fa-phone" aria-hidden="true"></i>
@@ -108,6 +115,10 @@ import { VoiceCallService } from '../../services/voice-call.service';
 
             <div class="w-12 h-[1px] bg-white/10 my-3"></div>
 
+            <button (click)="connectGo()" class="text-base font-black uppercase tracking-[0.18em] py-2 text-white/70 hover:text-[#FF4D00] transition-colors flex items-center gap-3">
+              <i class="fa-solid fa-share-nodes text-sm"></i> Connect
+            </button>
+
             <a *ngIf="!api.currentUser()" href="/services?login=true" (click)="navGo($event, '/services?login=true')" class="text-xs font-black uppercase tracking-[0.35em] py-2 text-white/50 hover:text-[#FF4D00] transition-colors">Login</a>
 
             <div *ngIf="api.currentUser()" class="text-xs font-bold uppercase tracking-[0.1em] text-slate-400 flex flex-col gap-1 items-center px-4 py-3 bg-white/5 rounded-2xl border border-white/10 mt-1">
@@ -129,6 +140,7 @@ import { VoiceCallService } from '../../services/voice-call.service';
 export class NavbarComponent implements OnInit {
   public api = inject(ApiService);
   public voiceCall = inject(VoiceCallService);
+  private connectBar = inject(ConnectBarService);
   private router = inject(Router);
   isOwner = computed(() => {
     const u: any = this.api.currentUser();
@@ -205,6 +217,14 @@ export class NavbarComponent implements OnInit {
     } else {
       window.location.href = '/home#audit';
     }
+  }
+
+  // Connect now lives in the footer as an expanding icon bar (the
+  // slide-out is gone): close the mobile menu if open, then ask the
+  // bar to expand and scroll itself into view.
+  connectGo() {
+    this.closeMobileMenu();
+    this.connectBar.requestOpen();
   }
 
   toggleMobileMenu() {
