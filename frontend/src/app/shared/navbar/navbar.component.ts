@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, OnInit } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, OnDestroy, ElementRef } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ApiService } from '../../services/api.service';
@@ -140,7 +140,7 @@ import { ConnectBarService } from '../connect-panel/connect-bar.service';
     </header>
   `
 })
-export class NavbarComponent implements OnInit {
+export class NavbarComponent implements OnInit, OnDestroy {
   public api = inject(ApiService);
   public voiceCall = inject(VoiceCallService);
   private connectBar = inject(ConnectBarService);
@@ -155,6 +155,7 @@ export class NavbarComponent implements OnInit {
   private leaving = false;
 
   ngOnInit() {
+    window.addEventListener('click', this.swallowOutsideClick, true);
     this.api.checkStatus().subscribe({
       next: (user) => {
         if (user) this.api.loadCart();
@@ -241,10 +242,33 @@ export class NavbarComponent implements OnInit {
   }
 
   private updateBodyScroll() {
-    if (this.mobileMenuOpen()) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    // Both html and body: body alone does not stop the scroll on
+    // mobile Chrome, the page kept scrolling behind the open menu
+    // (Carter, Dec 1, 2026; proven in a browser check where scrollY
+    // still moved with only body locked).
+    const lock = this.mobileMenuOpen();
+    document.documentElement.style.overflow = lock ? 'hidden' : '';
+    document.body.style.overflow = lock ? 'hidden' : '';
+  }
+
+  private host = inject(ElementRef);
+
+  // While the mobile menu is open, the first tap anywhere off it
+  // ONLY closes it: swallowed at the window capture phase, before
+  // the page transition interceptor or anything underneath can act
+  // on it (Carter's everywhere rule for open dropdowns, Dec 1, 2026).
+  // Taps inside the navbar itself (the toggle, the menu links) pass
+  // through untouched.
+  private swallowOutsideClick = (event: MouseEvent) => {
+    if (!this.mobileMenuOpen()) return;
+    const host = this.host?.nativeElement;
+    if (host && host.contains(event.target as Node)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.closeMobileMenu();
+  };
+
+  ngOnDestroy() {
+    window.removeEventListener('click', this.swallowOutsideClick, true);
   }
 }

@@ -216,6 +216,7 @@ export class ConnectPanelComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    window.addEventListener('click', this.swallowOutsideClick, true);
     const el = this.scrollEl?.nativeElement;
     if (!el) return;
 
@@ -270,6 +271,7 @@ export class ConnectPanelComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    window.removeEventListener('click', this.swallowOutsideClick, true);
     this.resizeObserver?.disconnect();
     this.detachDrag?.();
   }
@@ -287,17 +289,21 @@ export class ConnectPanelComponent implements AfterViewInit, OnDestroy {
     this.close();
   }
 
-  // Carter's rule (Dec 1, 2026): no open/close chevron on the pill, the
-  // Connect word is gone entirely while the bar is open, and clicking
-  // anywhere off the bar closes it.
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
+  // Carter's rules (Dec 1, 2026): no open/close chevron on the pill,
+  // the Connect word is gone entirely while the bar is open, and
+  // while the bar is open the first tap anywhere off it ONLY closes
+  // it: the tap is swallowed at the window capture phase, before it
+  // can reach whatever sits underneath (his everywhere rule for open
+  // dropdowns, the Connect bar included). Taps inside the bar pass
+  // through untouched.
+  private swallowOutsideClick = (event: MouseEvent) => {
     if (!this.expanded()) return;
     const root = this.barRoot?.nativeElement;
-    if (root && !root.contains(event.target as Node)) {
-      this.close();
-    }
-  }
+    if (root && root.contains(event.target as Node)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.close();
+  };
 
   scrollByAmount(dir: 1 | -1): void {
     const el = this.scrollEl?.nativeElement;
