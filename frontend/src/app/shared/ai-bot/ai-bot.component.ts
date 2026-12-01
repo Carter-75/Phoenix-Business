@@ -16,13 +16,17 @@ interface ChatMessage {
   imports: [CommonModule, FormsModule, LottiePlayerComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <!-- Floating Chat Button: dark glass pill in the nav language, flame mark, full pill on every screen size -->
-    <button *ngIf="!isOpen()" (click)="toggleChat()" class="press-spring fixed bottom-24 right-6 sm:bottom-8 sm:right-8 z-[200] h-14 w-auto pl-3 pr-6 rounded-full bg-[#050508]/70 backdrop-blur-2xl border border-white/10 shadow-[0_24px_55px_rgba(0,0,0,0.55),0_0_25px_rgba(255,77,0,0.25)] flex items-center justify-center gap-3 text-white hover:border-[#FF4D00]/40 hover:shadow-[0_24px_55px_rgba(0,0,0,0.55),0_0_35px_rgba(255,77,0,0.45)]">
-      <span class="flex items-center justify-center w-9 h-9 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/40 shrink-0">
+    <!-- Floating Chat Button: icon-only tab tucked into the right
+         edge (Carter, Dec 1, 2026). No text at all: the flame icon is
+         the whole button. The tab's empty right part sits off-screen;
+         on hover or focus the tab slides fully out. Clicking it opens
+         the chat panel. -->
+    <button *ngIf="!isOpen()" (click)="toggleChat()" aria-label="Chat with Phoenix" title="Chat with Phoenix"
+            class="fixed right-0 top-1/2 z-[200] h-14 w-16 -translate-y-1/2 translate-x-[18px] hover:translate-x-0 focus-visible:translate-x-0 transition-transform duration-300 rounded-l-full bg-[#050508]/70 backdrop-blur-2xl border border-r-0 border-white/10 shadow-[0_24px_55px_rgba(0,0,0,0.55),0_0_25px_rgba(255,77,0,0.25)] flex items-center justify-start pl-2 text-white hover:border-[#FF4D00]/40 hover:shadow-[0_24px_55px_rgba(0,0,0,0.55),0_0_35px_rgba(255,77,0,0.45)]">
+      <span class="relative flex items-center justify-center w-9 h-9 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/40 shrink-0">
         <i class="fa-solid fa-fire text-[#FF4D00]"></i>
+        <span class="absolute -top-0.5 -left-0.5 w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
       </span>
-      <span class="text-sm font-bold tracking-wide">Chat with Phoenix</span>
-      <span class="inline-block w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
     </button>
 
     <!-- Chat Window: floating glass panel in the nav language -->

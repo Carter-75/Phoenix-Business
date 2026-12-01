@@ -41,6 +41,11 @@ import { ConnectBarService } from '../connect-panel/connect-bar.service';
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+              <!-- Login: moved to the front of the cluster (Carter,
+                   Dec 1, 2026) as its own ghost pill; wedged between
+                   the Call AI pill and the Audit CTA it looked squished. -->
+              <a *ngIf="!api.currentUser()" href="/services?login=true" (click)="navGo($event, '/services?login=true')" class="press-spring hidden md:inline-flex items-center px-3.5 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/50 text-white/70 hover:text-orange-400 text-[9px] font-black uppercase tracking-widest transition-colors">Login</a>
+
               <!-- Connect (expands the footer icon bar) -->
               <button (click)="connectGo()" aria-label="Connect with Phoenix Websites AI" class="press-spring hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/50 text-white/70 hover:text-orange-400 text-[9px] font-black uppercase tracking-widest transition-colors">
                 <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
@@ -55,8 +60,6 @@ import { ConnectBarService } from '../connect-panel/connect-bar.service';
               <button (click)="voiceCall.startCall()" aria-label="Start a voice call with the AI assistant" class="press-spring sm:hidden flex items-center justify-center w-9 h-9 rounded-full border border-orange-500/40 bg-orange-600/20 text-orange-400">
                 <i class="fas fa-phone text-xs" aria-hidden="true"></i>
               </button>
-
-              <a *ngIf="!api.currentUser()" href="/services?login=true" (click)="navGo($event, '/services?login=true')" class="hidden md:block text-[10px] font-black uppercase tracking-[0.35em] text-white/40 hover:text-orange-500 transition-colors px-1">Login</a>
 
               <!-- Audit CTA -->
               <a href="/" (click)="auditGo($event)" class="press-spring hidden md:inline-flex items-center px-5 py-2.5 rounded-full bg-[#FF4D00] hover:bg-orange-500 text-white text-[10px] font-black uppercase tracking-[0.22em] transition-colors shadow-[0_8px_24px_rgba(255,77,0,0.35)]">Get a Free Audit</a>
