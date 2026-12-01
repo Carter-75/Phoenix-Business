@@ -318,7 +318,7 @@ export class PricingService {
 
     // Active Global Promotion
     const promoInfo = this.themePromo.bannerContent();
-    const globalPromoPercent = promoInfo.discountPercent || 20;
+    const globalPromoPercent = promoInfo.discountPercent || 0;
 
     const promoSavingsSetup = Math.round(subtotalAfterBundleSetup * (globalPromoPercent / 100));
     const promoSavingsMonthly = Math.round(subtotalAfterBundleMonthly * (globalPromoPercent / 100));

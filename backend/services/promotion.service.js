@@ -3,6 +3,62 @@ const {
   HOLIDAY_CAMPAIGNS,
   getEffectiveCampaigns
 } = require('../config/promotions.config');
+const SiteSettings = require('../models/SiteSettings');
+
+// Everyday deal (Carter, Dec 1, 2026): there is no automatic everyday
+// discount anymore. When no dated seasonal campaign is active, the
+// only deal is the percentage the owner set in the dashboard site
+// settings (SiteSettings.everydayDealPercent). It defaults to 0, and
+// at 0 there is no deal: no discount and no banner. The value is
+// cached here because every pricing path resolves promotions
+// synchronously; the cache loads from the database on startup,
+// refreshes every minute, and is updated immediately when the owner
+// saves a new percentage. It fails closed: until a value loads, the
+// everyday deal is 0 (off).
+let everydayDealPercentCache = 0;
+
+function clampEverydayPercent(value) {
+  const n = Math.round(Number(value));
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(0, Math.min(100, n));
+}
+
+function getEverydayDealPercent() {
+  return everydayDealPercentCache;
+}
+
+function setEverydayDealPercent(value) {
+  everydayDealPercentCache = clampEverydayPercent(value);
+  return everydayDealPercentCache;
+}
+
+async function refreshEverydayDealPercent() {
+  try {
+    const doc = await SiteSettings.findOne({ key: 'global' }).lean();
+    if (doc && typeof doc.everydayDealPercent === 'number') {
+      everydayDealPercentCache = clampEverydayPercent(doc.everydayDealPercent);
+    }
+  } catch (err) {
+    // Keep the last known value (0 until one loads).
+  }
+}
+
+refreshEverydayDealPercent();
+const everydayRefreshTimer = setInterval(refreshEverydayDealPercent, 60 * 1000);
+if (typeof everydayRefreshTimer.unref === 'function') everydayRefreshTimer.unref();
+
+// The default (no seasonal campaign) resolution: the campaign shell
+// stays, but its percentage is the owner's everyday setting and its
+// banner text exists only while a deal is actually on.
+function applyEverydayDeal(campaign) {
+  if (!campaign || campaign.id !== 'default') return campaign;
+  const pct = everydayDealPercentCache;
+  return {
+    ...campaign,
+    discountPercent: pct,
+    bannerText: pct > 0 ? `Save ${pct}% on website packages.` : ''
+  };
+}
 
 /**
  * Extracts month and day in business timezone (America/Chicago)
@@ -70,7 +126,7 @@ function getActivePromotion(date = new Date()) {
   });
 
   if (activeMatches.length === 0) {
-    return campaigns.find(c => c.id === 'default');
+    return applyEverydayDeal(campaigns.find(c => c.id === 'default'));
   }
 
   // Sort by priority descending (highest priority wins)
@@ -82,7 +138,7 @@ function getActivePromotion(date = new Date()) {
  * Returns all configured campaigns (safe for client inspection and theme previews)
  */
 function getAllCampaigns() {
-  return getEffectiveCampaigns().map(c => ({
+  return getEffectiveCampaigns().map(c => applyEverydayDeal(c)).map(c => ({
     id: c.id,
     name: c.name,
     displayName: c.displayName,
@@ -135,5 +191,8 @@ module.exports = {
   isDateInRange,
   getActivePromotion,
   getAllCampaigns,
-  applyAuthoritativeDiscount
+  applyAuthoritativeDiscount,
+  getEverydayDealPercent,
+  setEverydayDealPercent,
+  refreshEverydayDealPercent
 };

@@ -214,6 +214,34 @@ import { environment } from '../../environments/environment';
             <p *ngIf="phoenixSettings.phoenixesError()" class="text-xs text-red-400 font-bold mt-3">{{ phoenixSettings.phoenixesError() }}</p>
           </div>
 
+          <!-- EVERYDAY DEAL (OWNER ONLY) -->
+          <div *ngIf="isOwner()" class="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm mb-12 text-left max-w-lg mx-auto">
+            <div class="flex items-center gap-3 mb-2">
+              <i class="fa-solid fa-tag text-orange-500"></i>
+              <h3 class="text-lg font-black text-white uppercase tracking-tight">Everyday Deal</h3>
+            </div>
+            <p class="text-slate-400 text-sm mb-5">The discount that runs when no seasonal deal is active. Set it to 0 and there is no everyday deal at all: no discount, and nothing about a deal shows anywhere. Any percentage you set becomes the deal. Seasonal deals still take over on their own dates.</p>
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-sm font-bold" [class.text-emerald-400]="phoenixSettings.everydayDealPercent() > 0" [class.text-slate-400]="phoenixSettings.everydayDealPercent() === 0">
+                {{ phoenixSettings.everydayDealPercent() > 0 ? phoenixSettings.everydayDealPercent() + '% off' : 'Off (0%)' }}
+              </span>
+              <div class="flex items-center gap-2">
+                <input #everydayDealInput type="number" min="0" max="100" step="1" inputmode="numeric"
+                       [value]="phoenixSettings.everydayDealPercent()"
+                       aria-label="Everyday deal percentage"
+                       class="w-20 bg-black/40 border border-white/15 rounded-lg px-3 py-2 text-white text-sm font-bold text-right focus:outline-none focus:border-orange-500/60">
+                <span class="text-slate-400 text-sm font-bold">%</span>
+                <button type="button"
+                        (click)="phoenixSettings.setEverydayDealPercent(everydayDealInput.valueAsNumber)"
+                        [disabled]="phoenixSettings.everydaySaving()"
+                        class="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-xs font-black uppercase tracking-widest transition-colors disabled:opacity-50">
+                  {{ phoenixSettings.everydaySaving() ? 'Saving' : 'Save' }}
+                </button>
+              </div>
+            </div>
+            <p *ngIf="phoenixSettings.everydayError()" class="text-xs text-red-400 font-bold mt-3">{{ phoenixSettings.everydayError() }}</p>
+          </div>
+
           <button *ngIf="api.currentUser()" (click)="logout()" class="text-slate-500 hover:text-red-400 transition-colors text-xs font-bold uppercase tracking-widest mt-12 block mx-auto">
             Sign Out
           </button>

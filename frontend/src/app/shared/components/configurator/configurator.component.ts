@@ -625,7 +625,7 @@ export class ProjectConfiguratorComponent {
   }
 
   public getDiscountedAmount(cents: number): number {
-    const promoPercent = this.pricing.calculation().discounts.promotion.percent || 20;
+    const promoPercent = this.pricing.calculation().discounts.promotion.percent || 0;
     return Math.round(cents * (1 - (promoPercent / 100)));
   }
 

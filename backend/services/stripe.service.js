@@ -318,7 +318,7 @@ const createServiceCheckout = async (req, res) => {
             mode = 'payment';
             const { getActivePromotion } = require('../services/promotion.service');
             const activePromo = getActivePromotion();
-            const seasonalDiscount = process.env.TEST_MODE === 'true' ? 0 : (activePromo.discountPercent || 20);
+            const seasonalDiscount = process.env.TEST_MODE === 'true' ? 0 : (activePromo.discountPercent || 0);
             const dataBasePrice = parseInt(process.env.PRICE_DATA || '24900', 10);
             const dataDiscount = Math.round(dataBasePrice * (seasonalDiscount / 100));
             const dataPrice = Math.max(100, dataBasePrice - dataDiscount);

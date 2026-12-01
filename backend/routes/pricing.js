@@ -32,7 +32,7 @@ router.get('/catalog', (req, res) => {
   const { getActivePromotion } = require('../services/promotion.service');
   const activePromo = getActivePromotion();
   const legacyEnvDiscount = isTestMode ? 0 : parseInt(process.env.DISCOUNT_PERCENTAGE || '0', 10);
-  const discountPercentage = isTestMode ? 0 : Math.max(activePromo.discountPercent || 20, legacyEnvDiscount);
+  const discountPercentage = isTestMode ? 0 : Math.max(activePromo.discountPercent || 0, legacyEnvDiscount);
 
   res.json({
     success: true,

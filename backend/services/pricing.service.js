@@ -642,7 +642,7 @@ function calculateProjectPrice(input = {}, options = {}) {
 
   // 6. Global Seasonal Promotion (Applies to EVERYTHING: Setup + Monthly)
   const activePromo = getActivePromotion(calcDate);
-  const globalPromoDiscountPercent = isTestMode ? 0 : (activePromo.discountPercent || 20); // Baseline 20% evergreen
+  const globalPromoDiscountPercent = isTestMode ? 0 : (activePromo.discountPercent || 0); // No baseline: the everyday deal is owner-set and defaults to 0 (off)
 
   const promoSavingsSetup = Math.round(subtotalAfterBundleSetup * (globalPromoDiscountPercent / 100));
   const promoSavingsMonthly = Math.round(subtotalAfterBundleMonthly * (globalPromoDiscountPercent / 100));
@@ -1059,7 +1059,7 @@ function calculateAddonPrice(input = {}, options = {}) {
   const postBundleMonthly = subtotalMonthly - bundleDiscountMonthlyCents;
 
   const activePromo = getActivePromotion(new Date());
-  const promoPercent = activePromo.discountPercent || 20;
+  const promoPercent = activePromo.discountPercent || 0;
   const promoDiscountSetupCents = Math.round(postBundleSetup * (promoPercent / 100));
   const promoDiscountMonthlyCents = Math.round(postBundleMonthly * (promoPercent / 100));
   const postPromoSetup = Math.max(0, postBundleSetup - promoDiscountSetupCents);

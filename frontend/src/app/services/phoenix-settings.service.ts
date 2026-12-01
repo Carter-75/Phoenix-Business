@@ -28,6 +28,16 @@ export class PhoenixSettingsService {
   public phoenixesSaving = signal(false);
   public phoenixesError = signal<string | null>(null);
 
+  // Everyday deal percentage (Carter, Dec 1, 2026): the discount that
+  // runs when no dated seasonal deal is active. Stored on the server
+  // (site settings), controlled only from the owner's dashboard.
+  // Defaults to 0, and 0 means no everyday deal at all: no discount
+  // and nothing about a deal shows. There is no separate toggle;
+  // the percentage alone is the control.
+  public everydayDealPercent = signal(0);
+  public everydaySaving = signal(false);
+  public everydayError = signal<string | null>(null);
+
   constructor() {
     this.loadFromStorage();
     this.loadGlobalSetting();
@@ -35,8 +45,34 @@ export class PhoenixSettingsService {
 
   private loadGlobalSetting() {
     this.api.get<any>('site-settings').subscribe({
-      next: (res) => this.phoenixesEnabled.set(!!res?.phoenixesEnabled),
+      next: (res) => {
+        this.phoenixesEnabled.set(!!res?.phoenixesEnabled);
+        const pct = Math.round(Number(res?.everydayDealPercent));
+        this.everydayDealPercent.set(Number.isFinite(pct) ? Math.max(0, Math.min(100, pct)) : 0);
+      },
       error: () => { /* stays off */ }
+    });
+  }
+
+  public setEverydayDealPercent(pct: number) {
+    const clean = Math.round(Number(pct));
+    if (!Number.isFinite(clean) || clean < 0 || clean > 100) {
+      this.everydayError.set('Enter a whole number from 0 to 100.');
+      return;
+    }
+    this.everydaySaving.set(true);
+    this.everydayError.set(null);
+    this.api.patch<any>('site-settings', { everydayDealPercent: clean }).subscribe({
+      next: (res) => {
+        const saved = Math.round(Number(res?.everydayDealPercent));
+        this.everydayDealPercent.set(Number.isFinite(saved) ? saved : clean);
+        this.everydaySaving.set(false);
+      },
+      error: () => {
+        this.everydayError.set('Could not save that setting. Try again.');
+        this.everydaySaving.set(false);
+        this.loadGlobalSetting();
+      }
     });
   }
 

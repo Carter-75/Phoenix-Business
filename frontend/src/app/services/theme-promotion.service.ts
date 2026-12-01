@@ -63,6 +63,24 @@ export class ThemePromotionService {
     const endsLabel = currentCampaign.dateRange
       ? 'Ends ' + MONTHS[currentCampaign.dateRange.endMonth - 1] + ' ' + currentCampaign.dateRange.endDay
       : '';
+    // Everyday deal (Carter, Dec 1, 2026): when no seasonal campaign
+    // is active, the only deal is the owner-set percentage from the
+    // server. It defaults to 0, and at 0 there is no deal and no
+    // banner at all. Until the server value loads, show nothing
+    // rather than the old built-in 20%.
+    if (currentCampaign.id === 'default') {
+      const server = this.serverPromotion();
+      const pct = server ? Math.max(0, Math.min(100, Math.round(Number(server.discountPercent) || 0))) : 0;
+      return {
+        name: pct > 0 ? 'Everyday Deal' : currentCampaign.displayName,
+        bannerText: pct > 0 ? `Save ${pct}% on website packages.` : '',
+        discountPercent: pct,
+        ctaText: currentCampaign.ctaText,
+        ctaLink: currentCampaign.ctaLink,
+        endsLabel: '',
+        isAuto: this.mode() === 'auto'
+      };
+    }
     return {
       name: currentCampaign.displayName,
       bannerText: currentCampaign.bannerText,
