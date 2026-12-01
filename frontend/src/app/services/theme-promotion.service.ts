@@ -57,12 +57,19 @@ export class ThemePromotionService {
   public bannerContent = computed(() => {
     // If server promotion is available, use it; otherwise compute locally
     const currentCampaign = HOLIDAY_CAMPAIGNS.find(c => c.id === this.autoThemeId()) || HOLIDAY_CAMPAIGNS[0];
+    // Every dated deal always shows when it ends (Carter, Dec 1, 2026).
+    // The evergreen default has no date range and no end, so no label.
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const endsLabel = currentCampaign.dateRange
+      ? 'Ends ' + MONTHS[currentCampaign.dateRange.endMonth - 1] + ' ' + currentCampaign.dateRange.endDay
+      : '';
     return {
       name: currentCampaign.displayName,
       bannerText: currentCampaign.bannerText,
       discountPercent: this.serverPromotion()?.discountPercent ?? currentCampaign.discountPercent,
       ctaText: currentCampaign.ctaText,
       ctaLink: currentCampaign.ctaLink,
+      endsLabel,
       isAuto: this.mode() === 'auto'
     };
   });

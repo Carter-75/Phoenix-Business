@@ -34,6 +34,16 @@ import { ThemePromotionService } from '../../../services/theme-promotion.service
             Save {{ banner().discountPercent }}%
           </span>
 
+          <!-- When the deal ends: always shown for every dated deal
+               (Carter, Dec 1, 2026). Sits in the same flex row with the
+               same gap as every other banner item, so spacing between
+               the items stays even whether the pill or this chip is
+               present or not. -->
+          <span *ngIf="banner().endsLabel" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-white/25 text-white/75 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+            <i class="far fa-clock text-[9px]" aria-hidden="true"></i>
+            {{ banner().endsLabel }}
+          </span>
+
           <!-- CTA Link -->
           <a *ngIf="banner().ctaLink" 
              [routerLink]="banner().ctaLink" 
