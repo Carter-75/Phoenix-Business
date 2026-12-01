@@ -19,7 +19,7 @@ interface ConnectLink {
   selector: 'app-connect-panel',
   standalone: true,
   template: `
-    <div class="cbar" [class.expanded]="expanded()" #barRoot>
+    <div class="cbar" [class.expanded]="expanded()" #barRoot (click)="onBarClick()">
       @if (!expanded()) {
         <button type="button" class="cbar-pill press-spring" (click)="open()" aria-expanded="false" aria-label="Connect with Phoenix Websites AI">
           <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
@@ -52,7 +52,10 @@ interface ConnectLink {
     .cbar {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      /* No gap while collapsed: the hidden arrows and icon strip
+         are zero-width then, but their gaps still counted and
+         pushed the pill off center (Carter, Dec 1, 2026). */
+      gap: 0;
       max-width: calc(100vw - 2rem);
       padding: 0.4rem;
       border-radius: 999px;
@@ -64,6 +67,7 @@ interface ConnectLink {
     }
     .cbar.expanded {
       border-color: rgba(255, 77, 0, 0.45);
+      gap: 0.35rem;
     }
     .cbar-pill {
       display: inline-flex;
@@ -143,7 +147,7 @@ interface ConnectLink {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 2rem;
+      width: 0;
       height: 2.75rem;
       flex: none;
       border: none;
@@ -153,9 +157,15 @@ interface ConnectLink {
       cursor: pointer;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.25s, visibility 0.25s;
+      overflow: hidden;
+      transition: opacity 0.25s, visibility 0.25s, width 0.25s;
     }
+    /* Off arrows take no layout space: while the bar is collapsed
+       they used to sit invisibly to the right of the pill, stretching
+       the outlined bar and pushing the Connect word visibly left of
+       center inside it (Carter, Dec 1, 2026). */
     .cbar-arrow-on {
+      width: 2rem;
       opacity: 1;
       visibility: visible;
     }
@@ -279,6 +289,13 @@ export class ConnectPanelComponent implements AfterViewInit, OnDestroy {
   open(): void {
     this.expanded.set(true);
     window.setTimeout(() => this.updateArrows(), 580);
+  }
+
+  // The outlined bar is the button as Carter sees it: a tap
+  // anywhere on it while collapsed opens it, not only a tap that
+  // lands on the inner pill (Dec 1, 2026).
+  onBarClick(): void {
+    if (!this.expanded()) this.open();
   }
 
   close(): void {
