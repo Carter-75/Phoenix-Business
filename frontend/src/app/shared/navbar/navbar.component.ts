@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { ApiService } from '../../services/api.service';
 import { VoiceCallService } from '../../services/voice-call.service';
 import { ConnectBarService } from '../connect-panel/connect-bar.service';
+import { ThemePromotionService } from '../../services/theme-promotion.service';
 
 // Navbar redesigned Nov 26, 2026 to Carter's approved target: a floating
 // glass pill bar, and on mobile a detached floating menu panel under it.
@@ -60,6 +61,12 @@ import { ConnectBarService } from '../connect-panel/connect-bar.service';
               <button (click)="voiceCall.startCall()" aria-label="Start a voice call with the AI assistant" class="press-spring sm:hidden flex items-center justify-center w-9 h-9 rounded-full border border-orange-500/40 bg-orange-600/20 text-orange-400">
                 <i class="fas fa-phone text-xs" aria-hidden="true"></i>
               </button>
+
+              <!-- Deal pill: shown only while a deal is running -->
+              <a *ngIf="deal().discountPercent > 0" [href]="deal().ctaLink || '/services'" (click)="navGo($event, deal().ctaLink || '/services')" class="press-spring hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--theme-primary)]/15 border border-[var(--theme-primary)]/40 text-[var(--theme-primary)] hover:bg-[var(--theme-primary)] hover:text-white text-[9px] font-black uppercase tracking-widest transition-colors">
+                <i class="fa-solid fa-fire" aria-hidden="true"></i>
+                <span>{{ deal().discountPercent }}% Off</span>
+              </a>
 
               <!-- Audit CTA -->
               <a href="/" (click)="auditGo($event)" class="press-spring hidden md:inline-flex items-center px-5 py-2.5 rounded-full bg-[#FF4D00] hover:bg-orange-500 text-white text-[10px] font-black uppercase tracking-[0.22em] transition-colors shadow-[0_8px_24px_rgba(255,77,0,0.35)]">Get a Free Audit</a>
@@ -133,6 +140,11 @@ import { ConnectBarService } from '../connect-panel/connect-bar.service';
 
             <button *ngIf="api.currentUser()" (click)="api.logout(); closeMobileMenu()" class="text-xs font-black uppercase tracking-[0.35em] py-2 mt-1 text-white/50 hover:text-red-500 transition-colors">Logout</button>
 
+            <a *ngIf="deal().discountPercent > 0" [href]="deal().ctaLink || '/services'" (click)="navGo($event, deal().ctaLink || '/services')" class="mt-4 w-full py-3.5 rounded-full border border-[var(--theme-primary)]/40 bg-[var(--theme-primary)]/15 text-[var(--theme-primary)] text-xs font-black uppercase tracking-[0.25em] transition-colors text-center flex items-center justify-center gap-2">
+              <i class="fa-solid fa-fire" aria-hidden="true"></i>
+              <span>{{ deal().discountPercent }}% Off: {{ deal().name }}</span>
+            </a>
+
             <a href="/" (click)="auditGo($event)" class="press-spring mt-4 w-full py-4 rounded-full bg-[#FF4D00] hover:bg-orange-500 text-white text-xs font-black uppercase tracking-[0.25em] transition-colors text-center">Get a Free Audit</a>
           </div>
         </div>
@@ -144,6 +156,11 @@ export class NavbarComponent implements OnInit, OnDestroy {
   public api = inject(ApiService);
   public voiceCall = inject(VoiceCallService);
   private connectBar = inject(ConnectBarService);
+  private themePromo = inject(ThemePromotionService);
+  // The current deal as a compact nav pill (Carter, Dec 3, 2026: the
+  // top promo banner is gone; the deal shows in the hero card on the
+  // homepage and as this pill in the nav everywhere else).
+  public deal = this.themePromo.bannerContent;
   private router = inject(Router);
   isOwner = computed(() => {
     const u: any = this.api.currentUser();

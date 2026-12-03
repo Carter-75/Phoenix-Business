@@ -12,7 +12,6 @@ import { CartDrawerComponent } from './shared/cart-drawer/cart-drawer.component'
 import { ApiService } from './services/api.service';
 import { VoiceCallModalComponent } from './shared/voice-call-modal/voice-call-modal.component';
 
-import { PromoBannerComponent } from './shared/components/promo-banner/promo-banner.component';
 import { TermsGateComponent } from './shared/components/terms-gate/terms-gate.component';
 
 @Component({
@@ -30,11 +29,9 @@ import { TermsGateComponent } from './shared/components/terms-gate/terms-gate.co
     CartFabComponent,
     CartDrawerComponent,
     VoiceCallModalComponent,
-    PromoBannerComponent,
     TermsGateComponent
   ],
   template: `
-    <app-promo-banner></app-promo-banner>
     <app-terms-gate></app-terms-gate>
     @defer (on idle) {
       <app-background-animation></app-background-animation>

@@ -10,11 +10,12 @@ import { VoiceCallService } from '../services/voice-call.service';
 import { SeoService } from '../services/seo.service';
 import { GroupBuyStripComponent } from '../shared/group-buy-strip/group-buy-strip.component';
 import { LottiePlayerComponent } from '../shared/lottie/lottie-player.component';
+import { DealCardComponent } from '../shared/deal-card/deal-card.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, CommonModule, ScrollRevealDirective, LightTrackDirective, TiltCardDirective, SafePipe, GroupBuyStripComponent, LottiePlayerComponent],
+  imports: [RouterLink, CommonModule, ScrollRevealDirective, LightTrackDirective, TiltCardDirective, SafePipe, GroupBuyStripComponent, LottiePlayerComponent, DealCardComponent],
   templateUrl: './home.component.html'
 })
 export class HomeComponent implements OnInit {
