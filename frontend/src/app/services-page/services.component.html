@@ -126,6 +126,28 @@
 
     </section>
 
+    <!-- Already have a website: the one-time Makeover -->
+    <section class="mb-12 sm:mb-20 p-6 sm:p-8 rounded-2xl border border-orange-500/30 bg-gradient-to-br from-orange-600/10 via-transparent to-transparent">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-6">
+        <div class="flex-1">
+          <span class="text-orange-500 font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-[10px] block mb-2">Already Have a Website?</span>
+          <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight">Website Makeover: One Payment, No Subscription</h2>
+          <p class="text-sm text-white/60 mt-3 max-w-3xl leading-relaxed">If your current website just needs to be made better, the Makeover is a professional improvement pass over the site you already have: speed, phone experience, tap-to-call and contact paths, trust elements, and design polish. One flat payment, and nothing monthly, ever.</p>
+        </div>
+        <div class="shrink-0 text-left lg:text-right">
+          <div class="text-3xl font-black text-white">
+            <ng-container *ngIf="makeoverPrice() && makeoverPrice().discountPercent > 0">
+              <span class="line-through text-white/40 text-xl mr-2">$549.00</span>${{ (makeoverPrice().finalPrice / 100).toFixed(2) }}
+            </ng-container>
+            <ng-container *ngIf="!makeoverPrice() || makeoverPrice().discountPercent === 0">$549.00</ng-container>
+          </div>
+          <p class="text-xs text-white/50 mt-1" *ngIf="makeoverPrice() && makeoverPrice().discountPercent > 0">{{ makeoverPrice().discountPercent }}% off with the current promotion</p>
+          <p class="text-xs text-white/50 mt-1">One-time. No subscription. No monthly fee.</p>
+          <a routerLink="/services/website-makeover" class="inline-block mt-4 btn-fire press-spring">See the Makeover</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Configure and check out: this is the store -->
     <section id="configurator" class="mb-12 sm:mb-20 scroll-mt-28">
       <div class="mb-6 sm:mb-8">

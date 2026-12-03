@@ -26,6 +26,11 @@ export const routes: Routes = [
   },
   { path: 'full-stack-development', redirectTo: 'services/full-stack-development', pathMatch: 'full' },
   { path: 'full-stack', redirectTo: 'services/full-stack-development', pathMatch: 'full' },
+  {
+    path: 'services/website-makeover',
+    loadComponent: () => import('./services-page/website-makeover.component').then(m => m.WebsiteMakeoverComponent)
+  },
+  { path: 'website-makeover', redirectTo: 'services/website-makeover', pathMatch: 'full' },
   { 
     path: 'services/custom-websites', 
     loadComponent: () => import('./services-page/custom-websites.component').then(m => m.CustomWebsitesComponent) 

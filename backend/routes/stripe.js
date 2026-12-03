@@ -21,6 +21,8 @@ router.get('/free-order-status', freeOrderStatus);
 router.post('/validate-discount', validateDiscount);
 router.post('/checkout', retiredDataSales, verifyStripe, createServiceCheckout);
 router.post('/unified-checkout', retiredDataSales, verifyStripe, unifiedCheckout);
+const { createMakeoverCheckout } = require('../services/makeover.service');
+router.post('/makeover-checkout', verifyStripe, createMakeoverCheckout);
 router.get('/cancellation-quote/:contractId', cancellationQuote);
 router.post('/checkout-cancellation', checkoutCancellation);
 router.post('/create-portal-session', verifyStripe, createPortalSession);

@@ -175,6 +175,9 @@ export class ServicesComponent implements OnInit {
   }
 
   readonly discountPercentage = signal(0);
+  // Website Makeover strip: live price block from the pricing endpoint
+  // (null until it loads; the strip falls back to the $549 list price).
+  readonly makeoverPrice = signal<any>(null);
 
   tiers = signal<ServiceTier[]>([
     {
@@ -291,6 +294,7 @@ export class ServicesComponent implements OnInit {
     this.api.get<any>('stripe/pricing').subscribe({
       next: (data) => {
         this.discountPercentage.set(data.discountPercentage || 0);
+        if (data.makeover) this.makeoverPrice.set(data.makeover);
         const formatBase = (cents: number) => cents ? Math.round(cents / 100).toString() : null;
         const formatPrice = (cents: number, pct: number) => cents ? (Math.round(cents * (1 - pct / 100)) / 100).toFixed(2) : null;
         

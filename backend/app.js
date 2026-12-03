@@ -348,6 +348,21 @@ const pricingHandler = (req, res) => {
         enterprise_monthly: enterprise.monthly,
         data: isTestMode ? 100 : parseInt(process.env.PRICE_DATA || '24900')
       };
+    })(),
+    // Website Makeover: flat one-time service, no monthly. Computed by
+    // the same function checkout charges with, so the displayed price
+    // always equals the charged price.
+    makeover: (() => {
+      const { quoteMakeover } = require('./services/makeover.service');
+      const q = quoteMakeover();
+      return {
+        name: q.name,
+        basePrice: q.baseCents,
+        discountPercent: q.discountPercent,
+        discountAmount: q.discountCents,
+        finalPrice: q.finalCents,
+        promotionName: q.promotionName
+      };
     })()
   });
 };

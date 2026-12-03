@@ -1123,6 +1123,19 @@ const stripeWebhook = async (req, res) => {
                 return res.json({ received: true });
             }
 
+            // Website Makeover: a one-time improvement service with no
+            // subscription and no contract. Claim the frozen order and
+            // send its notifications.
+            if (session.metadata && session.metadata.purpose === 'makeover_purchase') {
+                try {
+                    const { applyMakeoverPurchase } = require('../services/makeover.service');
+                    await applyMakeoverPurchase(session);
+                } catch (makeoverErr) {
+                    console.error('[STRIPE] Makeover purchase handling failed:', makeoverErr.message);
+                }
+                return res.json({ received: true });
+            }
+
             if (session.metadata && session.metadata.action === 'cancellation_payment') {
                 try {
                     const subId = session.metadata.subscriptionId;

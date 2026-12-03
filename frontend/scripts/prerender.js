@@ -205,6 +205,7 @@ const routes = [
         <h2>Specialized Service Areas</h2>
         <ul>
           <li><a href="/services/custom-websites">Custom Website Development</a> — Bespoke web engineering without DIY builder limitations.</li>
+          <li><a href="/services/website-makeover">Website Makeover</a>: a one-time improvement pass over a website you already have. Flat $549, no subscription.</li>
           <li><a href="/services/automation">Business Process Automation</a> — Form routing, SMS/email alerts, and CRM workflows.</li>
           <li><a href="/services/ai-solutions">AI Solutions &amp; Assistants</a> — Web voice tools, grounded chatbots, and triage.</li>
           <li><a href="/data-cleanup">Data Cleaning &amp; Organization</a> — Spreadsheet formatting, deduplication, and reports.</li>
@@ -275,6 +276,41 @@ const routes = [
         "@type": "Organization",
         "name": "Phoenix Websites AI",
         "url": "https://phoenixwebsites.ai"
+      }
+    }
+  },
+  {
+    path: '/services/website-makeover',
+    title: 'Website Makeover Service | Phoenix Websites AI',
+    description: 'Already have a website? The Website Makeover is a one-time improvement pass over your existing site: speed, phone experience, contact paths, trust, and design polish. Flat $549, no subscription.',
+    canonicalUrl: 'https://phoenixwebsites.ai/services/website-makeover',
+    heading: 'Website Makeover',
+    content: `
+      <article class="service-detail">
+        <h1>Website Makeover</h1>
+        <p>Already have a website, but it is slow, dated, or not bringing in customers? The Website Makeover is a professional improvement pass over the site you already have, done for you for one flat payment.</p>
+
+        <h2>What Gets Made Better</h2>
+        <p>Speed fixes, phone experience, tap-to-call and contact paths, trust elements, design polish, and search basics (page titles and search descriptions written properly).</p>
+
+        <h2>Price and Terms</h2>
+        <p>Flat $549 one-time. Any active site-wide promotion applies at checkout. No subscription, no monthly fee, no commitment, and nothing further is charged. The makeover improves the website you have: it is not a rebuild, it does not move your hosting, and it does not include an ongoing care plan. After payment, Carter reviews your site and emails you the improvement plan before work starts.</p>
+        <a href="/services">See all services and packages</a>
+      </article>
+    `,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Website Makeover",
+      "provider": {
+        "@type": "Organization",
+        "name": "Phoenix Websites AI",
+        "url": "https://phoenixwebsites.ai"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "USD",
+        "price": "549"
       }
     }
   },
