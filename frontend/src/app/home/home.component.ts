@@ -1,8 +1,6 @@
 import { ConversionService } from '../services/conversion.service';
-import { Component, signal, computed, inject, OnInit, afterNextRender, OnDestroy } from '@angular/core';
+import { Component, signal, computed, inject, OnInit } from '@angular/core';
 import { ApiService } from '../services/api.service';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SafePipe } from '../shared/pipes/safe.pipe';
@@ -13,15 +11,13 @@ import { SeoService } from '../services/seo.service';
 import { GroupBuyStripComponent } from '../shared/group-buy-strip/group-buy-strip.component';
 import { LottiePlayerComponent } from '../shared/lottie/lottie-player.component';
 
-gsap.registerPlugin(ScrollTrigger);
-
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [RouterLink, CommonModule, ScrollRevealDirective, LightTrackDirective, TiltCardDirective, SafePipe, GroupBuyStripComponent, LottiePlayerComponent],
   templateUrl: './home.component.html'
 })
-export class HomeComponent implements OnInit, OnDestroy {
+export class HomeComponent implements OnInit {
   private seo = inject(SeoService);
   private conversions = inject(ConversionService);
   public api = inject(ApiService);
@@ -51,12 +47,6 @@ export class HomeComponent implements OnInit, OnDestroy {
       desc: 'A working demo for a coffee subscription business: recurring orders, delivery scheduling, and customer accounts.'
     }
   ];
-
-  constructor() {
-    afterNextRender(() => {
-      this.initAnimations();
-    });
-  }
 
   ngOnInit() {
     this.seo.updateMeta({
@@ -186,19 +176,4 @@ export class HomeComponent implements OnInit, OnDestroy {
     document.getElementById('audit')?.scrollIntoView({ behavior: 'smooth' });
   }
 
-  ngOnDestroy() {
-    ScrollTrigger.getAll().forEach(t => t.kill());
-  }
-
-  private initAnimations() {
-    // Hero Reveal
-    gsap.from('.hero-reveal', {
-      y: 60,
-      opacity: 0,
-      duration: 1.5,
-      ease: 'power4.out',
-      stagger: 0.15,
-      delay: 0.5
-    });
-  }
 }
