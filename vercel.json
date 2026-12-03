@@ -12,6 +12,7 @@
     }
   },
   "redirects": [
+    { "source": "/audit", "destination": "https://audit.phoenixwebsites.ai", "permanent": false },
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/custom-websites", "destination": "/services/custom-websites", "permanent": true },
     { "source": "/custom-website-development", "destination": "/services/custom-websites", "permanent": true },
