@@ -25,9 +25,11 @@ const Lead = require('../models/Lead');
 const Request = require('../models/AuditRequest');
 const ownerOnly = require('../middleware/growth-admin');
 const { createCaptureHandler } = require('../services/capture.service');
+const { subscribeToMarketingList } = require('../services/marketing-list.service');
 const { rateLimit } = require('express-rate-limit');
 router.post('/capture', rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: 'draft-8', legacyHeaders: false }), createCaptureHandler({
     Request,
+    subscribe: data => subscribeToMarketingList(data.email, 'phoenix-audit-form', data.website),
     notify: data => transporter.sendMail({
         from: process.env.EMAIL_USER,
         to: process.env.EMAIL_USER,

@@ -154,6 +154,7 @@ export class HomeComponent implements OnInit {
       businessName: formData.get('businessName'),
       message: formData.get('requirements'),
       website: formData.get('website'),
+      formSource: 'audit',
       attribution: Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(key => [key, new URLSearchParams(location.search).get(key)]))
     };
 
