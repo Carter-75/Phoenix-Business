@@ -232,7 +232,11 @@ export class NavbarComponent implements OnInit, OnDestroy {
   scrollToAudit() {
     this.mobileMenuOpen.set(false);
     this.updateBodyScroll();
-    const audit = document.querySelector('input[type="email"]') || document.querySelector('.audit-section');
+    // Land on the TOP of the audit section, heading first (Carter,
+    // Dec 3, 2026). This used to aim at the email input inside the
+    // form, which scrolled far past the heading. The section carries
+    // scroll-mt-24 so it stops just under the floating nav.
+    const audit = document.getElementById('audit') || document.querySelector('.audit-section') || document.querySelector('input[type="email"]');
     if (audit) {
       audit.scrollIntoView({ behavior: 'smooth' });
     } else {
