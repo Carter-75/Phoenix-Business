@@ -9,7 +9,7 @@ const getDynamicPolicies = (contractData = {}) => {
 
     let commitmentText = '';
     if (tier === 'simple') {
-        commitmentText = `- Simple Launch Subscription: You agree to a one-time setup fee of $${(setupFee / 100).toFixed(2)} and recurring monthly payments of $${(monthlyFee / 100).toFixed(2)}. The first monthly payment is due after the 30-day subscription trial. The setup fee is due at checkout. The twelve-month commitment, renewal, cancellation, and separate website buyout provisions below apply.`;
+        commitmentText = `- Starter Launch Website: You agree to a one-time setup fee of $${(setupFee / 100).toFixed(2)} and recurring monthly payments of $${(monthlyFee / 100).toFixed(2)}. The first monthly payment is due after the 30-day subscription trial. The setup fee is due at checkout. The twelve-month commitment, renewal, cancellation, and separate website buyout provisions below apply.`;
     } else {
         commitmentText = `- Subscription Service: This subscription requires a mandatory minimum commitment of twelve (12) consecutive months. You have agreed to a $${(setupFee / 100).toFixed(2)} setup fee and $${(monthlyFee / 100).toFixed(2)} monthly payments. The setup fee is due at checkout. Monthly billing starts after the 30-day subscription trial.\n- Price Lock Guarantee: Your monthly subscription price for this specific website project is permanently locked in for the lifetime of your continuous subscription. Even if our public rates increase in the future, your monthly fee for this project will never go up. Note that this guarantee applies strictly on a per-project basis; any additional websites or distinct projects you commission from Phoenix will be subject to the pricing and a separate contract applicable at that time.`;
     }
@@ -61,7 +61,7 @@ For commercial accounts, in the event of a material payment default requiring re
 
 9. Service Scope & Optional Support Add-On Lifecycle
 The base monthly managed cloud care fee includes cloud edge hosting, SSL certificates, automated daily snapshots, uptime monitoring, and base tier maintenance. Optional support duration add-ons (6, 12, or 24 months) provide priority ticket triage, multi-browser compatibility patching, dependency vulnerability updates, and minor update request allocations (up to 1.5 engineering hours per request; expiring monthly with zero rollover). Optional support does not automatically renew and concludes strictly at the end of its contracted duration, at which time monthly support billing ceases in Stripe without affecting the underlying base website agreement.
-For clients selecting 24-Month Architecture Assurance: if the base website agreement renews at Month 12, support continues seamlessly in hosted mode into Year 2. If the client submits a timely non-renewal of the base website at Month 12, Phoenix cloud hosting terminates with zero continuing hosting charges, and the remaining 12 months of support automatically transition into Self-Hosted / Transition Support for Months 13–24 at the client's contracted locked monthly rate. Self-hosted transition support covers source-code bug fixes, dependency updates, security patches, deployment troubleshooting on client infrastructure, and 6 minor requests per month. Normal contract completion includes delivery of compiled production runtime assets under a non-exclusive deployment license; transfer of the uncompiled source code repository and complete intellectual property assignment remains governed exclusively by the optional 50% setup Buyout Fee under Section 7. Early termination of support creates a liquidated damages obligation of 50% of the remaining monthly support commitment fees under Wassenaar v. Panos, calculated strictly separate from base website damages.
+For clients selecting 24-Month Architecture Assurance: if the base website agreement renews at Month 12, support continues seamlessly in hosted mode into Year 2. If the client submits a timely non-renewal of the base website at Month 12, Phoenix cloud hosting terminates with zero continuing hosting charges, and the remaining 12 months of support automatically transition into Self-Hosted / Transition Support for Months 13–24 at the client's contracted locked monthly rate. Self-hosted transition support covers source-code bug fixes, dependency updates, security patches, deployment troubleshooting on client infrastructure, and 6 minor requests per month. Normal contract completion includes delivery of compiled production runtime assets under a non-exclusive deployment license; transfer of the uncompiled source code repository and complete intellectual property assignment remains governed exclusively by the optional 50% setup Buyout Fee under Section 5. Early termination of support creates a liquidated damages obligation of 50% of the remaining monthly support commitment fees under Wassenaar v. Panos, calculated strictly separate from base website damages.
 
 10. Limitation of Liability
 IN NO EVENT SHALL PHOENIX WEBSITES AI BE LIABLE FOR ANY INDIRECT, CONSEQUENTIAL, INCIDENTAL, SPECIAL, OR PUNITIVE DAMAGES ARISING OUT OF OR RELATED TO THIS AGREEMENT. TOTAL AGGREGATE LIABILITY SHALL BE STRICTLY LIMITED TO THE TOTAL AMOUNT PAID BY CLIENT TO PHOENIX IN THE THREE (3) MONTHS PRECEDING THE CLAIM.
@@ -78,19 +78,39 @@ PRIVACY POLICY
 Last Updated: ${currentDate}
 
 1. Information We Collect
-We collect information that you provide directly to us, such as name, contact information, business details, and payment information processed via Stripe.
+We collect information that you provide directly to us, such as when you request a free guide, inquire about services, or create an account. This may include:
+- Name and contact information (email address)
+- Business details (business name, project requirements)
+- Payment information (processed securely via Stripe)
+- If you link a bank account to receive referral payouts, your bank and identity details are collected directly by Stripe during its hosted payout setup; Phoenix never receives or stores your bank account numbers
+- Communications you send to us
 
 2. Legal Basis for Processing
-We process data under "Legitimate Interest" to offer relevant digital infrastructure services to professional entities.
+Under GDPR and other relevant privacy standards, our legal basis for collecting and processing B2B data (including cold outreach) is "Legitimate Interest". We process data to offer relevant digital infrastructure services to professional entities.
 
 3. How We Use Your Data
-Data is used to provide services, process payments, and communicate project updates or technical roadmaps.
+Phoenix uses the collected data for various purposes:
+- To provide and maintain our services
+- To send requested resources (e.g., AI Implementation Guides)
+- To process payments and subscriptions
+- To pay referral rewards to your linked bank account
+- To communicate about project updates or technical roadmaps
+- To monitor service usage and performance
 
 4. Data Security
-We implement industry-standard security measures, including SSL and secure third-party processors like Stripe and MongoDB Atlas.
+We implement industry-standard security measures to protect your personal data. However, no method of transmission over the Internet or electronic storage is 100% secure. We utilize encrypted connections (SSL) and secure third-party processors like Stripe and MongoDB Atlas to ensure maximum protection.
 
 5. Your Rights
-You have the right to access, correct, or delete your personal information at any time.
+You have the right to access, correct, or delete your personal information at any time. You can unsubscribe from our automated outreach via the link in our emails or by contacting us directly.
+
+6. Cookies & Tracking
+We use cookies, web beacons, and similar tracking technologies to track activity on our platform, analyze usage patterns, and improve the user experience. You can instruct your browser to refuse all cookies, but some parts of our service may not function properly without them.
+
+7. Third-Party Sharing
+We do not sell your personal data. We only share your data with trusted third-party service providers who assist us in operating our infrastructure (e.g., Vercel, MongoDB Atlas, Stripe). These third parties have access to your personal data only to perform these tasks on our behalf and are obligated not to disclose or use it for any other purpose. We may also disclose your information if legally required to do so by a valid subpoena or court order.
+
+8. Data Retention
+We will retain your personal information only for as long as is necessary for the purposes set out in this Privacy Policy, including to comply with our legal, tax, or accounting obligations, resolve disputes, and enforce our legal agreements.
         `,
         REFUND_POLICY: `
 REFUND POLICY
