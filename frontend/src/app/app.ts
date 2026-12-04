@@ -10,6 +10,7 @@ import { AiBotComponent } from './shared/ai-bot/ai-bot.component';
 import { CartFabComponent } from './shared/cart-fab/cart-fab.component';
 import { CartDrawerComponent } from './shared/cart-drawer/cart-drawer.component';
 import { ApiService } from './services/api.service';
+import { PhoenixSettingsService } from './services/phoenix-settings.service';
 import { VoiceCallModalComponent } from './shared/voice-call-modal/voice-call-modal.component';
 
 import { TermsGateComponent } from './shared/components/terms-gate/terms-gate.component';
@@ -35,7 +36,11 @@ import { TermsGateComponent } from './shared/components/terms-gate/terms-gate.co
     <app-terms-gate></app-terms-gate>
     @defer (on idle) {
       <app-background-animation></app-background-animation>
-      <app-phoenix-birds></app-phoenix-birds>
+    }
+    @if (settings.phoenixesEnabled()) {
+      @defer (on idle) {
+        <app-phoenix-birds></app-phoenix-birds>
+      }
     }
     <div class="fire-container">
       <div class="fire-bar" style="left: 10%; animation-delay: 0s;"></div>
@@ -64,6 +69,10 @@ import { TermsGateComponent } from './shared/components/terms-gate/terms-gate.co
 export class App implements OnInit {
   api = inject(ApiService);
   router = inject(Router);
+  // The birds layer (and its Three.js chunk) only loads when the owner
+  // has the Site Phoenixes switch on; it defaults off, so normal visits
+  // never download it.
+  settings = inject(PhoenixSettingsService);
   discountPercentage = signal(0);
   pageEntering = signal(false);
   // The footer renders only after the first page has settled. Painting
