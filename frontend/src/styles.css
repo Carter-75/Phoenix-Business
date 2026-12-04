@@ -255,13 +255,15 @@
 /* Hero entrance: pure CSS so it starts with the first paint instead of
    waiting for the app to boot. The old script-driven reveal held the
    hero text invisible until after bootstrap, which pushed the hero
-   paragraph's paint out to 8.3s in Google's mobile speed test. */
+   paragraph's paint out to 8.3s in Google's mobile speed test. The
+   rise is transform-only (no opacity fade): a fading hero counts as
+   unpainted in speed tests until the fade finishes, which pushed the
+   hero's counted paint out by the full animation every load. */
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(26px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(26px); }
+  to { transform: translateY(0); }
 }
 .hero-in {
-  opacity: 0;
   animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .hero-in-d1 { animation-delay: 0.08s; }
