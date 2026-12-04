@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, OnDestroy, ViewChild, NgZone, inject, effect } from '@angular/core';
+import { Component, ElementRef, OnInit, OnDestroy, ViewChild, NgZone, inject, effect, Injector, runInInjectionContext } from '@angular/core';
 import * as THREE from 'three';
 import { PhoenixSettingsService } from '../../services/phoenix-settings.service';
 
@@ -106,6 +106,7 @@ export class PhoenixBirdsComponent implements OnInit, OnDestroy {
   private readonly boundResize = () => this.onResize();
 
   private settings = inject(PhoenixSettingsService);
+  private injector = inject(Injector);
 
   constructor(private ngZone: NgZone) {
     effect(() => {
@@ -123,13 +124,16 @@ export class PhoenixBirdsComponent implements OnInit, OnDestroy {
     // ViewChild is resolved before any start can run. The master
     // switch defaults to false and only flips when the server value
     // loads, so in the normal off state this effect never starts
-    // anything.
-    effect(() => {
-      if (this.settings.phoenixesEnabled()) {
-        this.start();
-      } else {
-        this.stop();
-      }
+    // anything. Creating an effect outside an injection context
+    // throws NG0203, so it is created through runInInjectionContext.
+    runInInjectionContext(this.injector, () => {
+      effect(() => {
+        if (this.settings.phoenixesEnabled()) {
+          this.start();
+        } else {
+          this.stop();
+        }
+      });
     });
   }
 

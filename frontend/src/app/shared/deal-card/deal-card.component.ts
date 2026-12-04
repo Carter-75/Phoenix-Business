@@ -33,7 +33,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
         </span>
         <span *ngIf="!banner().endsLabel"></span>
         <a [routerLink]="banner().ctaLink || '/services'"
-           class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[var(--theme-primary)] underline underline-offset-4 hover:text-white transition-colors">
+           class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[var(--theme-primary)] brightness-150 underline underline-offset-4 hover:text-white transition-colors">
           Claim the deal
           <i class="fas fa-arrow-right text-[9px]" aria-hidden="true"></i>
         </a>
