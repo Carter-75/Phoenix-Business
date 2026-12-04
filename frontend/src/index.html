@@ -1,13 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" class="overflow-x-hidden">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18440324740"></script>
+  <!-- Google tag (gtag.js). The stub and config queue immediately; the
+       library itself loads once the page has settled (or on first
+       interaction) so a third-party script never competes with the
+       site's own first paint. Queued calls register when it arrives. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-18440324740');
+    (function () {
+      var loaded = false;
+      function loadTag() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18440324740';
+        document.head.appendChild(s);
+      }
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+        window.addEventListener(ev, loadTag, { once: true, passive: true });
+      });
+      window.addEventListener('load', function () { setTimeout(loadTag, 2500); });
+    })();
   </script>
   <meta charset="utf-8">
   <title>Phoenix Websites AI | AI-Powered Full-Stack Web Development</title>

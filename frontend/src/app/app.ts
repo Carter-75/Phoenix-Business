@@ -54,7 +54,7 @@ import { TermsGateComponent } from './shared/components/terms-gate/terms-gate.co
     <main id="main-content" [class.page-enter]="pageEntering()">
       <router-outlet></router-outlet>
     </main>
-    @defer (on timer(2000)) {
+    @defer (on idle) {
       <app-review-popup></app-review-popup>
       <app-cart-fab></app-cart-fab>
       <app-cart-drawer></app-cart-drawer>
