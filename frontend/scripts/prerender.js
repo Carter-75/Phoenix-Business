@@ -15,7 +15,7 @@ const routes = [
   {
     path: '/',
     title: 'Phoenix Websites AI | AI-Powered Full-Stack Web Development',
-    description: 'Phoenix Websites AI is an AI-native full-stack web development company. We build complete custom websites and web applications using AI acceleration with senior human engineering oversight.',
+    description: 'Phoenix Websites AI builds custom websites and web applications with AI acceleration and senior human engineering oversight, managed for you from launch on.',
     canonicalUrl: 'https://phoenixwebsites.ai/',
     heading: 'AI-Powered Full-Stack Web Development',
     content: `

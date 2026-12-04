@@ -56,7 +56,9 @@ import { TermsGateComponent } from './shared/components/terms-gate/terms-gate.co
       <app-ai-bot></app-ai-bot>
       <app-voice-call-modal></app-voice-call-modal>
     }
-    <app-footer></app-footer>
+    @if (showFooter()) {
+      <app-footer></app-footer>
+    }
   `,
 })
 export class App implements OnInit {
@@ -64,6 +66,12 @@ export class App implements OnInit {
   router = inject(Router);
   discountPercentage = signal(0);
   pageEntering = signal(false);
+  // The footer renders only after the first page has settled. Painting
+  // it immediately puts it at the bottom of a still-short page, and the
+  // incoming page content then shoves it down the screen, which is a
+  // large layout shift. Revealed after the first navigation, it appears
+  // directly in its final position.
+  showFooter = signal(false);
   private leaving = false;
 
   ngOnInit() {
@@ -107,6 +115,9 @@ export class App implements OnInit {
     }, true);
     this.router.events.subscribe((e) => {
       if (e instanceof NavigationEnd) {
+        if (!this.showFooter()) {
+          requestAnimationFrame(() => requestAnimationFrame(() => this.showFooter.set(true)));
+        }
         this.pageEntering.set(false);
         requestAnimationFrame(() => {
           this.pageEntering.set(true);
