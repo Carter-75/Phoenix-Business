@@ -9,11 +9,14 @@ import { ConnectPanelComponent } from '../connect-panel/connect-panel.component'
   template: `
     <footer class="px-3 sm:px-6 pb-3 sm:pb-4 pt-6">
       <div class="glass-panel max-w-[1400px] mx-auto px-8 sm:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-8 md:gap-12">
-      <div class="flex items-center gap-2.5">
-        <span class="flex items-center justify-center w-8 h-8 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/30">
-          <i class="fa-solid fa-fire text-[#FF4D00] text-sm" aria-hidden="true"></i>
-        </span>
-        <span class="text-[11px] sm:text-xs font-black uppercase tracking-[0.22em] text-white">Phoenix <span class="text-[#FF4D00]">Websites AI</span></span>
+      <div class="flex flex-col items-center md:items-start gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="flex items-center justify-center w-8 h-8 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/30">
+            <i class="fa-solid fa-fire text-[#FF4D00] text-sm" aria-hidden="true"></i>
+          </span>
+          <span class="text-[11px] sm:text-xs font-black uppercase tracking-[0.22em] text-white">Phoenix <span class="text-[#FF4D00]">Websites AI</span></span>
+        </div>
+        <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-orange-500/80">Soar higher. Blaze brighter.</span>
       </div>
 
       <div class="flex flex-wrap justify-center gap-6 sm:gap-12 text-[10px] font-black uppercase tracking-[0.4em] text-white/30">
