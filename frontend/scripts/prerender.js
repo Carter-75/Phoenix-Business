@@ -121,13 +121,39 @@ const routes = [
           "telephone": "+1-760-334-7874",
           "description": "Phoenix Websites AI is an AI-native full-stack web development company that builds complete custom websites and web applications with senior human oversight.",
           "founder": {
-            "@type": "Person",
-            "name": "Carter Moyer",
-            "url": "https://carter-portfolio.fyi"
+            "@id": "https://phoenixwebsites.ai/#carter-moyer"
           },
           "sameAs": [
+            "https://www.linkedin.com/in/carter-moyer-66993b24a",
+            "https://carter-portfolio.fyi",
+            "https://github.com/Carter-75",
             "https://www.youtube.com/channel/UCfawV121RAj1CYU69Nk69Rg",
             "https://www.patreon.com/PhoenixWebsites"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://phoenixwebsites.ai/#carter-moyer",
+          "name": "Carter Moyer",
+          "url": "https://carter-portfolio.fyi",
+          "jobTitle": "Founder and Engineer",
+          "description": "Carter Moyer is the founder and engineer of Phoenix Websites AI, an AI-native web development studio based in La Crosse, Wisconsin.",
+          "worksFor": {
+            "@id": "https://phoenixwebsites.ai/#organization"
+          },
+          "homeLocation": {
+            "@type": "Place",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "La Crosse",
+              "addressRegion": "WI",
+              "addressCountry": "US"
+            }
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/carter-moyer-66993b24a",
+            "https://carter-portfolio.fyi",
+            "https://github.com/Carter-75"
           ]
         },
         {
@@ -409,8 +435,8 @@ const routes = [
   },
   {
     path: '/about',
-    title: 'About & Engineering Philosophy | Phoenix Websites AI',
-    description: 'Learn about Phoenix Websites AI, lead developer Carter Moyer, and our zero-latency engineering philosophy. Based in Wisconsin, USA.',
+    title: 'About Carter Moyer, Founder of Phoenix Websites AI',
+    description: 'Meet Carter Moyer, founder and engineer of Phoenix Websites AI, an AI-native web studio based in Wisconsin, USA, and the engineering philosophy behind it.',
     canonicalUrl: 'https://phoenixwebsites.ai/about',
     heading: 'About Phoenix Websites AI',
     content: `
@@ -427,8 +453,63 @@ const routes = [
     `,
     schema: {
       "@context": "https://schema.org",
-      "@type": "AboutPage",
-      "name": "About Phoenix Websites AI"
+      "@graph": [
+        {
+          "@type": "AboutPage",
+          "name": "About Carter Moyer, Founder of Phoenix Websites AI",
+          "url": "https://phoenixwebsites.ai/about",
+          "mainEntity": {
+            "@id": "https://phoenixwebsites.ai/#carter-moyer"
+          },
+          "about": {
+            "@id": "https://phoenixwebsites.ai/#organization"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://phoenixwebsites.ai/#carter-moyer",
+          "name": "Carter Moyer",
+          "url": "https://carter-portfolio.fyi",
+          "jobTitle": "Founder and Engineer",
+          "description": "Carter Moyer is the founder and engineer of Phoenix Websites AI, an AI-native web development studio based in La Crosse, Wisconsin.",
+          "worksFor": {
+            "@id": "https://phoenixwebsites.ai/#organization"
+          },
+          "homeLocation": {
+            "@type": "Place",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "La Crosse",
+              "addressRegion": "WI",
+              "addressCountry": "US"
+            }
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/carter-moyer-66993b24a",
+            "https://carter-portfolio.fyi",
+            "https://github.com/Carter-75"
+          ]
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://phoenixwebsites.ai/#organization",
+          "name": "Phoenix Websites AI",
+          "url": "https://phoenixwebsites.ai",
+          "logo": "https://phoenixwebsites.ai/logo.png",
+          "email": "hello@phoenixwebsites.ai",
+          "telephone": "+1-760-334-7874",
+          "founder": {
+            "@id": "https://phoenixwebsites.ai/#carter-moyer"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/carter-moyer-66993b24a",
+            "https://carter-portfolio.fyi",
+            "https://github.com/Carter-75",
+            "https://www.youtube.com/channel/UCfawV121RAj1CYU69Nk69Rg",
+            "https://www.patreon.com/PhoenixWebsites"
+          ]
+        }
+      ]
     }
   },
   {
