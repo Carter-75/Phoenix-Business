@@ -36,6 +36,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
               <a href="/services" (click)="navGo($event, '/services')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/services'">Services</a>
               <a href="/data-cleanup" (click)="navGo($event, '/data-cleanup')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/data-cleanup'">Data Cleanup</a>
               <a href="/reviews" (click)="navGo($event, '/reviews')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/reviews'">Reviews</a>
+              <a href="/phoenix-fall" (click)="navGo($event, '/phoenix-fall')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/phoenix-fall'">Phoenix Fall</a>
               <a *ngIf="api.currentUser()" href="/dashboard" (click)="navGo($event, '/dashboard')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/dashboard'">Dashboard</a>
               <a *ngIf="isOwner()" href="/owner" (click)="navGo($event, '/owner')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/owner'">Owner</a>
               <a href="https://carter-portfolio.fyi" target="_blank" class="nav-link !py-2 !px-1.5 !tracking-[0.28em] !text-orange-500/80 hover:!text-orange-500">Portfolio</a>
@@ -112,6 +113,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
             <a href="/services" (click)="navGo($event, '/services')" class="text-2xl font-black uppercase tracking-[0.18em] py-2.5 hover:text-[#FF4D00] transition-colors" [class.text-[#FF4D00]]="currentPath() === '/services'">Services</a>
             <a href="/data-cleanup" (click)="navGo($event, '/data-cleanup')" class="text-2xl font-black uppercase tracking-[0.18em] py-2.5 hover:text-[#FF4D00] transition-colors" [class.text-[#FF4D00]]="currentPath() === '/data-cleanup'">Data Cleanup</a>
             <a href="/reviews" (click)="navGo($event, '/reviews')" class="text-2xl font-black uppercase tracking-[0.18em] py-2.5 hover:text-[#FF4D00] transition-colors" [class.text-[#FF4D00]]="currentPath() === '/reviews'">Reviews</a>
+            <a href="/phoenix-fall" (click)="navGo($event, '/phoenix-fall')" class="text-2xl font-black uppercase tracking-[0.18em] py-2.5 hover:text-[#FF4D00] transition-colors" [class.text-[#FF4D00]]="currentPath() === '/phoenix-fall'">Phoenix Fall</a>
 
             <div class="w-12 h-[1px] bg-white/10 my-3"></div>
 
