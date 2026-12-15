@@ -31,6 +31,10 @@ export const routes: Routes = [
     loadComponent: () => import('./services-page/website-makeover.component').then(m => m.WebsiteMakeoverComponent)
   },
   { path: 'website-makeover', redirectTo: 'services/website-makeover', pathMatch: 'full' },
+  {
+    path: 'phoenix-fall',
+    loadComponent: () => import('./phoenix-fall/phoenix-fall.component').then(m => m.PhoenixFallComponent)
+  },
   { 
     path: 'services/custom-websites', 
     loadComponent: () => import('./services-page/custom-websites.component').then(m => m.CustomWebsitesComponent) 

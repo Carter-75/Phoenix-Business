@@ -341,6 +341,45 @@ const routes = [
     }
   },
   {
+    path: '/phoenix-fall',
+    title: 'Phoenix Fall, a Free Action Game from Phoenix Websites AI',
+    description: 'Phoenix Fall is a free action game for Android from Phoenix Websites AI. Battle through 10 phoenix realms, beat the bosses, and complete the in-game challenges to earn a real 3D printed articulated phoenix, free. No purchase necessary.',
+    canonicalUrl: 'https://phoenixwebsites.ai/phoenix-fall',
+    heading: 'Phoenix Fall',
+    content: `
+      <article class="service-detail">
+        <h1>Phoenix Fall</h1>
+        <p>Battle through 10 phoenix realms, defeat the bosses, and rise stronger. Phoenix Fall is a free action game for Android, made by Phoenix Websites AI, coming soon to Google Play.</p>
+
+        <h2>The Phoenix You Can Hold</h2>
+        <p>Complete the full challenge set inside the game and you earn a real 3D printed articulated phoenix, free. It is printed in one piece, every segment moves, and winners pick from five color themes. No purchase necessary: nothing you can buy earns it, and the challenge list is the same for everyone. The phoenix itself is free; winners only cover shipping, at the actual cost, shown up front.</p>
+
+        <h2>Three Designs, Five Colors, Three Sizes</h2>
+        <p>We print three phoenix designs: the Articulated Phoenix (the game reward), the Standing Phoenix statue, and the Chained Phoenix statue. Every design comes in Classic Flame, Obsidian Ember, Frost, Cosmic Violet, and Emerald Grove, and in three sizes. A gift program for website clients is being prepared: a complimentary 3D printed phoenix in the client's choice of design and color theme, no charge and no shipping charge, ever. It has not started yet. Client gifts and game rewards are separate. Buying a website does not earn game rewards, and playing the game does not require buying anything.</p>
+        <a href="/services">See the website packages</a>
+      </article>
+    `,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Phoenix Fall",
+      "applicationCategory": "Game",
+      "operatingSystem": "Android",
+      "gamePlatform": "Google Play",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Phoenix Websites AI",
+        "url": "https://phoenixwebsites.ai"
+      },
+      "description": "A fast action game: battle through 10 phoenix realms, defeat the bosses, and rise stronger. Free to play. Completing the in-game challenge set earns a real 3D printed articulated phoenix, free, no purchase necessary.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "USD",
+        "price": "0"
+      }
+    }
+  },
+  {
     path: '/services/automation',
     title: 'Business Process Automation Services | Phoenix Websites AI',
     description: 'Streamline customer intake, lead notifications, SMS alerts, and CRM integrations with custom workflow automation from Phoenix Websites AI.',

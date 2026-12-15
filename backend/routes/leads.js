@@ -38,6 +38,22 @@ router.post('/capture', rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standard
         text: `Name: ${data.name}\nEmail: ${data.email}\nBusiness: ${data.businessName}\nWebsite: ${data.website}\nProject details: ${data.message}`
     })
 }));
+/**
+ * @route POST /api/leads/game-launch
+ * @desc Join the Phoenix Fall launch list. Subscribes the address to
+ * the one marketing list with source 'phoenix-fall-launch' (insert
+ * only: an unsubscribed address is never resubscribed). No lead or
+ * audit request is created; this is a game launch signup, nothing else.
+ */
+router.post('/game-launch', rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: 'draft-8', legacyHeaders: false }), async (req, res) => {
+    const email = String((req.body && req.body.email) || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).json({ error: 'Enter a valid email address.' });
+    }
+    const ok = await subscribeToMarketingList(email, 'phoenix-fall-launch', null);
+    if (!ok) return res.status(503).json({ error: 'The list is unavailable right now. Please try again.' });
+    res.json({ ok: true });
+});
 router.get('/requests', ownerOnly, async (req, res) => {
     try { res.json(await Request.find().sort({ createdAt: -1 }).limit(100).lean()); }
     catch { res.status(503).json({ error: 'Cannot load requests.' }); }
