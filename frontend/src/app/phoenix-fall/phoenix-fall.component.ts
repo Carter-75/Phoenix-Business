@@ -280,11 +280,11 @@ export class PhoenixFallComponent implements OnInit {
   ];
 
   themes: PhoenixTheme[] = [
-    { key: 'classic', name: 'Classic Flame', palette: 'Red, orange, and yellow, the original' },
-    { key: 'obsidian', name: 'Obsidian Ember', palette: 'Black and charcoal, ember tips' },
-    { key: 'frost', name: 'Frost', palette: 'White and ice blue' },
-    { key: 'cosmic', name: 'Cosmic Violet', palette: 'Purple and magenta' },
-    { key: 'emerald', name: 'Emerald Grove', palette: 'Emerald, teal, and lime' }
+    { key: 'classic', name: 'Classic Flame', palette: 'Red, orange, and yellow, with translucent flame fins' },
+    { key: 'obsidian', name: 'Obsidian Ember', palette: 'Sparkle black and grey, translucent ember fins' },
+    { key: 'frost', name: 'Frost', palette: 'Matte white, translucent ice blue fins' },
+    { key: 'cosmic', name: 'Cosmic Violet', palette: 'Lavender and pink, glow in the dark crest' },
+    { key: 'emerald', name: 'Emerald Grove', palette: 'Green and olive, oak accents, transparent leaf fins' }
   ];
 
   activeDesign(): PhoenixDesign {
