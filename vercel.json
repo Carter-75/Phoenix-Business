@@ -34,6 +34,7 @@
     { "source": "/data-cleanup", "destination": { "service": "frontend" } },
     { "source": "/group-buy", "destination": { "service": "frontend" } },
     { "source": "/phoenix-fall", "destination": { "service": "frontend" } },
+    { "source": "/website-makeover", "destination": { "service": "frontend" } },
     { "source": "/about", "destination": { "service": "frontend" } },
     { "source": "/reviews", "destination": { "service": "frontend" } },
     { "source": "/terms", "destination": { "service": "frontend" } },
