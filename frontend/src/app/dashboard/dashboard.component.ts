@@ -242,6 +242,56 @@ import { environment } from '../../environments/environment';
             <p *ngIf="phoenixSettings.everydayError()" class="text-xs text-red-400 font-bold mt-3">{{ phoenixSettings.everydayError() }}</p>
           </div>
 
+          <!-- AD VIDEO (OWNER ONLY) -->
+          <div *ngIf="isOwner()" class="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm mb-12 text-left max-w-lg mx-auto">
+            <div class="flex items-center gap-3 mb-2">
+              <i class="fa-solid fa-clapperboard text-orange-500"></i>
+              <h3 class="text-lg font-black text-white uppercase tracking-tight">Ad Video</h3>
+            </div>
+            <p class="text-slate-400 text-sm mb-5">The 31-second Phoenix Websites AI ad, playing in the video slot of the homepage "How I Build" section. It is on by default. When it is on, it takes the slot even if the How I Build video below is also on.</p>
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-sm font-bold" [class.text-emerald-400]="phoenixSettings.adVideoEnabled()" [class.text-slate-400]="!phoenixSettings.adVideoEnabled()">
+                {{ phoenixSettings.adVideoEnabled() ? 'On for everyone' : 'Off for everyone' }}
+              </span>
+              <button type="button" role="switch" [attr.aria-checked]="phoenixSettings.adVideoEnabled()"
+                      (click)="phoenixSettings.setAdVideoEnabled(!phoenixSettings.adVideoEnabled())"
+                      [disabled]="phoenixSettings.adVideoSaving()"
+                      class="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition-colors disabled:opacity-50"
+                      [class.bg-emerald-500]="phoenixSettings.adVideoEnabled()"
+                      [class.bg-white/15]="!phoenixSettings.adVideoEnabled()">
+                <span class="inline-block h-6 w-6 transform rounded-full bg-white transition-transform"
+                      [class.translate-x-7]="phoenixSettings.adVideoEnabled()"
+                      [class.translate-x-1]="!phoenixSettings.adVideoEnabled()"></span>
+              </button>
+            </div>
+            <p *ngIf="phoenixSettings.adVideoError()" class="text-xs text-red-400 font-bold mt-3">{{ phoenixSettings.adVideoError() }}</p>
+          </div>
+
+          <!-- HOW I BUILD VIDEO (OWNER ONLY) -->
+          <div *ngIf="isOwner()" class="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-sm mb-12 text-left max-w-lg mx-auto">
+            <div class="flex items-center gap-3 mb-2">
+              <i class="fa-solid fa-video text-orange-500"></i>
+              <h3 class="text-lg font-black text-white uppercase tracking-tight">How I Build Video</h3>
+            </div>
+            <p class="text-slate-400 text-sm mb-5">Carter's talking "How I Build" video on the homepage, the full build from start to finish. It is off by default, and it only shows when the Ad Video switch above is off. Turn both off and the section shows no video at all.</p>
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-sm font-bold" [class.text-emerald-400]="phoenixSettings.howIBuildVideoEnabled()" [class.text-slate-400]="!phoenixSettings.howIBuildVideoEnabled()">
+                {{ phoenixSettings.howIBuildVideoEnabled() ? 'On for everyone' : 'Off for everyone' }}
+              </span>
+              <button type="button" role="switch" [attr.aria-checked]="phoenixSettings.howIBuildVideoEnabled()"
+                      (click)="phoenixSettings.setHowIBuildVideoEnabled(!phoenixSettings.howIBuildVideoEnabled())"
+                      [disabled]="phoenixSettings.howIBuildVideoSaving()"
+                      class="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition-colors disabled:opacity-50"
+                      [class.bg-emerald-500]="phoenixSettings.howIBuildVideoEnabled()"
+                      [class.bg-white/15]="!phoenixSettings.howIBuildVideoEnabled()">
+                <span class="inline-block h-6 w-6 transform rounded-full bg-white transition-transform"
+                      [class.translate-x-7]="phoenixSettings.howIBuildVideoEnabled()"
+                      [class.translate-x-1]="!phoenixSettings.howIBuildVideoEnabled()"></span>
+              </button>
+            </div>
+            <p *ngIf="phoenixSettings.howIBuildVideoError()" class="text-xs text-red-400 font-bold mt-3">{{ phoenixSettings.howIBuildVideoError() }}</p>
+          </div>
+
           <button *ngIf="api.currentUser()" (click)="logout()" class="text-slate-500 hover:text-red-400 transition-colors text-xs font-bold uppercase tracking-widest mt-12 block mx-auto">
             Sign Out
           </button>

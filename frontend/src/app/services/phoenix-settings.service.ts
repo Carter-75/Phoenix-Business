@@ -38,6 +38,19 @@ export class PhoenixSettingsService {
   public everydaySaving = signal(false);
   public everydayError = signal<string | null>(null);
 
+  // Homepage video slot switches (Carter, Dec 16, 2026). Stored on
+  // the server (site settings) and controlled only from the owner's
+  // dashboard cards. The talking "How I Build" video defaults OFF;
+  // the ad video defaults ON and takes the slot when it is on. If
+  // both are on, the ad wins the slot. If both are off, the section
+  // shows no video at all.
+  public howIBuildVideoEnabled = signal(false);
+  public howIBuildVideoSaving = signal(false);
+  public howIBuildVideoError = signal<string | null>(null);
+  public adVideoEnabled = signal(true);
+  public adVideoSaving = signal(false);
+  public adVideoError = signal<string | null>(null);
+
   constructor() {
     this.loadFromStorage();
     this.loadGlobalSetting();
@@ -49,6 +62,10 @@ export class PhoenixSettingsService {
         this.phoenixesEnabled.set(!!res?.phoenixesEnabled);
         const pct = Math.round(Number(res?.everydayDealPercent));
         this.everydayDealPercent.set(Number.isFinite(pct) ? Math.max(0, Math.min(100, pct)) : 0);
+        this.howIBuildVideoEnabled.set(res?.howIBuildVideoEnabled === true);
+        // The ad defaults on: anything other than an explicit false
+        // from the server (including the field being absent) keeps it on.
+        this.adVideoEnabled.set(res?.adVideoEnabled !== false);
       },
       error: () => { /* stays off */ }
     });
@@ -71,6 +88,38 @@ export class PhoenixSettingsService {
       error: () => {
         this.everydayError.set('Could not save that setting. Try again.');
         this.everydaySaving.set(false);
+        this.loadGlobalSetting();
+      }
+    });
+  }
+
+  public setHowIBuildVideoEnabled(enabled: boolean) {
+    this.howIBuildVideoSaving.set(true);
+    this.howIBuildVideoError.set(null);
+    this.api.patch<any>('site-settings', { howIBuildVideoEnabled: enabled }).subscribe({
+      next: (res) => {
+        this.howIBuildVideoEnabled.set(res?.howIBuildVideoEnabled === true);
+        this.howIBuildVideoSaving.set(false);
+      },
+      error: () => {
+        this.howIBuildVideoError.set('Could not save that setting. Try again.');
+        this.howIBuildVideoSaving.set(false);
+        this.loadGlobalSetting();
+      }
+    });
+  }
+
+  public setAdVideoEnabled(enabled: boolean) {
+    this.adVideoSaving.set(true);
+    this.adVideoError.set(null);
+    this.api.patch<any>('site-settings', { adVideoEnabled: enabled }).subscribe({
+      next: (res) => {
+        this.adVideoEnabled.set(res?.adVideoEnabled !== false);
+        this.adVideoSaving.set(false);
+      },
+      error: () => {
+        this.adVideoError.set('Could not save that setting. Try again.');
+        this.adVideoSaving.set(false);
         this.loadGlobalSetting();
       }
     });

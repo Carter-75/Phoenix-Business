@@ -7,6 +7,7 @@ import { SafePipe } from '../shared/pipes/safe.pipe';
 import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.directive';
 import { LightTrackDirective, TiltCardDirective } from '../shared/directives/motion.directives';
 import { VoiceCallService } from '../services/voice-call.service';
+import { PhoenixSettingsService } from '../services/phoenix-settings.service';
 import { SeoService } from '../services/seo.service';
 import { GroupBuyStripComponent } from '../shared/group-buy-strip/group-buy-strip.component';
 import { LottiePlayerComponent } from '../shared/lottie/lottie-player.component';
@@ -23,6 +24,10 @@ export class HomeComponent implements OnInit {
   private conversions = inject(ConversionService);
   public api = inject(ApiService);
   public voiceCall = inject(VoiceCallService);
+  // Owner-controlled homepage video switches (site settings). The ad
+  // video takes this section's slot when it is on; the talking video
+  // shows only when the ad is off and its own switch is on.
+  public siteSettings = inject(PhoenixSettingsService);
   
   submitting = signal(false);
   success = signal(false);

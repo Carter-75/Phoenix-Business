@@ -104,14 +104,33 @@
         <h2 class="fluid-h2">SEE A REAL BUILD,<br><span class="text-white/50">START TO FINISH</span></h2>
         <p class="text-white/60 text-sm sm:text-base leading-relaxed font-medium max-w-2xl mt-4 sm:mt-6">Watch Carter build a demo business website from an empty page to a finished site, and hear how the process works in his own words. The code is built with AI, and he checks every line of it himself before it ships.</p>
       </div>
-      <div class="relative rounded-[1.5rem] overflow-hidden border border-white/10 shadow-2xl max-w-5xl bg-black">
-        <video controls preload="none" poster="/how-i-build-poster-1280.jpg" playsinline class="w-full h-auto block">
-          <source src="/how-i-build.mp4" type="video/mp4">
-          <track kind="captions" label="English" srclang="en" src="/how-i-build-captions.vtt">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-      <p class="text-white/60 text-xs font-medium mt-4">2 minutes 43 seconds. No sales pitch, just the work.</p>
+      <!-- Video slot, owner controlled from the dashboard (site settings).
+           The ad video wins the slot when its switch is on, even if the
+           How I Build video switch is also on. The talking video shows
+           only when the ad is off and its own switch is on. Both off
+           means no video here at all, and the section stands on its
+           heading and text alone. -->
+      <ng-container *ngIf="siteSettings.adVideoEnabled(); else buildVideoSlot">
+        <div class="relative rounded-[1.5rem] overflow-hidden border border-white/10 shadow-2xl bg-black mx-auto w-full max-w-[340px] sm:max-w-[380px]">
+          <video autoplay muted loop controls preload="metadata" playsinline class="w-full aspect-[9/16] object-contain block bg-black" aria-label="Phoenix Websites AI ad video">
+            <source src="/assets/phoenix-ad.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <p class="text-white/60 text-xs font-medium mt-4 text-center">Our 31-second ad. Turn the sound on to hear it.</p>
+      </ng-container>
+      <ng-template #buildVideoSlot>
+        <ng-container *ngIf="siteSettings.howIBuildVideoEnabled()">
+          <div class="relative rounded-[1.5rem] overflow-hidden border border-white/10 shadow-2xl max-w-5xl bg-black">
+            <video controls preload="none" poster="/how-i-build-poster-1280.jpg" playsinline class="w-full h-auto block">
+              <source src="/how-i-build.mp4" type="video/mp4">
+              <track kind="captions" label="English" srclang="en" src="/how-i-build-captions.vtt">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <p class="text-white/60 text-xs font-medium mt-4">2 minutes 43 seconds. No sales pitch, just the work.</p>
+        </ng-container>
+      </ng-template>
     </div>
   </section>
 

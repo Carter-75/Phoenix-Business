@@ -16,7 +16,12 @@ function settingsPayload(doc) {
   const pct = Math.round(Number(doc.everydayDealPercent));
   return {
     phoenixesEnabled: !!doc.phoenixesEnabled,
-    everydayDealPercent: Number.isFinite(pct) ? Math.max(0, Math.min(100, pct)) : 0
+    everydayDealPercent: Number.isFinite(pct) ? Math.max(0, Math.min(100, pct)) : 0,
+    // Defaults apply when the stored document predates these fields:
+    // the talking video defaults off, the ad video defaults on
+    // (anything other than an explicit stored false keeps it on).
+    howIBuildVideoEnabled: !!doc.howIBuildVideoEnabled,
+    adVideoEnabled: doc.adVideoEnabled !== false
   };
 }
 
@@ -28,7 +33,7 @@ router.get('/', async (req, res) => {
     const doc = await getSettingsDoc();
     res.json(settingsPayload(doc));
   } catch (err) {
-    res.json({ phoenixesEnabled: false, everydayDealPercent: 0 });
+    res.json({ phoenixesEnabled: false, everydayDealPercent: 0, howIBuildVideoEnabled: false, adVideoEnabled: true });
   }
 });
 
@@ -37,17 +42,28 @@ router.get('/', async (req, res) => {
 //          (boolean) and/or everydayDealPercent (integer 0 to 100;
 //          0 means no everyday deal, Carter, Dec 1, 2026). There is
 //          no separate on/off toggle for the deal: the percentage
-//          alone is the control.
+//          alone is the control. Also accepts howIBuildVideoEnabled
+//          and adVideoEnabled (booleans, Carter, Dec 16, 2026): the
+//          homepage video slot switches. The ad wins the slot when
+//          both are on.
 router.patch('/', ownerAuth, async (req, res) => {
   try {
     const body = req.body || {};
     const hasPhoenixes = Object.prototype.hasOwnProperty.call(body, 'phoenixesEnabled');
     const hasEveryday = Object.prototype.hasOwnProperty.call(body, 'everydayDealPercent');
-    if (!hasPhoenixes && !hasEveryday) {
+    const hasBuildVideo = Object.prototype.hasOwnProperty.call(body, 'howIBuildVideoEnabled');
+    const hasAdVideo = Object.prototype.hasOwnProperty.call(body, 'adVideoEnabled');
+    if (!hasPhoenixes && !hasEveryday && !hasBuildVideo && !hasAdVideo) {
       return res.status(400).json({ error: 'Nothing to update.' });
     }
     if (hasPhoenixes && typeof body.phoenixesEnabled !== 'boolean') {
       return res.status(400).json({ error: 'phoenixesEnabled must be true or false.' });
+    }
+    if (hasBuildVideo && typeof body.howIBuildVideoEnabled !== 'boolean') {
+      return res.status(400).json({ error: 'howIBuildVideoEnabled must be true or false.' });
+    }
+    if (hasAdVideo && typeof body.adVideoEnabled !== 'boolean') {
+      return res.status(400).json({ error: 'adVideoEnabled must be true or false.' });
     }
     let everyday = null;
     if (hasEveryday) {
@@ -59,6 +75,8 @@ router.patch('/', ownerAuth, async (req, res) => {
     const doc = await getSettingsDoc();
     if (hasPhoenixes) doc.phoenixesEnabled = body.phoenixesEnabled;
     if (hasEveryday) doc.everydayDealPercent = everyday;
+    if (hasBuildVideo) doc.howIBuildVideoEnabled = body.howIBuildVideoEnabled;
+    if (hasAdVideo) doc.adVideoEnabled = body.adVideoEnabled;
     await doc.save();
     if (hasEveryday) {
       // Pricing resolves promotions synchronously from a cache;
