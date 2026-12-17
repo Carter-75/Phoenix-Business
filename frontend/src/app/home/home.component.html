@@ -100,9 +100,20 @@
   <section class="section-padding bg-black/40 border-b border-white/[0.05]">
     <div class="max-w-[1400px] mx-auto">
       <div class="mb-10 sm:mb-14">
-        <span class="text-orange-600 font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-[10px] mb-3 sm:mb-4 block">How I Build</span>
-        <h2 class="fluid-h2" aria-label="See a real build, start to finish">SEE A REAL BUILD,<br><span class="text-white/50">START TO FINISH</span></h2>
-        <p class="text-white/60 text-sm sm:text-base leading-relaxed font-medium max-w-2xl mt-4 sm:mt-6">Watch Carter build a demo business website from an empty page to a finished site, and hear how the process works in his own words. The code is built with AI, and he checks every line of it himself before it ships.</p>
+        <!-- Heading and intro follow the same owner toggles as the video
+             slot below, so the words always describe the video actually
+             in the slot: ad copy while the ad holds the slot, the original
+             build copy whenever the ad switch is off. -->
+        <ng-container *ngIf="siteSettings.adVideoEnabled(); else buildHeading">
+          <span class="text-orange-600 font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-[10px] mb-3 sm:mb-4 block">The Ad</span>
+          <h2 class="fluid-h2" aria-label="Your website could be costing you customers">YOUR WEBSITE COULD BE<br><span class="text-white/50">COSTING YOU CUSTOMERS</span></h2>
+          <p class="text-white/60 text-sm sm:text-base leading-relaxed font-medium max-w-2xl mt-4 sm:mt-6">This is the Phoenix Websites AI ad, all 31 seconds of it. Its point is simple: a website that is not doing its job quietly costs you customers you never hear from. Watch it, then run the free website audit it points to and see how your own site is doing.</p>
+        </ng-container>
+        <ng-template #buildHeading>
+          <span class="text-orange-600 font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-[10px] mb-3 sm:mb-4 block">How I Build</span>
+          <h2 class="fluid-h2" aria-label="See a real build, start to finish">SEE A REAL BUILD,<br><span class="text-white/50">START TO FINISH</span></h2>
+          <p class="text-white/60 text-sm sm:text-base leading-relaxed font-medium max-w-2xl mt-4 sm:mt-6">Watch Carter build a demo business website from an empty page to a finished site, and hear how the process works in his own words. The code is built with AI, and he checks every line of it himself before it ships.</p>
+        </ng-template>
       </div>
       <!-- Video slot, owner controlled from the dashboard (site settings).
            The ad video wins the slot when its switch is on, even if the
@@ -112,7 +123,7 @@
            heading and text alone. -->
       <ng-container *ngIf="siteSettings.adVideoEnabled(); else buildVideoSlot">
         <div class="relative rounded-[1.5rem] overflow-hidden border border-white/10 shadow-2xl bg-black mx-auto w-full max-w-[340px] sm:max-w-[380px]">
-          <video autoplay muted loop controls preload="metadata" playsinline class="w-full aspect-[9/16] object-contain block bg-black" aria-label="Phoenix Websites AI ad video">
+          <video autoplay muted loop controls preload="metadata" playsinline poster="/assets/audit-poster.webp" class="w-full aspect-[9/16] object-contain block bg-black" aria-label="Phoenix Websites AI ad video">
             <source src="/assets/phoenix-ad.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
