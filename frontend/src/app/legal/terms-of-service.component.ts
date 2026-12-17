@@ -9,7 +9,7 @@ import { ApiService } from '../services/api.service';
   standalone: true,
   imports: [CommonModule, RouterLink, ScrollRevealDirective],
   template: `
-    <section class="min-h-screen pt-28 sm:pt-48 pb-16 sm:pb-24 px-4 sm:px-6 bg-slate-950 relative overflow-hidden">
+    <section class="min-h-screen pt-28 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-6 bg-slate-950 relative overflow-hidden">
       <div class="blur-glow w-[500px] h-[500px] bg-orange-600/5 top-[-10%] right-[-10%]"></div>
       
       <div class="max-w-4xl mx-auto relative z-10">

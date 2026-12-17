@@ -16,9 +16,9 @@
         <div class="w-8 sm:w-12 h-[1px] bg-orange-600 flex-shrink-0"></div>
         <span class="text-orange-600 font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-[10px] sm:text-xs">Our Services</span>
       </div>
-      <h1 class="fluid-h1 fluid-h1-page font-black mb-8 sm:mb-12">
+      <h1 class="fluid-h1 fluid-h1-page font-black mb-8 sm:mb-12" aria-label="Website packages, honest prices">
         WEBSITE PACKAGES<br>
-        <span class="text-white/20">HONEST PRICES</span>
+        <span class="text-white/70">HONEST PRICES</span>
       </h1>
       <p class="fluid-p">
         Business sites, online shops, portfolios, and custom web projects are welcome. Tell us what you want your website to do, and choose a plan that fits its scope. All monthly plans include a 12-month commitment.
@@ -44,7 +44,7 @@
       </div>
       <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/5">
         <div class="text-orange-500 text-xs font-black uppercase tracking-widest mb-2">Step 3 / We Build It</div>
-        <p class="text-sm text-white/70 leading-relaxed">Most packages launch in 2 to 5 weeks, and your monthly rate is locked for life.</p>
+        <p class="text-sm text-white/70 leading-relaxed">Packages launch in 2 to 8 weeks depending on the package, and your monthly rate is locked for life.</p>
       </div>
     </div>
 
@@ -111,7 +111,7 @@
           <p class="text-orange-400 font-black text-lg">+ $999/mo</p>
           <ul class="text-sm text-white/60 space-y-2 mt-4 flex-1">
             <li>Up to 15 pages, custom architecture</li>
-            <li>Timeline agreed by scope before work starts</li>
+            <li>Delivered in at most 8 weeks</li>
             <li>Multi-role permissions and dedicated support</li>
             <li>10+ hours of dedicated engineering every month</li>
           </ul>
@@ -137,7 +137,7 @@
         <div class="shrink-0 text-left lg:text-right">
           <div class="text-3xl font-black text-white">
             <ng-container *ngIf="makeoverPrice() && makeoverPrice().discountPercent > 0">
-              <span class="line-through text-white/40 text-xl mr-2">$549.00</span>${{ (makeoverPrice().finalPrice / 100).toFixed(2) }}
+              <span class="line-through text-white/40 text-xl mr-2">$549.00</span>&nbsp;<span>${{ (makeoverPrice().finalPrice / 100).toFixed(2) }}</span>
             </ng-container>
             <ng-container *ngIf="!makeoverPrice() || makeoverPrice().discountPercent === 0">$549.00</ng-container>
           </div>
@@ -177,7 +177,7 @@
       <div class="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-white/60">
         <p><strong class="text-white">Commitment:</strong> every package carries a 12-month plan.</p>
         <p><strong class="text-white">Price lock:</strong> your monthly rate never increases while your plan stays active.</p>
-        <p><strong class="text-white">Refunds:</strong> payments are non-refundable once work begins, with one written exception: if we completely fail to deliver the core service you bought, you get your money back.</p>
+        <p><strong class="text-white">Refunds:</strong> payments are non-refundable, with two written exceptions: if we completely fail to deliver the core service you bought, and the Client Communication Policy refund in Section 8 of the Refund Policy. The <a routerLink="/refunds" class="underline text-orange-400">Refund Policy</a> has the full terms.</p>
         <p><strong class="text-white">Ownership:</strong> full source code buyout is available at 50% of the setup fee.</p>
         <p><strong class="text-white">The monthly covers:</strong> hosting, security, backups, monitoring, and the edit hours in your package.</p>
         <p><strong class="text-white">Later additions:</strong> add features any time after launch from your client dashboard.</p>
@@ -206,7 +206,7 @@
         <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
           <h3 class="text-lg font-bold text-white mb-2">What are the delivery timelines?</h3>
           <p class="text-sm text-white/70 leading-relaxed">
-            Every package has a maximum delivery deadline from onboarding completion: the Starter Launch Website delivers in 2 weeks maximum; the Custom Business Website in 3 weeks; the E-Commerce Storefront in 4 weeks; the Full-Stack Web App / SaaS MVP in 5 weeks. Enterprise Custom Platform projects follow a custom milestone schedule agreed upon before work starts.
+            Every package has a maximum delivery deadline from onboarding completion: the Starter Launch Website delivers in 2 weeks maximum; the Custom Business Website in 3 weeks; the E-Commerce Storefront in 4 weeks; the Full-Stack Web App / SaaS MVP in 5 weeks; the Enterprise Custom Platform in 8 weeks.
           </p>
         </div>
         <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
@@ -223,12 +223,12 @@
       <div class="absolute inset-0 bg-[#020205]/95 backdrop-blur-3xl" (click)="closeContract()"></div>
       <div class="glass-card rounded-[1.75rem] !bg-[#050505] max-w-[800px] w-full z-10 p-6 sm:p-12 lg:p-24 border-orange-600/20 relative">
         
-        <button (click)="closeContract()" class="absolute top-4 right-4 sm:top-8 sm:right-8 text-white/20 hover:text-white transition-all">
+        <button (click)="closeContract()" aria-label="Close" class="absolute top-4 right-4 sm:top-8 sm:right-8 text-white/20 hover:text-white transition-all">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
 
         <header class="mb-12">
-          <h2 class="text-3xl font-black uppercase tracking-tighter mb-4">
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tighter mb-4 break-words">
             {{modalStep() === 'auth' ? (pendingConfigIntent ? 'Create Account or Sign In' : 'Identity Verification') : 'Finalize Agreement'}}
           </h2>
           <p class="text-[10px] font-black uppercase tracking-[0.4em] text-orange-600">
@@ -239,6 +239,7 @@
         <div class="space-y-12">
           <!-- STEP 1: AUTHENTICATION -->
           <div *ngIf="modalStep() === 'auth'" class="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <p class="text-sm text-white/60 leading-relaxed">New here? There is no separate sign-up form. Verify with Google, or enter an email and password and tap Continue, and your account is created for you automatically.</p>
             <button (click)="loginWithGoogle()" 
                     class="w-full h-[66px] flex items-center justify-center gap-4 border border-white/10 hover:bg-orange-600 hover:text-white hover:border-orange-600 text-white text-[10px] font-black uppercase tracking-widest transition-all">
               <img src="https://www.google.com/favicon.ico" class="w-4 h-4" alt="Google" loading="lazy" decoding="async">
@@ -385,6 +386,7 @@
             <div class="space-y-6 pt-8 border-t border-white/5">
               <p class="text-[10px] font-black uppercase tracking-[0.2em] text-white/30 mb-6">Security & Policies</p>
               
+              <p class="text-xs text-white/70 leading-relaxed mb-4">In plain terms: every package is a 12-month plan, the setup fee is non-refundable, and cancelling early or giving notice late carries the fees spelled out in the text below.</p>
               <label class="flex items-start gap-4 cursor-pointer group">
                 <input type="checkbox" [(ngModel)]="acceptedTerms" class="mt-1 accent-orange-600">
                 <span class="text-[10px] font-medium text-white/40 group-hover:text-white transition-colors leading-relaxed">

@@ -20,15 +20,17 @@ function createCaptureHandler({ Request, notify, subscribe }) {
       const value = body.attribution?.[key];
       if (typeof value === 'string' && /^[a-zA-Z0-9_.-]{1,100}$/.test(value)) attribution[key] = value;
     }
-    // Which form sent this. Only the audit form joins the marketing
-    // list (Carter, Dec 3, 2026); other capture forms never subscribe.
+    // Which form sent this. Only the audit form can join the marketing
+    // list, and only when the visitor checked the opt-in box on that
+    // form (Dec 16, 2026); other capture forms never subscribe.
     const formSource = body.formSource === 'audit' ? 'audit' : null;
+    const marketingOptIn = body.marketingOptIn === true;
     let record;
     try { record = await Request.create({ ...data, attribution }); }
     catch { return res.status(503).json({ error: 'Your request was not saved. Please try again.' }); }
     // Fail-soft like the notification below: a marketing list hiccup
     // never fails a saved request.
-    if (subscribe && formSource === 'audit') {
+    if (subscribe && formSource === 'audit' && marketingOptIn) {
       try { await subscribe(data); } catch { /* The subscribe service logs its own failures. */ }
     }
     // A saved request remains in the CRM if SMTP fails. Never return a false save failure.

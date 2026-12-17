@@ -69,7 +69,7 @@ import { ApiService, PendingIntent } from '../../../services/api.service';
                 <span class="text-[9px] font-black uppercase tracking-widest text-white/50">{{ project.maxTurnaroundWeeks }} Wk Delivery</span>
                 <span *ngIf="pricing.selectedProjectType() === project.id" class="w-2.5 h-2.5 rounded-full" [style.backgroundColor]="'var(--theme-primary, #ff4d00)'"></span>
               </div>
-              <h4 class="text-base font-bold text-white mb-1.5">{{ project.name }}</h4>
+              <h3 class="text-base font-bold text-white mb-1.5">{{ project.name }}</h3>
               <p class="text-[11px] text-white/50 leading-relaxed mb-4">{{ project.description }}</p>
             </div>
             
@@ -78,18 +78,18 @@ import { ApiService, PendingIntent } from '../../../services/api.service';
               <div class="flex items-baseline justify-between">
                 <span class="text-[10px] uppercase font-bold text-white/40">Setup:</span>
                 <div class="flex items-baseline gap-1.5">
-                  <span class="text-[10px] text-white/30 line-through">\${{ (project.baseSetupPrice / 100).toLocaleString() }}</span>
+                  <span class="text-[10px] text-white/30 line-through">\${{ (project.baseSetupPrice / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
                   <span class="text-sm font-black text-white" [style.color]="'var(--theme-primary, #ff4d00)'">
-                    \${{ (getDiscountedAmount(project.baseSetupPrice) / 100).toLocaleString() }}
+                    \${{ (getDiscountedAmount(project.baseSetupPrice) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
                   </span>
                 </div>
               </div>
               <div class="flex items-baseline justify-between">
                 <span class="text-[10px] uppercase font-bold text-white/40">Care:</span>
                 <div class="flex items-baseline gap-1.5">
-                  <span class="text-[10px] text-white/30 line-through">\${{ (project.baseMonthlyPrice / 100).toLocaleString() }}/mo</span>
+                  <span class="text-[10px] text-white/30 line-through">\${{ (project.baseMonthlyPrice / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}/mo</span>
                   <span class="text-xs font-bold text-white/90">
-                    \${{ (getDiscountedAmount(project.baseMonthlyPrice) / 100).toLocaleString() }}/mo
+                    \${{ (getDiscountedAmount(project.baseMonthlyPrice) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}/mo
                   </span>
                 </div>
               </div>
@@ -135,7 +135,7 @@ import { ApiService, PendingIntent } from '../../../services/api.service';
             <label class="text-xs font-black uppercase tracking-widest block mb-1" [style.color]="'var(--theme-primary, #ff4d00)'">
               03 / Add-Ons: The Big Five
             </label>
-            <p class="text-xs text-white/50">Only the five upgrades that change what your site can do. Spin the wheel, tap a card to add or remove it.</p>
+            <p class="text-xs text-white/50">Only the five upgrades that change what your site can do. Scroll the row or use the arrows to see all five, and tap a card to add or remove it.</p>
           </div>
 
           <!-- Wheel Controls -->
@@ -194,7 +194,7 @@ import { ApiService, PendingIntent } from '../../../services/api.service';
                   <span *ngIf="isFeatureSelected(item.feat.id) || isAutoAdded(item.feat.id) || isIncludedInBase(item.feat.id)" class="text-[10px] font-bold">✓</span>
                 </div>
               </div>
-              <h5 class="text-sm font-bold text-white mb-1.5">{{ item.shortName }}</h5>
+              <h4 class="text-sm font-bold text-white mb-1.5">{{ item.shortName }}</h4>
               <p class="text-[11px] text-white/50 leading-relaxed mb-3">{{ item.blurb }}</p>
               <p *ngIf="item.autoNote && !isIncludedInBase(item.feat.id)" class="text-[10px] font-bold text-orange-300/90 mb-4">{{ item.autoNote }}</p>
             </div>
@@ -207,8 +207,8 @@ import { ApiService, PendingIntent } from '../../../services/api.service';
                 Added Automatically
               </span>
               <div *ngIf="!isIncludedInBase(item.feat.id)" class="flex flex-col text-right ml-auto">
-                <span *ngIf="item.feat.setupPrice > 0" class="font-bold text-white">+\${{ (item.feat.setupPrice / 100).toLocaleString() }} setup</span>
-                <span *ngIf="item.feat.monthlyPrice > 0" class="text-[10px] text-white/60">+\${{ (item.feat.monthlyPrice / 100).toLocaleString() }}/mo</span>
+                <span *ngIf="item.feat.setupPrice > 0" class="font-bold text-white">+\${{ (item.feat.setupPrice / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} setup</span>
+                <span *ngIf="item.feat.monthlyPrice > 0" class="text-[10px] text-white/60">+\${{ (item.feat.monthlyPrice / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}/mo</span>
               </div>
             </div>
           </button>
@@ -314,15 +314,15 @@ import { ApiService, PendingIntent } from '../../../services/api.service';
             <div class="space-y-2 text-xs">
               <div class="flex justify-between text-white/70">
                 <span>Base Platform ({{ pricing.calculation().tier.name }}):</span>
-                <span>\${{ (pricing.calculation().normalPrices.baseSetup / 100).toLocaleString() }}</span>
+                <span>\${{ (pricing.calculation().normalPrices.baseSetup / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
               </div>
               <div *ngIf="pricing.calculation().scope.extraPages > 0" class="flex justify-between text-white/70">
                 <span>Extra Pages ({{ pricing.calculation().scope.extraPages }} × $150):</span>
-                <span>\${{ (pricing.calculation().scope.extraPagesSetupPrice / 100).toLocaleString() }}</span>
+                <span>\${{ (pricing.calculation().scope.extraPagesSetupPrice / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
               </div>
               <div *ngIf="pricing.calculation().normalPrices.addonsSetup > 0" class="flex justify-between text-white/70">
                 <span>Selected Add-On Setups:</span>
-                <span>\${{ (pricing.calculation().normalPrices.addonsSetup / 100).toLocaleString() }}</span>
+                <span>\${{ (pricing.calculation().normalPrices.addonsSetup / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
               </div>
               <div *ngIf="pricing.calculation().discounts.bundle.setupSavings > 0" class="flex justify-between text-emerald-400">
                 <span>Bundle Discount ({{ pricing.calculation().discounts.bundle.percent }}% on Add-Ons):</span>
@@ -341,9 +341,9 @@ import { ApiService, PendingIntent } from '../../../services/api.service';
             <div class="mt-4 pt-3 border-t border-white/10 flex justify-between items-baseline">
               <span class="text-sm font-black uppercase tracking-wider text-white">Amount Due Today:</span>
               <div class="text-right">
-                <span class="text-xs text-white/30 line-through mr-2">\${{ (pricing.calculation().normalPrices.setupSubtotal / 100).toLocaleString() }}</span>
+                <span class="text-xs text-white/30 line-through mr-2">\${{ (pricing.calculation().normalPrices.setupSubtotal / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span>
                 <span class="text-2xl font-black" [style.color]="'var(--theme-primary, #ff4d00)'">
-                  \${{ (pricing.calculation().finalPrices.dueToday / 100).toLocaleString() }}
+                  \${{ (pricing.calculation().finalPrices.dueToday / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
                 </span>
               </div>
             </div>
@@ -355,11 +355,11 @@ import { ApiService, PendingIntent } from '../../../services/api.service';
             <div class="space-y-2 text-xs">
               <div class="flex justify-between text-white/70">
                 <span>Base Platform Monthly Care:</span>
-                <span>\${{ (pricing.calculation().normalPrices.baseMonthly / 100).toLocaleString() }}/mo</span>
+                <span>\${{ (pricing.calculation().normalPrices.baseMonthly / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}/mo</span>
               </div>
               <div *ngIf="pricing.calculation().normalPrices.addonsMonthly > 0" class="flex justify-between text-white/70">
                 <span>Add-On Maintenance:</span>
-                <span>\${{ (pricing.calculation().normalPrices.addonsMonthly / 100).toLocaleString() }}/mo</span>
+                <span>\${{ (pricing.calculation().normalPrices.addonsMonthly / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}/mo</span>
               </div>
               <div *ngIf="pricing.calculation().discounts.bundle.monthlySavings > 0" class="flex justify-between text-emerald-400">
                 <span>Bundle Monthly Savings:</span>
@@ -378,9 +378,9 @@ import { ApiService, PendingIntent } from '../../../services/api.service';
             <div class="mt-4 pt-3 border-t border-white/10 flex justify-between items-baseline">
               <span class="text-sm font-black uppercase tracking-wider text-white">Monthly Subscription:</span>
               <div class="text-right">
-                <span class="text-xs text-white/30 line-through mr-2">\${{ (pricing.calculation().normalPrices.monthlySubtotal / 100).toLocaleString() }}/mo</span>
+                <span class="text-xs text-white/30 line-through mr-2">\${{ (pricing.calculation().normalPrices.monthlySubtotal / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}/mo</span>
                 <span class="text-2xl font-black text-white">
-                  \${{ (pricing.calculation().finalPrices.monthlyRecurring / 100).toLocaleString() }}/mo
+                  \${{ (pricing.calculation().finalPrices.monthlyRecurring / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}/mo
                 </span>
               </div>
             </div>

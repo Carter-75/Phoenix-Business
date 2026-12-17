@@ -12,10 +12,10 @@ import { ApiService, CartItem } from '../../services/api.service';
     <div class="cart-overlay" [class.open]="api.cartOpen()" (click)="api.toggleCart()"></div>
 
     <!-- Slide-out Panel -->
-    <div class="cart-panel" [class.open]="api.cartOpen()">
+    <div class="cart-panel" [class.open]="api.cartOpen()" [attr.aria-hidden]="!api.cartOpen()" [attr.inert]="api.cartOpen() ? null : ''">
       <div class="cart-header">
         <h3>Your Cart</h3>
-        <button (click)="api.toggleCart()" class="cart-close">✕</button>
+        <button (click)="api.toggleCart()" class="cart-close" aria-label="Close cart">✕</button>
       </div>
 
       <!-- Empty State -->

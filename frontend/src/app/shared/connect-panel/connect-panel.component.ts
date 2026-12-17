@@ -21,9 +21,9 @@ interface ConnectLink {
   template: `
     <div class="cbar" [class.expanded]="expanded()" #barRoot (click)="onBarClick()">
       @if (!expanded()) {
-        <button type="button" class="cbar-pill press-spring" (click)="open()" aria-expanded="false" aria-label="Connect with Phoenix Websites AI">
+        <button type="button" class="cbar-pill press-spring" (click)="open()" aria-expanded="false" aria-label="Connect with Phoenix Websites AI: open our social links">
           <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
-          <span class="cbar-pill-text">Connect</span>
+          <span class="cbar-pill-text">Connect: Social Links</span>
         </button>
       }
 

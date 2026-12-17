@@ -1,5 +1,5 @@
 import { ConversionService } from '../services/conversion.service';
-import { Component, signal, computed, inject, OnInit } from '@angular/core';
+import { Component, signal, computed, inject, OnInit, OnDestroy } from '@angular/core';
 import { ApiService } from '../services/api.service';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -19,7 +19,7 @@ import { DealCardComponent } from '../shared/deal-card/deal-card.component';
   imports: [RouterLink, CommonModule, ScrollRevealDirective, LightTrackDirective, TiltCardDirective, SafePipe, GroupBuyStripComponent, LottiePlayerComponent, DealCardComponent],
   templateUrl: './home.component.html'
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   private seo = inject(SeoService);
   private conversions = inject(ConversionService);
   public api = inject(ApiService);
@@ -32,6 +32,7 @@ export class HomeComponent implements OnInit {
   submitting = signal(false);
   success = signal(false);
   errorMessage = signal('');
+  fieldErrors = signal<{ name?: string; email?: string }>({});
   
   clients = [
     {
@@ -55,9 +56,13 @@ export class HomeComponent implements OnInit {
   ];
 
   ngOnInit() {
+    // The sticky mobile audit/packages bar is fixed to the viewport
+    // bottom; this body class gives the footer matching bottom padding
+    // on phones so the bar never covers footer content.
+    document.body.classList.add('home-mobile-cta');
     this.seo.updateMeta({
       title: 'Phoenix Websites AI | AI-Powered Full-Stack Web Development',
-      description: 'Phoenix Websites AI builds custom websites and full-stack web applications for clients. AI accelerates development while expert human engineers provide architecture, quality assurance, and ongoing care.',
+      description: 'Phoenix Websites AI builds custom websites and full-stack web applications for clients. AI accelerates development while Carter Moyer, the founder and engineer, provides architecture, quality assurance, and ongoing care.',
       canonicalUrl: 'https://phoenixwebsites.ai/',
       jsonLd: {
         '@context': 'https://schema.org',
@@ -114,7 +119,7 @@ export class HomeComponent implements OnInit {
                 'name': 'Do customers have to write prompts or build the website themselves?',
                 'acceptedAnswer': {
                   '@type': 'Answer',
-                  'text': 'No. Customers never write prompts or touch complex code. You provide your business requirements and goals; our engineering team handles the AI workflows and human review.'
+                  'text': 'No. Customers never write prompts or touch complex code. You provide your business requirements and goals; Carter Moyer handles the AI workflows and the human review himself.'
                 }
               },
               {
@@ -152,6 +157,13 @@ export class HomeComponent implements OnInit {
     this.errorMessage.set('');
     const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
+    const nameValue = String(formData.get('name') || '').trim();
+    const emailValue = String(formData.get('email') || '').trim();
+    const errors: { name?: string; email?: string } = {};
+    if (!nameValue) errors.name = 'Your name: enter your name, so Carter knows who he is replying to.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) errors.email = 'Email address: enter a valid email address, like you@business.com.';
+    this.fieldErrors.set(errors);
+    if (errors.name || errors.email) return;
     
     const payload = {
       name: formData.get('name'),
@@ -160,6 +172,7 @@ export class HomeComponent implements OnInit {
       message: formData.get('requirements'),
       website: formData.get('website'),
       formSource: 'audit',
+      marketingOptIn: formData.get('marketingOptIn') === 'on',
       attribution: Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(key => [key, new URLSearchParams(location.search).get(key)]))
     };
 
@@ -168,6 +181,7 @@ export class HomeComponent implements OnInit {
       next: (result) => {
         this.submitting.set(false);
         this.success.set(true);
+        this.fieldErrors.set({});
         form.reset();
         // Fire only after the server confirms durable capture. No contact data enters analytics.
         this.conversions.lead(result.requestId);
@@ -177,6 +191,10 @@ export class HomeComponent implements OnInit {
         this.errorMessage.set(err.error?.error || 'Your request could not be saved. Please try again.');
       }
     });
+  }
+
+  ngOnDestroy() {
+    document.body.classList.remove('home-mobile-cta');
   }
 
   scrollToAudit() {

@@ -7,7 +7,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
   standalone: true,
   imports: [RouterLink, ScrollRevealDirective],
   template: `
-    <section class="min-h-screen pt-48 pb-24 px-6 bg-slate-950 relative overflow-hidden">
+    <section class="min-h-screen pt-28 sm:pt-40 pb-24 px-6 bg-slate-950 relative overflow-hidden">
       <div class="blur-glow w-[500px] h-[500px] bg-red-600/5 bottom-[-10%] left-[-10%]"></div>
       
       <div class="max-w-4xl mx-auto relative z-10">

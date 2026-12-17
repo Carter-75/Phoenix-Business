@@ -257,7 +257,7 @@ export class ServicesComponent implements OnInit {
 
   ngOnInit() {
     this.seo.updateMeta({
-      title: 'Website Plans & Services | Phoenix Websites AI',
+      title: 'Services | Phoenix Websites AI',
       description: 'Explore custom website development, business automation, AI solutions, and data cleanup by Phoenix Websites AI. Lifetime price lock on all website tiers.',
       canonicalUrl: 'https://phoenixwebsites.ai/services',
       jsonLd: {
@@ -458,8 +458,8 @@ export class ServicesComponent implements OnInit {
     });
 
     this.seo.updateMeta(
-      'Care Plans & Growth Packages | Phoenix',
-      'Website design and care plans from Phoenix. Review setup fees, monthly costs, scope, and contract terms before purchase.'
+      'Services | Phoenix Websites AI',
+      'Website packages from Phoenix Websites AI. Review setup fees, monthly costs, scope, and contract terms before purchase.'
     );
     
     this.injectJsonLd();
@@ -527,7 +527,7 @@ export class ServicesComponent implements OnInit {
     // Parse setup price from cost string (e.g. "1499" → 1499)
     const setupPrice = tier.setup ? Number(tier.setup.replace(/[^0-9.]/g, '')) : 0;
     // Format monthly with dollar sign — tier.cost is already the discounted price from env vars
-    const monthlyStr = tier.cost ? `$${Number(tier.cost).toLocaleString()}/mo` : '';
+    const monthlyStr = tier.cost ? `$${Number(tier.cost).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo` : '';
 
     this.addServiceToCartApi(tier.id, tier.title, setupPrice, monthlyStr);
   }

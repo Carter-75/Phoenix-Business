@@ -40,7 +40,7 @@ import { ProjectConfiguratorComponent } from '../shared/components/configurator/
               Configure Your Website
             </a>
             <a routerLink="/" fragment="audit" class="btn-ghost press-spring">
-              Request Free Audit
+              Request a Free Website Audit
             </a>
           </div>
         </header>

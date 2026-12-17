@@ -70,7 +70,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
               </a>
 
               <!-- Audit CTA -->
-              <a href="/" (click)="auditGo($event)" class="press-spring hidden md:inline-flex items-center px-5 py-2.5 rounded-full bg-[#FF4D00] hover:bg-orange-500 text-white text-[10px] font-black uppercase tracking-[0.22em] transition-colors shadow-[0_8px_24px_rgba(255,77,0,0.35)]">Get a Free Audit</a>
+              <a href="/" (click)="auditGo($event)" class="press-spring hidden md:inline-flex items-center px-5 py-2.5 rounded-full bg-[#FF4D00] hover:bg-orange-500 text-white text-[10px] font-black uppercase tracking-[0.22em] transition-colors shadow-[0_8px_24px_rgba(255,77,0,0.35)]">Free Website Audit</a>
 
               <!-- Profile dropdown -->
               <div *ngIf="api.currentUser()" class="relative group hidden lg:block cursor-pointer">
@@ -147,7 +147,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
               <span>{{ deal().discountPercent }}% Off: {{ deal().name }}</span>
             </a>
 
-            <a href="/" (click)="auditGo($event)" class="press-spring mt-4 w-full py-4 rounded-full bg-[#FF4D00] hover:bg-orange-500 text-white text-xs font-black uppercase tracking-[0.25em] transition-colors text-center">Get a Free Audit</a>
+            <a href="/" (click)="auditGo($event)" class="press-spring mt-4 w-full py-4 rounded-full bg-[#FF4D00] hover:bg-orange-500 text-white text-xs font-black uppercase tracking-[0.25em] transition-colors text-center">Free Website Audit</a>
           </div>
         </div>
       </div>

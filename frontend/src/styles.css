@@ -58,6 +58,14 @@
     border-radius: 2px;
   }
 
+  /* While the homepage sticky mobile bar is on screen, pad the footer
+     so the fixed bar never covers footer content (phones only). */
+  @media (max-width: 767.98px) {
+    body.home-mobile-cta footer {
+      padding-bottom: 5.5rem;
+    }
+  }
+
   /* Respect reduced-motion: the decorative infinite animations (fire
      bars, glow flicker, pulses) stop, and smooth scrolling turns off. */
   @media (prefers-reduced-motion: reduce) {

@@ -24,7 +24,7 @@ import { SeoService } from '../services/seo.service';
           <p class="text-lg sm:text-xl text-slate-400 font-medium leading-relaxed mb-6">Reviews from Phoenix Websites AI customers.</p>
           <div *ngIf="googleInfo()?.reviewUrl" class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
             <a [href]="googleInfo()!.reviewUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-slate-200 text-slate-900 transition-all rounded-full text-xs font-bold uppercase tracking-widest">
-              <i class="fa-brands fa-google"></i> Rate Us on Google
+              <i class="fa-brands fa-google"></i> {{ (googleInfo()?.count ?? 0) === 0 ? 'Be the first to review us on Google' : 'Rate Us on Google' }}
             </a>
             <span *ngIf="googleInfo()?.active" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-slate-300 uppercase tracking-widest">
               <i class="fa-solid fa-star text-orange-500"></i> {{ googleInfo()!.rating }} on Google &bull; {{ googleInfo()!.count }} review{{ googleInfo()!.count === 1 ? '' : 's' }}
@@ -77,7 +77,7 @@ import { SeoService } from '../services/seo.service';
             <span *ngIf="ratingSummary()?.combined" class="text-orange-500">&bull; {{ ratingSummary()!.combined!.average }} Average <span class="text-slate-500 normal-case tracking-normal">(across Google and this site)</span></span>
             <span *ngIf="!ratingSummary()?.combined && ratingSummary() && ratingSummary()!.count > 0" class="text-orange-500">&bull; {{ ratingSummary()!.average }} Average</span>
           </div>
-          <div class="flex items-center gap-4 w-full sm:w-auto">
+          <div *ngIf="(ratingSummary()?.combined?.count ?? ratingSummary()?.count ?? (filteredOtherReviews().length + myReviews().length)) > 0" class="flex items-center gap-4 w-full sm:w-auto">
             <label class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 hidden sm:block whitespace-nowrap">Filter By Rating</label>
             <select [ngModel]="selectedFilter()" (ngModelChange)="selectedFilter.set($event)" class="bg-white/5 border border-white/10 text-white px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-widest outline-none focus:border-orange-500 transition-colors w-full sm:w-auto cursor-pointer">
               <option [ngValue]="0" class="bg-[#020205] text-white">All Ratings</option>
@@ -206,8 +206,8 @@ import { SeoService } from '../services/seo.service';
               <p class="text-slate-400 text-sm leading-relaxed mb-8">Until the first reviews land, judge us by the protections in writing instead: a written agreement on every project, a refund if we completely fail to deliver the core service you bought, a monthly rate that never increases while your plan stays active, and a 30-day trial before monthly billing starts.</p>
               <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <a routerLink="/services" class="btn-fire press-spring">See Packages and Prices</a>
-                <a routerLink="/" fragment="audit" class="btn-ghost press-spring">Get a Free Audit</a>
-                <a *ngIf="googleInfo()?.reviewUrl" [href]="googleInfo()!.reviewUrl" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-white hover:bg-slate-200 text-slate-900 transition-all rounded-full text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2"><i class="fa-brands fa-google"></i> Rate on Google</a>
+                <a routerLink="/" fragment="audit" class="btn-ghost press-spring">Free Website Audit</a>
+                <a *ngIf="googleInfo()?.reviewUrl" [href]="googleInfo()!.reviewUrl" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-white hover:bg-slate-200 text-slate-900 transition-all rounded-full text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2"><i class="fa-brands fa-google"></i> {{ (googleInfo()?.count ?? 0) === 0 ? 'Be the first to review us on Google' : 'Rate on Google' }}</a>
               </div>
             </div>
           </div>
@@ -381,7 +381,7 @@ export class ReviewsComponent implements OnInit {
 
   ngOnInit() {
     this.seo.updateMeta({
-      title: 'Client Ratings & Verified Reviews | Phoenix Websites AI',
+      title: 'Reviews | Phoenix Websites AI',
       description: 'Read verified client ratings and feedback on custom website development, automation, and AI solutions by Phoenix Websites AI.',
       canonicalUrl: 'https://phoenixwebsites.ai/reviews'
     });
