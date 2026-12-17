@@ -12,94 +12,418 @@
     }
   },
   "redirects": [
-    { "source": "/audit", "destination": "https://audit.phoenixwebsites.ai", "permanent": false },
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/custom-websites", "destination": "/services/custom-websites", "permanent": true },
-    { "source": "/custom-website-development", "destination": "/services/custom-websites", "permanent": true },
-    { "source": "/automation", "destination": "/services/automation", "permanent": true },
-    { "source": "/ai-solutions", "destination": "/services/ai-solutions", "permanent": true },
-    { "source": "/ai-web-development", "destination": "/services/ai-web-development", "permanent": true },
-    { "source": "/ai-development", "destination": "/services/ai-web-development", "permanent": true },
-    { "source": "/full-stack-development", "destination": "/services/full-stack-development", "permanent": true },
-    { "source": "/full-stack", "destination": "/services/full-stack-development", "permanent": true },
-    { "source": "/data", "destination": "/data-cleanup", "permanent": true }
+    {
+      "source": "/audit",
+      "destination": "https://audit.phoenixwebsites.ai",
+      "permanent": false
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-websites",
+      "destination": "/services/custom-websites",
+      "permanent": true
+    },
+    {
+      "source": "/custom-website-development",
+      "destination": "/services/custom-websites",
+      "permanent": true
+    },
+    {
+      "source": "/automation",
+      "destination": "/services/automation",
+      "permanent": true
+    },
+    {
+      "source": "/ai-solutions",
+      "destination": "/services/ai-solutions",
+      "permanent": true
+    },
+    {
+      "source": "/ai-web-development",
+      "destination": "/services/ai-web-development",
+      "permanent": true
+    },
+    {
+      "source": "/ai-development",
+      "destination": "/services/ai-web-development",
+      "permanent": true
+    },
+    {
+      "source": "/full-stack-development",
+      "destination": "/services/full-stack-development",
+      "permanent": true
+    },
+    {
+      "source": "/full-stack",
+      "destination": "/services/full-stack-development",
+      "permanent": true
+    },
+    {
+      "source": "/data",
+      "destination": "/data-cleanup",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/api", "destination": { "service": "backend" } },
-    { "source": "/api/:path*", "destination": { "service": "backend" } },
-    
-    { "source": "/", "destination": { "service": "frontend" } },
-    { "source": "/services", "destination": { "service": "frontend" } },
-    { "source": "/services/:path*", "destination": { "service": "frontend" } },
-    { "source": "/data-cleanup", "destination": { "service": "frontend" } },
-    { "source": "/group-buy", "destination": { "service": "frontend" } },
-    { "source": "/phoenix-fall", "destination": { "service": "frontend" } },
-    { "source": "/website-makeover", "destination": { "service": "frontend" } },
-    { "source": "/about", "destination": { "service": "frontend" } },
-    { "source": "/reviews", "destination": { "service": "frontend" } },
-    { "source": "/terms", "destination": { "service": "frontend" } },
-    { "source": "/privacy", "destination": { "service": "frontend" } },
-    { "source": "/refunds", "destination": { "service": "frontend" } },
-    
-    { "source": "/dashboard", "destination": { "service": "frontend" } },
-    { "source": "/owner", "destination": { "service": "frontend" } },
-    { "source": "/checkout", "destination": { "service": "frontend" } },
-    { "source": "/checkout-success", "destination": { "service": "frontend" } },
-    { "source": "/growth-crm", "destination": { "service": "frontend" } },
-    { "source": "/admin-reviews", "destination": { "service": "frontend" } },
-    { "source": "/leave-review", "destination": { "service": "frontend" } },
-    { "source": "/leave-review/:token", "destination": { "service": "frontend" } },
-    { "source": "/data/:id", "destination": { "service": "frontend" } },
-    
-    { "source": "/llms.txt", "destination": { "service": "frontend" } },
-    { "source": "/robots.txt", "destination": { "service": "frontend" } },
-    { "source": "/sitemap.xml", "destination": { "service": "frontend" } },
-    { "source": "/manifest.webmanifest", "destination": { "service": "frontend" } },
-    { "source": "/.well-known/assetlinks.json", "destination": { "service": "frontend" } },
-    { "source": "/favicon.ico", "destination": { "service": "frontend" } },
-    { "source": "/favicon:path*.png", "destination": { "service": "frontend" } },
-    { "source": "/apple-touch-icon.png", "destination": { "service": "frontend" } },
-    { "source": "/logo.png", "destination": { "service": "frontend" } },
-    { "source": "/logo.webp", "destination": { "service": "frontend" } },
-    { "source": "/carter.jpg", "destination": { "service": "frontend" } },
-    { "source": "/carter.webp", "destination": { "service": "frontend" } },
-    { "source": "/google:path*.html", "destination": { "service": "frontend" } },
-    { "source": "/images/:path*", "destination": { "service": "frontend" } },
-    { "source": "/404.html", "destination": { "service": "frontend" } },
-    { "source": "/:path*.js", "destination": { "service": "frontend" } },
-    { "source": "/:path*.json", "destination": { "service": "frontend" } },
-    { "source": "/:path*.css", "destination": { "service": "frontend" } },
-    { "source": "/:path*.woff2", "destination": { "service": "frontend" } },
-    { "source": "/:path*.png", "destination": { "service": "frontend" } },
-    { "source": "/:path*.jpg", "destination": { "service": "frontend" } },
-    { "source": "/:path*.webp", "destination": { "service": "frontend" } },
-    { "source": "/:path*.mp4", "destination": { "service": "frontend" } },
-    { "source": "/:path*.vtt", "destination": { "service": "frontend" } },
-    { "source": "/:path*.svg", "destination": { "service": "frontend" } },
-    { "source": "/:path*.ico", "destination": { "service": "frontend" } },
-    { "source": "/:path*.txt", "destination": { "service": "frontend" } }
+    {
+      "source": "/api",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/api/:path*",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/services",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/services/:path*",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/data-cleanup",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/group-buy",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/phoenix-fall",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/website-makeover",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/about",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/reviews",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/terms",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/privacy",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/refunds",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/dashboard",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/owner",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/checkout",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/checkout-success",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/growth-crm",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/admin-reviews",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/leave-review",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/leave-review/:token",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/data/:id",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/llms.txt",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/robots.txt",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/.well-known/assetlinks.json",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/favicon:path*.png",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/logo.png",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/logo.webp",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/carter.jpg",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/carter.webp",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/google:path*.html",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/images/:path*",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/404.html",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.js",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.json",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.css",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.woff2",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.png",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.jpg",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.webp",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.mp4",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.vtt",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.svg",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.ico",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*.txt",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
+      "source": "/:path*",
+      "destination": {
+        "service": "frontend"
+      }
+    }
   ],
   "headers": [
     {
       "source": "/(.*)\\.(js|css|woff2|png|jpg|webp|svg|ico|vtt)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://js.stripe.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://api.stripe.com https://api.x.ai wss://api.x.ai https://www.google.com https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com https://cloudflareinsights.com; frame-src 'self' https://*.vercel.app https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'self' https://carter-portfolio.fyi https://www.carter-portfolio.fyi https://carter-portfolio.vercel.app" },
-        { "key": "Cross-Origin-Resource-Policy", "value": "cross-origin" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(self), geolocation=(), payment=(self)" }
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://js.stripe.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://api.stripe.com https://api.x.ai wss://api.x.ai https://www.google.com https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.googleadservices.com https://cloudflareinsights.com; frame-src 'self' https://*.vercel.app https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'self' https://carter-portfolio.fyi https://www.carter-portfolio.fyi https://carter-portfolio.vercel.app"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(self), geolocation=(), payment=(self)"
+        }
       ]
     }
   ],
   "crons": [
-    { "path": "/api/cron/check-refunds", "schedule": "0 12 * * *" },
-    { "path": "/api/cron/daily-renewals", "schedule": "0 8 * * *" },
-    { "path": "/api/cron/referral-payouts", "schedule": "30 8 * * *" }
+    {
+      "path": "/api/cron/check-refunds",
+      "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/cron/daily-renewals",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/referral-payouts",
+      "schedule": "30 8 * * *"
+    }
   ]
 }

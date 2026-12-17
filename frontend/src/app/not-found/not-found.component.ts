@@ -19,9 +19,12 @@ import { Meta } from '@angular/platform-browser';
           <a routerLink="/services" class="btn-ghost press-spring">
             View Services
           </a>
+          <a routerLink="/" fragment="audit" class="btn-ghost press-spring">
+            Get a Free Website Audit
+          </a>
         </div>
         <p class="mt-12 text-slate-500 text-sm">
-          Looking for something specific? <a href="mailto:hello@phoenixwebsites.ai" class="text-orange-500 hover:underline">Contact us</a>
+          Looking for something specific? <a href="mailto:hello@phoenixwebsites.ai" class="text-orange-500 hover:underline">Contact us</a> (put NEW, OUTREACH, or ORDER in the subject line)
         </p>
       </div>
     </main>
