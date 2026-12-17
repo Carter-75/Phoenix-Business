@@ -26,7 +26,7 @@ interface PhoenixTheme {
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
-    <main class="min-h-screen bg-[#020205] text-white pt-40 pb-32 px-6 sm:px-12 lg:px-24">
+    <div class="min-h-screen bg-[#020205] text-white pt-40 pb-32 px-6 sm:px-12 lg:px-24">
       <div class="max-w-[1200px] mx-auto">
         <!-- Breadcrumb -->
         <nav aria-label="Breadcrumb" class="mb-8 text-xs font-black uppercase tracking-[0.3em] text-white/40">
@@ -43,9 +43,9 @@ interface PhoenixTheme {
             <div class="w-12 h-[1px] bg-orange-600"></div>
             <span class="text-orange-600 font-black uppercase tracking-[0.4em] text-xs">A Game by Phoenix Websites AI</span>
           </div>
-          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight mb-8">
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight mb-8" aria-label="Phoenix Fall">
             Phoenix<br>
-            <span class="text-white/30">Fall</span>
+            <span class="text-white/70">Fall</span>
           </h1>
           <p class="text-lg sm:text-2xl text-white/80 font-normal leading-relaxed mb-8 max-w-3xl">
             Battle through 10 phoenix realms, defeat the bosses, and rise stronger. Phoenix Fall is our game, and it is free to play.
@@ -57,7 +57,7 @@ interface PhoenixTheme {
           </div>
           <figure class="rounded-3xl overflow-hidden border border-white/10 glass-panel">
             <img src="/assets/phoenix-fall/articulated-classic.webp" alt="The articulated phoenix reward in Classic Flame colors, printed in one piece with every segment jointed" class="w-full h-auto block" loading="eager">
-            <figcaption class="px-6 py-4 text-sm text-white/50">The articulated phoenix, in Classic Flame. This is the reward for finishing the Phoenix Fall challenges, printed by us in one piece.</figcaption>
+            <figcaption class="px-6 py-4 text-sm text-white/50">The articulated phoenix, in Classic Flame. This will be the reward for finishing the Phoenix Fall challenges once the game launches, printed by us in one piece.</figcaption>
           </figure>
         </header>
 
@@ -109,19 +109,20 @@ interface PhoenixTheme {
           <div class="grid lg:grid-cols-2 gap-10 items-center">
             <div>
               <span class="text-orange-600 text-[10px] font-black uppercase tracking-[0.4em] mb-3 block">The Reward</span>
-              <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-6">Beat the Game.<br>Hold the Phoenix.</h2>
+              <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-6" aria-label="Beat the game. Hold the phoenix.">Beat the Game.<br>Hold the Phoenix.</h2>
+              <p class="px-5 py-4 rounded-2xl border border-white/15 bg-white/[0.03] text-sm text-white/85 leading-relaxed mb-6">The game is not out yet, and earning has not started. Phoenix Fall is in final testing, and the reward opens when the game launches on Google Play. Everything in this section describes how earning will work at launch.</p>
               <div class="space-y-4 text-base text-white/70 leading-relaxed">
                 <p>This is a real, physical phoenix, 3D printed by us in one single piece. Every one of its roughly 20 segments moves on its own joint, so it flexes, curls, and poses however you set it down. Curled up, the standard size runs about 240mm across. It is the bird from the game, printed to live on your desk.</p>
-                <p>You cannot buy one. Complete the full challenge set inside Phoenix Fall and it is yours, free. The challenge list is published inside the game and in the official rules, it is the same list for everyone, and everyone who finishes it earns one. No luck, no drawing, no purchase necessary.</p>
-                <p>The phoenix itself is free. If you earn one, you only cover shipping, at the actual cost, shown up front before you claim.</p>
+                <p>You cannot buy one. When the game launches, completing the full challenge set inside Phoenix Fall earns one, free. The full challenge list will be published inside the game and in the official rules at launch. It is the same list for everyone, and everyone who finishes it earns one. No luck, no drawing, no purchase necessary.</p>
+                <p>The phoenix itself is free. When earning opens at launch, you only cover shipping, at the actual cost, shown up front before you claim.</p>
               </div>
               <p class="mt-6 px-5 py-4 rounded-2xl border border-orange-500/30 bg-orange-500/10 text-sm text-white/85 leading-relaxed">
-                The phoenix is earned by playing, never sold and never a prize for buying anything. Winners pay only shipping at cost.
+                The phoenix is earned by playing, never sold and never a prize for buying anything. Players who earn one pay only shipping at cost.
               </p>
             </div>
             <figure class="rounded-3xl overflow-hidden border border-white/10 glass-panel">
               <img src="/assets/phoenix-fall/articulated-obsidian.webp" alt="The articulated phoenix in Obsidian Ember colors, black and charcoal with ember orange tips" class="w-full h-auto block" loading="lazy">
-              <figcaption class="px-6 py-4 text-sm text-white/50">The same articulated phoenix in Obsidian Ember. Winners pick their color theme when they claim.</figcaption>
+              <figcaption class="px-6 py-4 text-sm text-white/50">The same articulated phoenix in Obsidian Ember. Players who earn one pick their color theme when they claim.</figcaption>
             </figure>
           </div>
         </section>
@@ -143,10 +144,10 @@ interface PhoenixTheme {
             </div>
             <div class="p-5 rounded-2xl bg-white/[0.02] border border-white/5">
               <div class="text-orange-500 text-xs font-black uppercase tracking-widest mb-2">Step 3 / Claim Yours</div>
-              <p class="text-sm text-white/70 leading-relaxed">Pick your color theme, cover the shipping (actual cost, shown before you confirm), and we print and send your phoenix.</p>
+              <p class="text-sm text-white/70 leading-relaxed">When the game is live: pick your color theme, cover the shipping (actual cost, shown before you confirm), and we print and send your phoenix.</p>
             </div>
           </div>
-          <p class="text-sm text-white/50 leading-relaxed mt-8 max-w-3xl">Eligibility, shipping scope, and claim details are in the official rules, linked from inside the game.</p>
+          <p class="text-sm text-white/50 leading-relaxed mt-8 max-w-3xl">Eligibility, shipping scope, and claim details will be published in the official rules when the game launches.</p>
         </section>
 
         <!-- The phoenix family -->
@@ -166,7 +167,7 @@ interface PhoenixTheme {
             </button>
           </div>
           <div class="mb-8 max-w-3xl">
-            <h3 class="text-xl font-bold mb-2">{{ activeDesign().name }} <span class="text-white/40 text-sm font-normal uppercase tracking-widest ml-2">{{ activeDesign().tag }}</span></h3>
+            <h3 class="text-xl font-bold mb-2">{{ activeDesign().name }}<span aria-hidden="true" class="text-white/30 mx-2">&middot;</span><span class="text-white/40 text-sm font-normal uppercase tracking-widest">{{ activeDesign().tag }}</span></h3>
             <p class="text-sm text-white/60 leading-relaxed mb-2">{{ activeDesign().blurb }}</p>
             <p class="text-sm text-white/50">{{ activeDesign().sizes }}</p>
           </div>
@@ -193,7 +194,7 @@ interface PhoenixTheme {
           <div class="grid md:grid-cols-2 gap-6">
             <div class="p-8 rounded-2xl bg-white/[0.02] border border-orange-500/20 space-y-3">
               <h3 class="text-lg font-bold">Players Earn One</h3>
-              <p class="text-sm text-white/60 leading-relaxed">Finish the full challenge set inside Phoenix Fall and we print and send you the articulated phoenix, free. Skill is the only way in. Nothing you can buy, in the game or on this website, earns it or moves you closer, and watching ads never does either.</p>
+              <p class="text-sm text-white/60 leading-relaxed">When the game launches, finishing the full challenge set earns you the articulated phoenix, printed and sent free. Skill is the only way in. Nothing you can buy, in the game or on this website, earns it or moves you closer, and watching ads never does either.</p>
             </div>
             <div class="p-8 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
               <h3 class="text-lg font-bold">Clients Will Receive One</h3>
@@ -217,14 +218,17 @@ interface PhoenixTheme {
               Phoenix Fall is in final testing before its Google Play launch. Leave your email and we will tell you when it goes live. You will also join the Phoenix mailing list, which sends a holiday note and a monthly email, with one-click unsubscribe in every one.
             </p>
             <ng-container *ngIf="signupState() !== 'done'; else signupDone">
+              <div class="space-y-2">
+                <label for="launch-email" class="block text-sm font-bold text-white/85">Email address <span class="text-orange-500" aria-hidden="true">*</span></label>
               <form (ngSubmit)="subscribe()" class="flex flex-col sm:flex-row gap-4">
-                <input type="email" [(ngModel)]="email" name="email" required placeholder="you@example.com" autocomplete="email" aria-label="Email address"
-                  class="flex-1 rounded-xl bg-black/40 border border-white/15 px-4 py-3 text-white placeholder-white/30 focus:border-orange-500 focus:outline-none" />
+                <input id="launch-email" type="email" [(ngModel)]="email" name="email" required placeholder="you@example.com" autocomplete="email"
+                  class="flex-1 rounded-xl bg-black/40 border border-white/15 px-4 py-3 text-white placeholder-white/60 focus:border-orange-500 focus:outline-none" />
                 <button type="submit" [disabled]="signupState() === 'sending'" class="btn-fire press-spring disabled:opacity-50">
                   {{ signupState() === 'sending' ? 'Joining...' : 'Tell me at launch' }}
                 </button>
               </form>
               <p *ngIf="signupState() === 'error'" class="text-sm text-red-400 mt-4">{{ signupError() }}</p>
+              </div>
             </ng-container>
             <ng-template #signupDone>
               <p class="text-sm text-white/80 leading-relaxed border border-orange-500/30 bg-orange-500/10 rounded-2xl px-5 py-4">You are on the list. We will email you when Phoenix Fall goes live on Google Play.</p>
@@ -243,7 +247,7 @@ interface PhoenixTheme {
 
         <p class="text-center text-sm text-white/40 mt-14">Phoenix Fall and every phoenix on this page are made by Phoenix Websites AI in La Crosse, Wisconsin.</p>
       </div>
-    </main>
+    </div>
   `
 })
 export class PhoenixFallComponent implements OnInit {
@@ -321,7 +325,7 @@ export class PhoenixFallComponent implements OnInit {
   subscribe() {
     const value = this.email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      this.signupError.set('Enter a valid email address.');
+      this.signupError.set('Email address: enter a valid email address, like you@example.com.');
       this.signupState.set('error');
       return;
     }
