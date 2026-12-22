@@ -61,12 +61,12 @@ steps: 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288,
 64, 72, 80, 96). Extended steps are for layout spacing only, never for
 padding inside a component.
 
-### Known legacy step
+### No off-ramp steps
 
-Tailwind's 3.5 step is 14px, which is not on the Fluent ramp. It already
-exists in the codebase as a standard class (for example `px-3.5`). Leave
-existing uses alone, but do not add new ones: for new work at that size,
-pick 12px (step 3) or 16px (step 4).
+Spacing uses scale values only. Tailwind's 3.5 step is 14px, which is not
+on the Fluent ramp, and it is not allowed for spacing: no exceptions, for
+existing code or new code. Where 14px looks like the right size, pick
+12px (step 3) or 16px (step 4) by context instead.
 
 ### Hairlines
 
