@@ -24,7 +24,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
             <!-- Logo -->
             <a href="/" (click)="navGo($event, '/')" class="press-spring flex items-center gap-2.5 shrink-0" aria-label="Phoenix Websites AI home">
               <span class="flex items-center justify-center w-8 h-8 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/30">
-                <i class="fa-solid fa-fire text-[#FF4D00] text-sm" aria-hidden="true"></i>
+                <img src="/hero-logo.webp" alt="" aria-hidden="true" class="w-6 h-6 object-contain rounded-full">
               </span>
               <span class="text-[11px] sm:text-xs font-black uppercase tracking-[0.22em] text-white whitespace-nowrap">Phoenix <span class="text-[#FF4D00]">Websites AI</span></span>
             </a>
@@ -65,7 +65,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
 
               <!-- Deal pill: shown only while a deal is running -->
               <a *ngIf="deal().discountPercent > 0" [href]="deal().ctaLink || '/services'" (click)="navGo($event, deal().ctaLink || '/services')" class="press-spring hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--theme-primary)]/15 border border-[var(--theme-primary)]/40 text-[var(--theme-primary)] hover:bg-[var(--theme-primary)] hover:text-white text-[9px] font-black uppercase tracking-widest transition-colors">
-                <i class="fa-solid fa-fire" aria-hidden="true"></i>
+                <img src="/hero-logo.webp" alt="" aria-hidden="true" class="w-4 h-4 object-contain rounded-full">
                 <span>{{ deal().discountPercent }}% Off</span>
               </a>
 
@@ -143,7 +143,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
             <button *ngIf="api.currentUser()" (click)="api.logout(); closeMobileMenu()" class="text-xs font-black uppercase tracking-[0.35em] py-2 mt-1 text-white/50 hover:text-red-500 transition-colors">Logout</button>
 
             <a *ngIf="deal().discountPercent > 0" [href]="deal().ctaLink || '/services'" (click)="navGo($event, deal().ctaLink || '/services')" class="mt-4 w-full py-3.5 rounded-full border border-[var(--theme-primary)]/40 bg-[var(--theme-primary)]/15 text-[var(--theme-primary)] text-xs font-black uppercase tracking-[0.25em] transition-colors text-center flex items-center justify-center gap-2">
-              <i class="fa-solid fa-fire" aria-hidden="true"></i>
+              <img src="/hero-logo.webp" alt="" aria-hidden="true" class="w-5 h-5 object-contain rounded-full">
               <span>{{ deal().discountPercent }}% Off: {{ deal().name }}</span>
             </a>
 
