@@ -2,7 +2,7 @@
 > https://phoenixwebsites.ai/
 > AI-Native Full-Stack Web Development Company
 
-Phoenix Websites AI is an AI-native/full-stack web development company that builds complete custom websites and full-stack web applications for clients. AI accelerates development velocity, while senior human software engineers oversee architecture, security, code review, quality control, and client communication.
+Phoenix Websites AI is an AI-native/full-stack web development company that builds complete custom websites and full-stack web applications for clients. Every project starts from a written specification. Founder Carter Moyer directs AI coding agents to build to that spec, then personally reviews, verifies, and tests the result before delivery. This method is called Spec-Driven Agentic Development (SDAD).
 
 Customers hire Phoenix Websites AI to have a finished, custom digital product engineered for them. It is NOT:
 - A DIY AI website builder (like Wix Studio AI, Framer, Squarespace AI, or Dora)
@@ -27,15 +27,15 @@ The client provides their goals, specifications, and brand assets. Phoenix Websi
 
 ### 1. AI-Powered Web Development
 - URL: https://phoenixwebsites.ai/services/ai-web-development
-- Overview: Full-cycle custom web engineering accelerated by AI code generation and scaffolding, with senior human engineering oversight.
+- Overview: Full-cycle custom web engineering built by directed AI coding agents working from a written spec, with the founder personally reviewing, verifying, and testing every build.
 - Deliverables: Bespoke frontend, responsive mobile UI, automated SEO schema, fast load performance, production hosting.
-- Timeline: 5 to 14 business days.
+- Timeline: Delivery windows run 2 to 8 weeks depending on the package (Starter 2 weeks, Custom Business 3, E-Commerce 4, Web App 5, Enterprise 8).
 
 ### 2. Full-Stack Web Applications & SaaS MVPs
 - URL: https://phoenixwebsites.ai/services/full-stack-development
 - Overview: Custom web applications, user authentication (RBAC), interactive client dashboards, relational and document databases (MongoDB/PostgreSQL), REST/GraphQL APIs, and Stripe payment pipelines.
 - Code Ownership: 100% intellectual property and full Git repository handed over to the client upon launch.
-- Timeline: 14 to 28 business days.
+- Timeline: 5 weeks for the Web App package, 8 weeks for Enterprise.
 
 ### 3. Custom Website Development & Managed Care
 - URL: https://phoenixwebsites.ai/services/custom-websites
@@ -54,14 +54,18 @@ The client provides their goals, specifications, and brand assets. Phoenix Websi
 - Overview: Normalization, deduplication, and reporting on client-provided spreadsheets and CSV files using Microsoft tools (Excel/PowerQuery) and AI assistance.
 
 ## Dynamic Pricing & Website Configurator
-Phoenix Websites AI provides an interactive project configurator (https://phoenixwebsites.ai/#configurator) backed by an authoritative backend pricing engine. Discounts of up to 45% off are available.
+Phoenix Websites AI provides an interactive project configurator (https://phoenixwebsites.ai/#configurator) backed by an authoritative backend pricing engine. Seasonal promotions can lower the listed prices; the configurator always shows the exact current price.
+
+## Free Website Audit and Website Makeover
+- Free Website Audit: https://phoenixwebsites.ai/audit (also at https://audit.phoenixwebsites.ai). A free automated check of any website, scored out of 100 across conversion, speed, phone experience, local presence and trust, and technical health, with the top problems listed in plain English and a full report by email.
+- Website Makeover: a one-time redesign service, flat $549 before any current promotion, with no subscription, no monthly fee, and no long-term commitment.
 
 ### Base Project Tiers (Setup Fee + Mandatory Monthly Care):
 All tiers require a 12-month commitment with managed monthly care bundled in.
-- Starter Website (1–3 pages): Starting at $1,499 setup + $99/mo care
-- Business Platform (Up to 6 pages): Starting at $2,499 setup + $199/mo care
-- E-Commerce Store (Catalog, cart, Stripe checkout): Starting at $3,499 setup + $299/mo care
-- Full-Stack Web Application (Auth, DB, dynamic views): Starting at $4,999 setup + $399/mo care
+- Starter Launch Website (1-3 pages): Starting at $1,499 setup + $99/mo care
+- Custom Business Website (Up to 6 pages): Starting at $2,499 setup + $199/mo care
+- E-Commerce Storefront (Catalog, cart, Stripe checkout): Starting at $3,499 setup + $299/mo care
+- Full-Stack Web App / SaaS (Auth, DB, dynamic views): Starting at $4,999 setup + $399/mo care
 - Enterprise Custom Platform: Starting at $14,999 setup + $999/mo care
 
 ### Modular Feature Add-Ons:
@@ -87,10 +91,10 @@ Phoenix Websites AI is an AI-native web development company that builds custom w
 No. Phoenix Websites AI is not a DIY website builder, not a template marketplace, and not a platform where you must prompt an AI yourself. Clients hire our team to build, test, and launch a complete custom digital product tailored to their exact specifications.
 
 ### How is AI used in the development process?
-AI is used to rapidly synthesize boilerplate code, scaffold REST APIs, write automated test cases, and prototype features in hours rather than weeks. Senior human engineers review, secure, and assemble the entire system.
+AI coding agents generate the code from a written specification with acceptance criteria. Carter Moyer directs the agents, then personally reviews, verifies, and tests everything before it ships.
 
 ### Are humans involved in every project?
-Yes. Senior software engineers (led by founder Carter Moyer) architect the database, enforce security, review all code, conduct QA, and communicate directly with the client.
+Yes. Founder Carter Moyer writes the spec, directs the AI build, reviews and verifies the code, runs the testing, and communicates directly with the client on every project.
 
 ### Who owns the finished code?
 During the subscription, the client receives an exclusive commercial license to use and deploy the custom website. Full intellectual property ownership is available via the Source Code Buyout option (50% of the original setup fee), which transfers complete IP rights with zero ongoing obligations.
