@@ -36,6 +36,54 @@
     --dur-fast: 160ms;
     --dur-med: 320ms;
     --dur-slow: 560ms;
+
+    /* Fluent 2 spacing tokens (adopted Dec 22, 2026: the spacing system
+       only, no Fluent colors, fonts, or components). This is the global
+       spacing ramp from fluent2.microsoft.design/layout, base unit 4px.
+       The 2, 6, and 10 values sit off the 4px grid on purpose: Fluent
+       includes them to align icon padding to the grid. Padding, margin,
+       and gap values across the site come from this ramp (through the
+       matching Tailwind spacing steps) or from the extended layout steps
+       in DESIGN.md. See DESIGN.md at the repo root. */
+    --space-none: 0;
+    --space-20: 2px;
+    --space-40: 4px;
+    --space-60: 6px;
+    --space-80: 8px;
+    --space-100: 10px;
+    --space-120: 12px;
+    --space-160: 16px;
+    --space-200: 20px;
+    --space-240: 24px;
+    --space-280: 28px;
+    --space-320: 32px;
+    --space-360: 36px;
+    --space-400: 40px;
+    --space-480: 48px;
+    --space-520: 52px;
+    --space-560: 56px;
+
+    /* Fluent 2 grid (fluent2.microsoft.design/layout): 12 columns, gutter
+       widths are a multiple of the 4px base unit, margins are fixed or
+       percentage based and can change per breakpoint. The site standard
+       gutter is size240 (24px). */
+    --grid-columns: 12;
+    --grid-gutter: var(--space-240);
+
+    /* Fluent 2 web type ramp (fluent2.microsoft.design/typography), sizes
+       and weights only, set in the brand fonts: Inter for text roles,
+       Syne for title and display roles. The same ramp is available as
+       Tailwind tokens (text-fluent-*) in tailwind.config.js. */
+    --type-caption-2: 400 10px/14px var(--font-main);
+    --type-caption-1: 400 12px/16px var(--font-main);
+    --type-body-1: 400 14px/20px var(--font-main);
+    --type-subtitle-2: 600 16px/22px var(--font-main);
+    --type-subtitle-1: 600 20px/26px var(--font-main);
+    --type-title-3: 600 24px/32px var(--font-display);
+    --type-title-2: 600 28px/36px var(--font-display);
+    --type-title-1: 600 32px/40px var(--font-display);
+    --type-large-title: 600 40px/52px var(--font-display);
+    --type-display: 600 68px/92px var(--font-display);
   }
 
   html {
@@ -324,7 +372,7 @@
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-size: 10px;
-  padding: 0.8rem 1.6rem;
+  padding: 0.75rem 1.5rem;
   box-shadow: 0 8px 24px rgb(255 77 0 / 0.35);
   transition: background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring);
 }
@@ -343,7 +391,7 @@
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-size: 10px;
-  padding: 0.8rem 1.6rem;
+  padding: 0.75rem 1.5rem;
   transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring);
 }
 .btn-ghost:hover { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.25); }
