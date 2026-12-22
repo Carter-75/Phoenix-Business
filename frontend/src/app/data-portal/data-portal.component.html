@@ -154,7 +154,7 @@
             </div>
 
             <!-- Features List -->
-            <ul class="space-y-3.5 mb-8">
+            <ul class="space-y-3 mb-8">
               <li *ngFor="let feat of tier.features" class="flex items-start gap-3 text-xs text-white/70">
                 <span class="text-orange-400 font-bold mt-0.5">✓</span>
                 <span>{{ feat }}</span>
@@ -248,7 +248,7 @@
             </div>
 
             <button (click)="openInquiry(calculatedEstimate().recommendedTier)" 
-                    class="w-full mt-6 py-3.5 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 text-white text-xs font-black uppercase tracking-widest hover:shadow-lg hover:shadow-orange-600/30 transition-all cursor-pointer">
+                    class="w-full mt-6 py-4 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 text-white text-xs font-black uppercase tracking-widest hover:shadow-lg hover:shadow-orange-600/30 transition-all cursor-pointer">
               Book This Scope →
             </button>
           </div>
