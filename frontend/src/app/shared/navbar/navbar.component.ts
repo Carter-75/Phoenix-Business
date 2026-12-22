@@ -46,16 +46,16 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
               <!-- Login: moved to the front of the cluster (Carter,
                    Dec 1, 2026) as its own ghost pill; wedged between
                    the Call AI pill and the Audit CTA it looked squished. -->
-              <a *ngIf="!api.currentUser()" href="/services?login=true" (click)="navGo($event, '/services?login=true')" class="press-spring hidden md:inline-flex items-center px-3.5 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/50 text-white/70 hover:text-orange-400 text-[9px] font-black uppercase tracking-widest transition-colors">Login</a>
+              <a *ngIf="!api.currentUser()" href="/services?login=true" (click)="navGo($event, '/services?login=true')" class="press-spring hidden md:inline-flex items-center px-3 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/50 text-white/70 hover:text-orange-400 text-[9px] font-black uppercase tracking-widest transition-colors">Login</a>
 
               <!-- Connect (expands the footer icon bar) -->
-              <button (click)="connectGo()" aria-label="Connect with Phoenix Websites AI" class="press-spring hidden lg:inline-flex items-center justify-center gap-2 pl-3.5 pr-6 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/50 text-white/70 hover:text-orange-400 text-[9px] font-black uppercase tracking-widest transition-colors">
+              <button (click)="connectGo()" aria-label="Connect with Phoenix Websites AI" class="press-spring hidden lg:inline-flex items-center justify-center gap-2 pl-3 pr-6 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/50 text-white/70 hover:text-orange-400 text-[9px] font-black uppercase tracking-widest transition-colors">
                 <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
                 <span class="mr-[-0.1em]">Connect</span>
               </button>
 
               <!-- Voice call -->
-              <button (click)="voiceCall.startCall()" aria-label="Start a voice call with the AI assistant" class="press-spring hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-orange-600/20 border border-orange-500/40 hover:bg-orange-600 text-orange-400 hover:text-white text-[9px] font-black uppercase tracking-widest transition-colors">
+              <button (click)="voiceCall.startCall()" aria-label="Start a voice call with the AI assistant" class="press-spring hidden sm:flex items-center gap-2 px-3 py-2 rounded-full bg-orange-600/20 border border-orange-500/40 hover:bg-orange-600 text-orange-400 hover:text-white text-[9px] font-black uppercase tracking-widest transition-colors">
                 <i class="fas fa-phone" aria-hidden="true"></i>
                 <span>Call AI</span>
               </button>
@@ -64,7 +64,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
               </button>
 
               <!-- Deal pill: shown only while a deal is running -->
-              <a *ngIf="deal().discountPercent > 0" [href]="deal().ctaLink || '/services'" (click)="navGo($event, deal().ctaLink || '/services')" class="press-spring hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--theme-primary)]/15 border border-[var(--theme-primary)]/40 text-[var(--theme-primary)] hover:bg-[var(--theme-primary)] hover:text-white text-[9px] font-black uppercase tracking-widest transition-colors">
+              <a *ngIf="deal().discountPercent > 0" [href]="deal().ctaLink || '/services'" (click)="navGo($event, deal().ctaLink || '/services')" class="press-spring hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[var(--theme-primary)]/15 border border-[var(--theme-primary)]/40 text-[var(--theme-primary)] hover:bg-[var(--theme-primary)] hover:text-white text-[9px] font-black uppercase tracking-widest transition-colors">
                 <i class="fa-solid fa-fire" aria-hidden="true"></i>
                 <span>{{ deal().discountPercent }}% Off</span>
               </a>
@@ -142,7 +142,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
 
             <button *ngIf="api.currentUser()" (click)="api.logout(); closeMobileMenu()" class="text-xs font-black uppercase tracking-[0.35em] py-2 mt-1 text-white/50 hover:text-red-500 transition-colors">Logout</button>
 
-            <a *ngIf="deal().discountPercent > 0" [href]="deal().ctaLink || '/services'" (click)="navGo($event, deal().ctaLink || '/services')" class="mt-4 w-full py-3.5 rounded-full border border-[var(--theme-primary)]/40 bg-[var(--theme-primary)]/15 text-[var(--theme-primary)] text-xs font-black uppercase tracking-[0.25em] transition-colors text-center flex items-center justify-center gap-2">
+            <a *ngIf="deal().discountPercent > 0" [href]="deal().ctaLink || '/services'" (click)="navGo($event, deal().ctaLink || '/services')" class="mt-4 w-full py-4 rounded-full border border-[var(--theme-primary)]/40 bg-[var(--theme-primary)]/15 text-[var(--theme-primary)] text-xs font-black uppercase tracking-[0.25em] transition-colors text-center flex items-center justify-center gap-2">
               <i class="fa-solid fa-fire" aria-hidden="true"></i>
               <span>{{ deal().discountPercent }}% Off: {{ deal().name }}</span>
             </a>
