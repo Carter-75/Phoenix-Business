@@ -12,7 +12,7 @@ import { ConnectPanelComponent } from '../connect-panel/connect-panel.component'
       <div class="flex flex-col items-center md:items-start gap-2">
         <div class="flex items-center gap-2.5">
           <span class="flex items-center justify-center w-8 h-8 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/30">
-            <i class="fa-solid fa-fire text-[#FF4D00] text-sm" aria-hidden="true"></i>
+            <img src="/hero-logo.webp" alt="" aria-hidden="true" class="w-6 h-6 object-contain rounded-full">
           </span>
           <span class="text-[11px] sm:text-xs font-black uppercase tracking-[0.22em] text-white">Phoenix <span class="text-[#FF4D00]">Websites AI</span></span>
         </div>
