@@ -24,3 +24,12 @@ This project follows a decoupled MEAN stack architecture.
 - **Persistence**: If a command fails, try alternative PowerShell methods before giving up.
 - **Privacy**: Never expose the `.env.local` file content in logs.
 
+
+## Gardening rules (recurrence fixes, Dec 22, 2026)
+
+These rules exist because each problem below was fixed more than once. They come from the samwise gardening pass; the monthly pass adds new ones the same way.
+
+- **Routes and rewrites:** every new page or route ships with its vercel.json rewrite in the same commit, and `node scripts/check-routes.mjs` passes before the push. (Fixed three times: /website-makeover alias 404, 821b631; /phoenix-fall routing, 796b307; SPA catch-all, d96934c.)
+- **One home per fact:** prices come from backend/services/pricing.service.js through scripts/generate-pricing-catalog.mjs, never hand-typed into a page. A change to a price, delivery window, tier name, or policy line is made at its source first, then swept across every page, llms.txt, and the checker copy in the same commit. (Fixed repeatedly: llms.txt stale facts, f897803; site-wide canon audit, 62be6f2; checker card copy, b6098ff.)
+- **Checker list before push:** before pushing front-end changes, check contrast, heading order, layout shift from late-rendering blocks, deferred third-party loads, and image weight. The five checker fix rounds (11ad447 through 6e00fae) each re-found these same classes.
+- **Connect bar:** a Connect bar or button change is made once, verified at 360px, and mirrored into the portfolio repo in the same pass. The two repos carry the same component and it was fixed separately at least four times here (576828a, 2bc0ca8, 3a79180, 497407b).
