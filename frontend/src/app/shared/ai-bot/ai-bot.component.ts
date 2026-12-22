@@ -114,7 +114,7 @@ interface ChatMessage {
             [disabled]="!currentInput.trim() || isTyping()"
             class="press-spring w-11 h-11 shrink-0 flex items-center justify-center bg-[#FF4D00] hover:bg-[#f97316] disabled:opacity-40 rounded-full text-white shadow-[0_10px_25px_rgba(255,77,0,0.35)]"
           >
-            <i class="fa-solid fa-paper-plane text-sm ml-[-1px]"></i>
+            <i class="fa-solid fa-paper-plane text-sm -ml-px"></i>
           </button>
         </form>
         <div class="text-center mt-2">
