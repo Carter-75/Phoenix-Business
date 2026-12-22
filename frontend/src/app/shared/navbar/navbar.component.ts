@@ -49,7 +49,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
               <a *ngIf="!api.currentUser()" href="/services?login=true" (click)="navGo($event, '/services?login=true')" class="press-spring hidden md:inline-flex items-center px-3.5 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/50 text-white/70 hover:text-orange-400 text-[9px] font-black uppercase tracking-widest transition-colors">Login</a>
 
               <!-- Connect (expands the footer icon bar) -->
-              <button (click)="connectGo()" aria-label="Connect with Phoenix Websites AI" class="press-spring hidden lg:inline-flex items-center justify-center gap-2 pl-3.5 pr-[22px] py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/50 text-white/70 hover:text-orange-400 text-[9px] font-black uppercase tracking-widest transition-colors">
+              <button (click)="connectGo()" aria-label="Connect with Phoenix Websites AI" class="press-spring hidden lg:inline-flex items-center justify-center gap-2 pl-3.5 pr-6 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/50 text-white/70 hover:text-orange-400 text-[9px] font-black uppercase tracking-widest transition-colors">
                 <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
                 <span class="mr-[-0.1em]">Connect</span>
               </button>
@@ -127,7 +127,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
 
             <div class="w-12 h-[1px] bg-white/10 my-3"></div>
 
-            <button (click)="connectGo()" class="text-base font-black uppercase tracking-[0.18em] py-2 pr-[26px] text-white/70 hover:text-[#FF4D00] transition-colors flex items-center justify-center gap-3 w-full">
+            <button (click)="connectGo()" class="text-base font-black uppercase tracking-[0.18em] py-2 pr-6 text-white/70 hover:text-[#FF4D00] transition-colors flex items-center justify-center gap-3 w-full">
               <i class="fa-solid fa-share-nodes text-sm"></i> Connect
             </button>
 
