@@ -184,9 +184,11 @@ Standing exceptions recorded by the Dec 22, 2026 conversion pass:
   scales with the font size, so a px snap would break it at other sizes.
 - Percentage positioned glow orbs in page heroes (top, left, right,
   bottom in percent): decorative positioning, not spacing.
-- Skeleton placeholder bars in the data portal template keep their inline
-  widths and heights (media sizes for a mock illustration). Only their
-  margins moved to scale classes.
+- Boot skeleton bars in `frontend/src/index.html` keep their inline
+  styles: the skeleton paints before the app stylesheet loads, so it is
+  styled by its own style block and inline styles on purpose. Its spacing
+  still follows the ramp (its one off-ramp value, a 30px margin, was
+  snapped to 32px in place during the conversion).
 
 ## Rules for future edits
 
