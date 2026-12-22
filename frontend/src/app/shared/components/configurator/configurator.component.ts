@@ -499,7 +499,7 @@ import { ApiService, PendingIntent } from '../../../services/api.service';
           </div>
 
           <!-- Applied Coupon Tag -->
-          <div *ngIf="pricing.appliedCoupon() as c" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs">
+          <div *ngIf="pricing.appliedCoupon() as c" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs">
             <span class="font-mono font-bold">{{ c.code }}</span>
             <span class="text-[10px] text-emerald-300">({{ c.percentage ? c.percentage + '%' : '$' + (c.fixedCents/100) }} off)</span>
             <button type="button" (click)="removeCoupon()" class="text-white/40 hover:text-red-400 ml-1 text-sm font-bold cursor-pointer" title="Remove Coupon">&times;</button>
