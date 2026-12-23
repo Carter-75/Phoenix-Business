@@ -40,6 +40,7 @@ ${commitmentText}
 3. Automatic Renewal & Statutory Notice Window (Wis. Stat. § 134.49 Compliance)
 To prevent disruption of mission-critical business websites, subscriptions automatically renew for successive twelve (12) month periods upon expiration of the initial term.
 In compliance with Wisconsin business contract standards (Wis. Stat. § 134.49(3) & (4)), Phoenix Websites AI delivers written statutory reminder notifications via electronic mail to the client's registered email address between fifteen (15) and sixty (60) days prior to the non-renewal notice deadline. To decline renewal, the client must submit notice of non-renewal at least thirty (30) days prior to the annual expiration date via the authenticated client portal or by emailing hello@phoenixwebsites.ai. Upon timely non-renewal, all services remain 100% active through the final day of the current term, terminating automatically with zero ($0) early-termination liquidated damages or cancellation penalties.
+Late Notice of Non-Renewal: If notice of non-renewal is submitted later than thirty (30) days prior to the annual expiration date, later notice also adds a charge of 50% of the next 12-month term.
 
 4. Early Termination & Stipulated Liquidated Damages (Wassenaar v. Panos Standard)
 In the event of an early termination of the 12-month commitment initiated by the client prior to the standard notice window, the client shall be responsible for early-termination liquidated damages equal to 50% of the remaining monthly retainer fees through the end of the current commitment term.
@@ -247,6 +248,8 @@ module.exports = {
     getDynamicPolicies,
     // Canonical account terms version. Bump when the Terms change in a
     // way account holders must re-accept. 2026.6 added section 13
-    // (Group Buys and Event Emails).
-    ACCOUNT_TERMS_VERSION: '2026.6'
+    // (Group Buys and Event Emails). 2026.7 added the late
+    // non-renewal charge in section 3 (later notice adds 50% of the
+    // next 12-month term).
+    ACCOUNT_TERMS_VERSION: '2026.7'
 };
