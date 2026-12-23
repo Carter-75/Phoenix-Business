@@ -35,6 +35,7 @@ import { ApiService } from '../services/api.service';
             <h2 class="text-2xl font-black text-white uppercase tracking-tight">3. Automatic Renewal &amp; Statutory Notice Window (Wis. Stat. § 134.49 Compliance)</h2>
             <p>To prevent disruption of mission-critical business websites, subscriptions automatically renew for successive twelve (12) month periods upon expiration of the initial term.</p>
             <p><strong>Notice Procedure &amp; Zero-Penalty Non-Renewal:</strong> In compliance with Wisconsin business contract standards (Wis. Stat. § 134.49(3) &amp; (4)), Phoenix Websites AI delivers written statutory reminder notifications via electronic mail to the client's registered email address between fifteen (15) and sixty (60) days prior to the non-renewal notice deadline. To decline renewal, the client must submit notice of non-renewal at least thirty (30) days prior to the annual expiration date via the authenticated client portal or by emailing <a href="mailto:hello@phoenixwebsites.ai" class="text-orange-400 underline font-bold">hello&#64;phoenixwebsites.ai</a>. Upon timely non-renewal, all services remain 100% active through the final day of the current term, terminating automatically with zero ($0) early-termination liquidated damages or cancellation penalties.</p>
+            <p><strong>Late Notice of Non-Renewal:</strong> If notice of non-renewal is submitted later than thirty (30) days prior to the annual expiration date, later notice also adds a charge of <strong>50% of the next 12-month term</strong>.</p>
           </div>
 
           <div class="space-y-4">
@@ -134,7 +135,7 @@ import { ApiService } from '../services/api.service';
             </a>
           </div>
           <div class="text-white/30 text-[10px] font-black uppercase tracking-widest">
-            Last Updated: December 3, 2026 • Phoenix Websites AI
+            Last Updated: December 23, 2026 • Phoenix Websites AI
           </div>
         </footer>
       </div>
