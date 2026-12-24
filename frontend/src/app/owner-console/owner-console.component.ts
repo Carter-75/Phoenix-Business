@@ -190,7 +190,18 @@ export class OwnerConsoleComponent implements OnInit {
     this.adminLoading.set(true);
     this.api.get<any>('admin/promotions').subscribe({
       next: (res) => {
-        this.adminPromotions.set(res);
+        // The endpoint returns { activePromotionId, campaigns }, not an
+        // activePromotion object, and campaigns carry the percent as
+        // discountPercent while the template reads discountPercentage.
+        // Normalize both here: without this the Active Server Campaign
+        // card either sat on its loading text forever or rendered a
+        // bare "% Global Discount" with no number (Dec 23, 2026).
+        const campaigns = Array.isArray(res?.campaigns) ? res.campaigns : [];
+        const active = campaigns.find((c: any) => c.id === res?.activePromotionId) || null;
+        const normalized = active
+          ? { ...active, discountPercentage: active.discountPercent ?? active.discountPercentage }
+          : null;
+        this.adminPromotions.set({ ...res, activePromotion: normalized });
         this.adminLoading.set(false);
       },
       error: () => this.adminLoading.set(false)
