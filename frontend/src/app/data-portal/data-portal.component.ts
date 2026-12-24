@@ -152,7 +152,7 @@ export class DataPortalComponent implements OnInit, OnDestroy {
     {
       icon: 'fa-solid fa-robot',
       title: 'AI Prompting & Human-in-the-Loop QA',
-      description: 'Accelerated processing using advanced AI prompting techniques paired with rigorous manual verification so zero hallucinated or flawed data slips through.'
+      description: 'Accelerated processing using advanced AI prompting techniques paired with rigorous manual verification, so flawed data is caught and corrected before delivery.'
     }
   ];
 

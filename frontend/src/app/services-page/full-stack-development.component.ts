@@ -34,7 +34,7 @@ import { ProjectConfiguratorComponent } from '../shared/components/configurator/
             <span class="text-white/30">&amp; Custom Web Apps</span>
           </h1>
           <p class="text-lg sm:text-2xl text-white/80 font-normal leading-relaxed mb-6">
-            Custom web applications, SaaS MVPs, customer dashboards, and the backend pipelines behind them. AI speeds up the coding; a senior engineer designs the system so it holds up as you grow.
+            Custom web applications, SaaS MVPs, customer dashboards, and the backend pipelines behind them. AI speeds up the coding; Carter, the founder and engineer, designs the system so it holds up as you grow.
           </p>
           <div class="flex flex-wrap gap-4 sm:gap-6 pt-4">
             <a href="#configurator" class="btn-fire press-spring">
@@ -75,9 +75,9 @@ import { ProjectConfiguratorComponent } from '../shared/components/configurator/
         <section class="mb-24 p-8 sm:p-12 rounded-3xl glass-panel border border-white/10">
           <div class="max-w-3xl mb-8">
             <span class="text-orange-500 text-[10px] font-black uppercase tracking-[0.3em] mb-3 block">Engineering Principles</span>
-            <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mb-4">Zero-Latency Architecture</h2>
+            <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight mb-4">Low-Latency Architecture</h2>
             <p class="text-sm text-white/70 leading-relaxed">
-              We design software for speed, security, and maintainability. AI accelerates the development cycle, but human rigor guarantees enterprise-grade quality.
+              We design software for speed, security, and maintainability. AI accelerates the development cycle, and Carter reviews every build personally before it ships.
             </p>
           </div>
           <div class="grid sm:grid-cols-2 gap-6 text-sm text-white/70">
@@ -152,7 +152,7 @@ export class FullStackDevelopmentComponent implements OnInit {
     this.pricing.setProjectType('webapp');
     this.seo.updateMeta({
       title: 'Full-Stack AI Web Development | Phoenix Websites AI',
-      description: 'Custom full-stack web application development and SaaS MVPs by Phoenix Websites AI. AI-accelerated workflows with senior human engineering.',
+      description: 'Custom full-stack web application development and SaaS MVPs by Phoenix Websites AI. AI-accelerated workflows with Carter reviewing every build personally.',
       canonicalUrl: 'https://phoenixwebsites.ai/services/full-stack-development',
       jsonLd: {
         '@context': 'https://schema.org',
