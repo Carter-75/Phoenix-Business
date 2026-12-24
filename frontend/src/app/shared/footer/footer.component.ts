@@ -8,7 +8,7 @@ import { ConnectPanelComponent } from '../connect-panel/connect-panel.component'
   imports: [RouterLink, ConnectPanelComponent],
   template: `
     <footer class="px-3 sm:px-6 pb-3 sm:pb-4 pt-6">
-      <div class="glass-panel max-w-[1400px] mx-auto px-8 sm:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-8 md:gap-12">
+      <div class="glass-panel max-w-[1400px] mx-auto px-8 sm:px-12 py-10 flex flex-col md:flex-row flex-wrap justify-between items-center gap-8 md:gap-12">
       <div class="flex flex-col items-center md:items-start gap-2">
         <div class="flex items-center gap-2.5">
           <span class="flex items-center justify-center w-8 h-8 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/30">

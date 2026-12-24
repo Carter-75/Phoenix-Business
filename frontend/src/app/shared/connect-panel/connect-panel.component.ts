@@ -49,6 +49,16 @@ interface ConnectLink {
     </div>
   `,
   styles: [`
+    /* The host must never be crushed by a flex parent: in the footer
+       row at desktop widths the bar was squeezed to ~143px while the
+       pill inside keeps its natural ~248px, so the collapsed Connect
+       pill spilled outside the outlined bar (verified at 1024px and
+       1440px, Dec 23, 2026). flex: none keeps the bar its real size
+       and lets the footer row wrap instead. */
+    :host {
+      display: block;
+      flex: none;
+    }
     .cbar {
       display: inline-flex;
       align-items: center;
