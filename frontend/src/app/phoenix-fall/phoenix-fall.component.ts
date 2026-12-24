@@ -194,7 +194,7 @@ interface PhoenixTheme {
           <div class="grid md:grid-cols-2 gap-6">
             <div class="p-8 rounded-2xl bg-white/[0.02] border border-orange-500/20 space-y-3">
               <h3 class="text-lg font-bold">Players Earn One</h3>
-              <p class="text-sm text-white/60 leading-relaxed">When the game launches, finishing the full challenge set earns you the articulated phoenix, printed and sent free. Skill is the only way in. Nothing you can buy, in the game or on this website, earns it or moves you closer, and watching ads never does either.</p>
+              <p class="text-sm text-white/60 leading-relaxed">When the game launches, finishing the full challenge set earns you the articulated phoenix, printed for you. The phoenix itself is free; you only cover shipping, at the actual cost, shown up front before you claim. Skill is the only way in. Nothing you can buy, in the game or on this website, earns it or moves you closer, and watching ads never does either.</p>
             </div>
             <div class="p-8 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
               <h3 class="text-lg font-bold">Clients Will Receive One</h3>
