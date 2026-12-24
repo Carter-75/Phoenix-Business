@@ -305,6 +305,10 @@ export class DataPortalComponent implements OnInit, OnDestroy {
 
   // Library (purchases)
   purchases = signal<DataPurchase[]>([]);
+  // True until the first purchases response (or error) lands, so the
+  // "No Purchases Yet" state can never flash before the data has had a
+  // chance to load (Dec 23, 2026).
+  purchasesLoading = signal(true);
   purchaseRecords = signal<any[]>([]); // Full records for a selected purchase
   selectedPurchase = signal<DataPurchase | null>(null);
   showLibrary = signal(false);
@@ -914,9 +918,13 @@ export class DataPortalComponent implements OnInit, OnDestroy {
   }
 
   loadPurchases() {
+    this.purchasesLoading.set(true);
     this.api.get<any>('data-portal/purchases').subscribe({
-      next: (res) => this.purchases.set(res.purchases || []),
-      error: () => {}
+      next: (res) => {
+        this.purchases.set(res.purchases || []);
+        this.purchasesLoading.set(false);
+      },
+      error: () => this.purchasesLoading.set(false)
     });
   }
 

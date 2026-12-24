@@ -806,8 +806,13 @@
       <p class="text-white/40 text-sm mb-6">Sign in to view your purchased data blocks.</p>
     </div>
 
+    <!-- Loading Purchases -->
+    <div *ngIf="api.currentUser() && purchasesLoading() && !selectedPurchase()" class="text-center py-20" role="status">
+      <p class="text-white/40 text-sm font-bold uppercase tracking-widest">Loading your purchases...</p>
+    </div>
+
     <!-- No Purchases -->
-    <div *ngIf="api.currentUser() && purchases().length === 0 && !selectedPurchase()" class="text-center py-20">
+    <div *ngIf="api.currentUser() && !purchasesLoading() && purchases().length === 0 && !selectedPurchase()" class="text-center py-20">
       <p class="text-5xl mb-6 opacity-20">📦</p>
       <h3 class="text-2xl font-black uppercase tracking-tighter mb-2">No Purchases Yet</h3>
       <p class="text-white/40 text-sm mb-6">Search for data and add blocks to your cart to get started.</p>
