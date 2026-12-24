@@ -92,12 +92,17 @@ import { environment } from '../../environments/environment';
             <div *ngFor="let contract of contracts()" class="bg-white/5 border border-white/10 rounded-2xl p-6 relative overflow-hidden group">
               
               <!-- Review Corner Wrapper -->
-              <button type="button" *ngIf="!contract.reviewInfo?.hasReview" class="absolute top-0 right-0 bg-orange-600 text-white text-[8px] font-black uppercase tracking-[0.2em] px-3 py-2 rounded-bl-lg cursor-pointer hover:bg-orange-500 transition-colors z-20 flex items-center gap-2" (click)="goToReview()">
+              <button type="button" *ngIf="!contract.reviewInfo?.hasReview" class="absolute top-0 right-0 bg-orange-600 text-white text-[8px] font-black uppercase tracking-[0.2em] px-3 py-2 rounded-bl-lg cursor-pointer hover:bg-orange-500 transition-colors z-20 flex items-center gap-2" (click)="goToReview(contract)">
                 <i class="fa-solid fa-star" aria-hidden="true"></i> Leave Review
               </button>
+
+              <!-- A handoff means the client was sent to Google to post there; it is not a confirmed review, so it gets its own honest label instead of disappearing or claiming Reviewed (Dec 23, 2026). -->
+              <div *ngIf="contract.reviewInfo?.viaGoogle" class="absolute top-0 right-0 bg-white/10 text-white/70 text-[8px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-bl-lg z-20">
+                <i class="fa-solid fa-arrow-up-right-from-square mr-1" aria-hidden="true"></i> Review opened on Google
+              </div>
               
               <div *ngIf="contract.reviewInfo?.hasReview && contract.reviewInfo?.rating <= 3.5 && !contract.reviewInfo?.dismissedLowRating" class="absolute top-0 right-0 bg-slate-800 text-white text-[8px] font-black uppercase tracking-[0.2em] px-3 py-2 rounded-bl-lg flex items-center gap-2 z-20 border-b border-l border-white/10">
-                <button type="button" class="cursor-pointer hover:text-orange-400 transition-colors uppercase tracking-[0.2em] font-black" (click)="goToReview()">Update Review ({{contract.reviewInfo?.rating}}★)</button>
+                <button type="button" class="cursor-pointer hover:text-orange-400 transition-colors uppercase tracking-[0.2em] font-black" (click)="goToReview(contract)">Update Review ({{contract.reviewInfo?.rating}}★)</button>
                 <button type="button" aria-label="Dismiss review reminder" class="cursor-pointer hover:text-red-400 text-xs ml-1" (click)="dismissLowRating(contract.reviewInfo?.reviewId)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
               </div>
               
@@ -579,8 +584,14 @@ export class DashboardComponent implements OnInit {
     });
   }
 
-  goToReview() {
-    this.router.navigate(['/leave-review']);
+  goToReview(contract?: any) {
+    // Land on the specific contract's review, not whichever unreviewed
+    // contract happens to be first in the carousel (Dec 23, 2026).
+    if (contract?._id) {
+      this.router.navigate(['/leave-review'], { queryParams: { contractId: contract._id } });
+    } else {
+      this.router.navigate(['/leave-review']);
+    }
   }
 
   dismissLowRating(reviewId: string) {
