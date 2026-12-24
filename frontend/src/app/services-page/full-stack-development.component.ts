@@ -2,6 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../services/seo.service';
+import { PricingService } from '../services/pricing.service';
 import { ProjectConfiguratorComponent } from '../shared/components/configurator/configurator.component';
 
 @Component({
@@ -139,8 +140,16 @@ import { ProjectConfiguratorComponent } from '../shared/components/configurator/
 })
 export class FullStackDevelopmentComponent implements OnInit {
   private seo = inject(SeoService);
+  private pricing = inject(PricingService);
 
   ngOnInit() {
+    // This page is the web app page, so its builder starts on the
+    // Web App / SaaS package. Without this the shared pricing service
+    // keeps its site-wide default (Custom Business), and a visitor who
+    // simply scrolled to the builder on this page saw the wrong
+    // package preselected (Dec 23, 2026). The Services page cards set
+    // their own selection on click, exactly like this.
+    this.pricing.setProjectType('webapp');
     this.seo.updateMeta({
       title: 'Full-Stack AI Web Development | Phoenix Websites AI',
       description: 'Custom full-stack web application development and SaaS MVPs by Phoenix Websites AI. AI-accelerated workflows with senior human engineering.',
