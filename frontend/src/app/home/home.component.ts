@@ -34,24 +34,29 @@ export class HomeComponent implements OnInit, OnDestroy {
   errorMessage = signal('');
   fieldErrors = signal<{ name?: string; email?: string; businessOrWebsite?: string }>({});
   
+  // Concept demos, described as what each one actually is (verified
+  // against the demo apps on Dec 23, 2026): the ice cream demo is a
+  // truck tracker, not a shop; the bakery demo has browsing but no
+  // ordering flow; the coffee demo is a roast showcase, not a
+  // subscription service. The URLs were always correct.
   clients = [
     {
-      name: 'Ice Cream Shop Concept', 
-      type: 'Concept Build: E-Commerce', 
+      name: 'Ice Cream Truck Tracker Concept', 
+      type: 'Concept Build: Live Tracker', 
       url: 'https://example1-icecream.vercel.app/',
-      desc: 'A working demo shop for an ice cream store: product galleries, a cart, and a checkout flow, laid out for a small shop.'
+      desc: 'A working demo for an ice cream truck fleet: live truck search by neighborhood or park, with truck cards showing current location, status, and today\'s route.'
     },
     {
       name: 'Bakery Storefront Concept', 
       type: 'Concept Build: Retail', 
       url: 'https://example2-cookies.vercel.app/',
-      desc: 'A working demo storefront for a bakery: warm colors, product browsing, and an ordering flow that fits a small shop.'
+      desc: 'A working demo storefront for a cookie bakery: warm colors and product browsing with cookie cards, prices, and ingredients, laid out for a small shop.'
     },
     {
-      name: 'Coffee Subscription Concept', 
-      type: 'Concept Build: Subscription', 
+      name: 'Coffee Roaster Showcase Concept', 
+      type: 'Concept Build: Retail / Showcase', 
       url: 'https://example3-coffee.vercel.app/',
-      desc: 'A working demo for a coffee subscription business: recurring orders, delivery scheduling, and customer accounts.'
+      desc: 'A working demo for a coffee roaster: a roast collection presented with origins, tasting notes, intensity, and prices.'
     }
   ];
 
