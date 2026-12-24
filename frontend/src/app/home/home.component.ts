@@ -32,7 +32,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   submitting = signal(false);
   success = signal(false);
   errorMessage = signal('');
-  fieldErrors = signal<{ name?: string; email?: string }>({});
+  fieldErrors = signal<{ name?: string; email?: string; businessOrWebsite?: string }>({});
   
   clients = [
     {
@@ -159,11 +159,17 @@ export class HomeComponent implements OnInit, OnDestroy {
     const formData = new FormData(form);
     const nameValue = String(formData.get('name') || '').trim();
     const emailValue = String(formData.get('email') || '').trim();
-    const errors: { name?: string; email?: string } = {};
+    const businessValue = String(formData.get('businessName') || '').trim();
+    const websiteValue = String(formData.get('website') || '').trim();
+    const errors: { name?: string; email?: string; businessOrWebsite?: string } = {};
     if (!nameValue) errors.name = 'Your name: enter your name, so Carter knows who he is replying to.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) errors.email = 'Email address: enter a valid email address, like you@business.com.';
+    // The form asks for the business name OR the website; neither one
+    // alone is required, but an empty pair leaves Carter nothing to
+    // look up, so the pair is validated together (Dec 23, 2026).
+    if (!businessValue && !websiteValue) errors.businessOrWebsite = 'Business name or website: enter at least one of the two, so Carter can find your business.';
     this.fieldErrors.set(errors);
-    if (errors.name || errors.email) return;
+    if (errors.name || errors.email || errors.businessOrWebsite) return;
     
     const payload = {
       name: formData.get('name'),
