@@ -387,6 +387,20 @@ const siteSettingsRouter = require('./routes/site-settings');
 const addonsRouter = require('./routes/addons');
 const referralsRouter = require('./routes/referrals');
 
+// Website Checker (moved into this project from its own app on
+// Dec 26, 2026). Its engine, models, and routes live under ./checker
+// on a dedicated connection to the website-checker database, gated by
+// checkerDbGate so only checker paths wait on that database. Mounted
+// ahead of the feature routes so /api/checks and /api/unsubscribe
+// resolve here first; every other /api path falls through untouched.
+const { checkerDbGate } = require('./checker/gate');
+const checkerChecksRouter = require('./checker/routes/checks');
+const checkerIndexRouter = require('./checker/routes/index');
+app.use('/api/checks', checkerDbGate, checkerChecksRouter);
+app.use('/checks', checkerDbGate, checkerChecksRouter);
+app.use('/api', checkerDbGate, checkerIndexRouter);
+app.use('/', checkerDbGate, checkerIndexRouter);
+
 // Mount routes
 const featureRoutes = [
   { path: '/auth', router: authRouter },
