@@ -6,6 +6,7 @@
  */
 
 const { COMMUNICATION_GUIDE_TEXT, communicationGuideHtml } = require('./policy-notice');
+const { GBP_GUIDE_TEXT, gbpGuideHtml } = require('./gbp-guide');
 
 /**
  * Formats cents into clean currency string ($XX.XX)
@@ -526,6 +527,7 @@ function generateCustomerReceiptEmail(snapshot, session = {}) {
         A copy of your signed Master Service Agreement is attached to this email. For any technical or billing questions, simply reply directly to this email or contact us at <a href="mailto:hello@phoenixwebsites.ai" style="color: #ea580c; font-weight: bold;">hello@phoenixwebsites.ai</a>.
       </p>
       ${communicationGuideHtml('font-size: 13px; color: #475569; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 14px 16px; line-height: 1.6; margin-bottom: 20px;')}
+      ${gbpGuideHtml()}
 
       <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #94a3b8;">
         Carter Moyer • Founder &amp; Lead Systems Architect<br>
@@ -553,6 +555,8 @@ Cancellations: Written notice between 60 and 30 days prior to annual renewal.
 Contact: hello@phoenixwebsites.ai
 
 ${COMMUNICATION_GUIDE_TEXT}
+
+${GBP_GUIDE_TEXT}
 
 Thank you for choosing Phoenix Websites AI!
   `.trim();

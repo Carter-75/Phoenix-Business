@@ -121,6 +121,14 @@ import { ApiService } from '../services/api.service';
             <p><strong>How rewards are paid:</strong> Rewards are paid in money, automatically, to the bank account you link for payouts. The link is set up through Stripe's secure hosted payout setup; Phoenix never receives or stores your bank account details. You must link a bank account to receive a reward, and an earned reward waits until you do. Payouts are funded from our payment processor balance first and, if that balance is short, from our linked business bank account, which can add a few business days. Once a payout is sent, arrival timing follows standard bank processing.</p>
             <p><strong>Program changes:</strong> Phoenix may change the reward amounts or end the program for future referrals at any time by updating this section. Rewards already earned are paid under the terms in effect when they were earned.</p>
           </div>
+
+          <div class="space-y-4">
+            <h2 class="text-2xl font-black text-white uppercase tracking-tight">16. Your Google Business Profile</h2>
+            <p><strong>Your profile is yours:</strong> Your Google Business Profile belongs to you. You own it, you control it, and you stay in charge of it, including your business details, hours, and photos. Where your website shows Google reviews, those reviews come from your Google Business Profile.</p>
+            <p><strong>What Phoenix sets up:</strong> Phoenix Websites AI sets up everything on the website side, including connecting your website to your profile so your reviews can appear on your site.</p>
+            <p><strong>Verification is the owner's step:</strong> Google requires the business owner to verify the profile before it goes public, and Google only allows the business owner to complete that verification (usually a short video recorded on the owner's phone at the business). Because of Google's rule, completing verification is your responsibility; Phoenix Websites AI cannot complete it for you. A step by step verification guide is included in the emails you receive from us.</p>
+            <p><strong>Reviews switch on after verification:</strong> Once your profile is verified, your Google reviews appear on your website automatically. Until then, the Google reviews section of your website stays in an under construction state. An unverified profile does not affect the rest of your website or any other part of your service.</p>
+          </div>
         </div>
 
         <footer class="mt-24 pt-12 border-t border-white/5 flex flex-col gap-12">
@@ -135,7 +143,7 @@ import { ApiService } from '../services/api.service';
             </a>
           </div>
           <div class="text-white/30 text-[10px] font-black uppercase tracking-widest">
-            Last Updated: December 23, 2026 • Phoenix Websites AI
+            Last Updated: December 26, 2026 • Phoenix Websites AI
           </div>
         </footer>
       </div>

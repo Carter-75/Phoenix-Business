@@ -73,6 +73,9 @@ ${clientCommunicationPolicy(12)}
 
 13. Group Buys and Event Emails
 Phoenix Websites AI occasionally runs group buys: a small number of customers join to unlock a group discount, and nobody is charged unless the group reaches its stated size by its stated deadline, exactly as described on the group buy page at the time of joining. A group buy sells a discount only; it does not include a website by itself. By creating an account and accepting these Terms, you agree to receive occasional group buy and event announcement emails from us. You may stop those announcement emails at any time by replying to any announcement with the word UNSUBSCRIBE, or by using the unsubscribe link included in every announcement email. Unsubscribing stops announcement emails only; transactional emails about your orders, account, and this policy will still be sent.
+
+14. Your Google Business Profile
+Your Google Business Profile is yours: you own it, you control it, and you stay in charge of it, including your business details, hours, and photos. Where your website shows Google reviews, those reviews come from your Google Business Profile. Phoenix Websites AI sets up everything on the website side, including connecting your website to your profile so your reviews can appear on your site. Google requires the business owner to verify the profile before it goes public, and Google only allows the business owner to complete that verification (usually a short video recorded on the owner's phone at the business). Because of Google's rule, completing verification is your responsibility; Phoenix Websites AI cannot complete it for you. A step by step verification guide is included in the emails you receive from us. Once your profile is verified, your Google reviews appear on your website automatically. Until then, the Google reviews section of your website stays in an under construction state. An unverified profile does not affect the rest of your website or any other part of your service.
         `,
         PRIVACY_POLICY: `
 PRIVACY POLICY
@@ -250,6 +253,7 @@ module.exports = {
     // way account holders must re-accept. 2026.6 added section 13
     // (Group Buys and Event Emails). 2026.7 added the late
     // non-renewal charge in section 3 (later notice adds 50% of the
-    // next 12-month term).
-    ACCOUNT_TERMS_VERSION: '2026.7'
+    // next 12-month term). 2026.8 added section 14 (Your Google
+    // Business Profile).
+    ACCOUNT_TERMS_VERSION: '2026.8'
 };
