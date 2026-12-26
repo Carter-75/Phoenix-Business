@@ -16,7 +16,7 @@ The client provides their goals, specifications, and brand assets. Phoenix Websi
 ## Entity & Contact Details
 - Brand Name: Phoenix Websites AI
 - Domain: https://phoenixwebsites.ai/
-- Founder & Lead Engineer: Carter Moyer (Portfolio: https://carter-portfolio.fyi)
+- Founder & Lead Engineer: Carter Moyer (Portfolio: https://phoenixwebsites.ai/portfolio)
 - Location: Wisconsin, United States
 - Contact Email: hello@phoenixwebsites.ai
 - Phone: +1 (760) 334-7874

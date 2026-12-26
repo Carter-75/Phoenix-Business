@@ -39,7 +39,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
               <a href="/phoenix-fall" (click)="navGo($event, '/phoenix-fall')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/phoenix-fall'">Phoenix Fall</a>
               <a *ngIf="api.currentUser()" href="/dashboard" (click)="navGo($event, '/dashboard')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/dashboard'">Dashboard</a>
               <a *ngIf="isOwner()" href="/owner" (click)="navGo($event, '/owner')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/owner'">Owner</a>
-              <a href="https://carter-portfolio.fyi" target="_blank" class="nav-link !py-2 !px-1.5 !tracking-[0.28em] !text-orange-500/80 hover:!text-orange-500">Portfolio</a>
+              <a href="/portfolio" (click)="navGo($event, '/portfolio')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/portfolio'">Portfolio</a>
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -117,7 +117,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
 
             <div class="w-12 h-[1px] bg-white/10 my-3"></div>
 
-            <a href="https://carter-portfolio.fyi" target="_blank" class="text-base font-black uppercase tracking-[0.18em] py-2 text-orange-500/80 hover:text-orange-500 transition-colors">Carter's Portfolio</a>
+            <a href="/portfolio" (click)="navGo($event, '/portfolio')" class="text-base font-black uppercase tracking-[0.18em] py-2 text-orange-500/80 hover:text-orange-500 transition-colors">Carter's Portfolio</a>
             <a *ngIf="api.currentUser()" href="/dashboard" (click)="navGo($event, '/dashboard')" class="text-base font-black uppercase tracking-[0.18em] py-2 text-[#FF4D00] hover:text-white transition-colors flex items-center gap-3">
               <i class="fa-solid fa-gauge text-sm"></i> Dashboard
             </a>
