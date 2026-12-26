@@ -380,6 +380,40 @@ const routes = [
     }
   },
   {
+    path: '/audit',
+    title: 'Free Website Audit | Phoenix Websites AI',
+    description: 'Paste your website address and get one honest score, the biggest problems costing you customers, and the full report by email. A free tool from Phoenix Websites AI.',
+    canonicalUrl: 'https://phoenixwebsites.ai/audit',
+    heading: 'Free Website Audit',
+    content: `
+      <article class="service-detail">
+        <h1>Free Website Audit</h1>
+        <p>Paste your website address and get one honest Website Score out of 100, the biggest problems costing you customers, and a photo of what your customers see on their phones. The full report, with every check and the order to fix things in, goes to your email only.</p>
+        <h2>What Gets Checked</h2>
+        <p>Speed and phone experience, whether visitors can call or contact you in one tap, trust signals, local presence, and technical health. Every number in the report comes from data actually pulled from your site and from Google, never guessed.</p>
+        <a href="/services">See the website packages</a>
+      </article>
+    `,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Phoenix Website Checker",
+      "url": "https://phoenixwebsites.ai/audit",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "provider": {
+        "@type": "Organization",
+        "name": "Phoenix Websites AI",
+        "url": "https://phoenixwebsites.ai"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "USD",
+        "price": "0"
+      }
+    }
+  },
+  {
     path: '/services/automation',
     title: 'Business Process Automation Services | Phoenix Websites AI',
     description: 'Streamline customer intake, lead notifications, SMS alerts, and CRM integrations with custom workflow automation from Phoenix Websites AI.',
