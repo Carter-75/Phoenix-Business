@@ -5,6 +5,7 @@
  */
 
 const { SUBJECT_WORD_NOTICE, subjectWordNoticeHtml } = require('./policy-notice');
+const { GBP_GUIDE_TEXT, gbpGuideHtml } = require('./gbp-guide');
 
 const NOTICE_STYLE_DARK = 'font-size: 13px; color: #d1d5db; background: rgba(234, 88, 12, 0.12); border: 1px solid rgba(234, 88, 12, 0.35); border-radius: 8px; padding: 12px 14px; margin-top: 20px;';
 
@@ -81,12 +82,13 @@ function generateSupportActivationCustomerEmail(contract) {
           <p style="font-size: 13px; color: #9ca3af; margin-top: 20px;">
             To submit a support ticket or request assistance, email <a href="mailto:support@phoenixwebsites.ai" style="color: #ea580c;">support@phoenixwebsites.ai</a> or access your client portal.
           </p>
+          ${gbpGuideHtml('font-size: 13px; color: #d1d5db; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 14px 16px; line-height: 1.6; margin-top: 20px;')}
           ${subjectWordNoticeHtml('ORDER', NOTICE_STYLE_DARK)}
         </div>
       </div>
     </div>
   `;
-  const text = `Support Coverage Activated: Your ${support.name} coverage is now active from ${coverageStart} to ${coverageEnd}. Rate: ${monthlyFormatted}/mo locked. Requests: ${requestsIncluded}/mo. Automatic renewal: No. Contact: support@phoenixwebsites.ai\n\n${SUBJECT_WORD_NOTICE}`;
+  const text = `Support Coverage Activated: Your ${support.name} coverage is now active from ${coverageStart} to ${coverageEnd}. Rate: ${monthlyFormatted}/mo locked. Requests: ${requestsIncluded}/mo. Automatic renewal: No. Contact: support@phoenixwebsites.ai\n\n${GBP_GUIDE_TEXT}\n\n${SUBJECT_WORD_NOTICE}`;
 
   return { subject, html, text };
 }
