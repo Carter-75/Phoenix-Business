@@ -78,7 +78,7 @@ export class HomeComponent implements OnInit, OnDestroy {
             'founder': {
               '@type': 'Person',
               'name': 'Carter Moyer',
-              'url': 'https://carter-portfolio.fyi'
+              'url': 'https://phoenixwebsites.ai/portfolio'
             },
             'sameAs': [
               'https://www.youtube.com/channel/UCfawV121RAj1CYU69Nk69Rg',

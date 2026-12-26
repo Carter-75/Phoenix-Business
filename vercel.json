@@ -119,6 +119,12 @@
       }
     },
     {
+      "source": "/portfolio",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
       "source": "/website-makeover",
       "destination": {
         "service": "frontend"
