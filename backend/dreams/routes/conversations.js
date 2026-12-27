@@ -49,12 +49,12 @@ async function autoTitle(convoId, messages) {
     if (!firstUser || firstUser.content.trim().length < 12) return null;
     const OpenAI = require('openai');
     const client = new OpenAI({ apiKey: process.env.DREAMS_OPENAI_API_KEY });
-    // gpt-5-nano spends completion tokens on reasoning first, so the
-    // budget must leave room after that (same fix as the chat route).
+    // Nano tier models spend completion tokens on reasoning first, so
+    // the budget must leave room after that (same fix as the chat route).
     let title = '';
     for (let attempt = 0; attempt < 2 && !title; attempt++) {
       const completion = await client.chat.completions.create({
-        model: process.env.DREAMS_OPENAI_MODEL || 'gpt-5-nano',
+        model: process.env.DREAMS_OPENAI_MODEL || 'gpt-5.4-nano',
         reasoning_effort: 'low',
         max_completion_tokens: 400,
         messages: [

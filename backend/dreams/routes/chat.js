@@ -3,7 +3,7 @@ const router = express.Router();
 const { search } = require('../lib/retrieval');
 const { checkAndRecord, limits } = require('../lib/ratelimit');
 
-const MODEL = process.env.DREAMS_OPENAI_MODEL || 'gpt-5-nano';
+const MODEL = process.env.DREAMS_OPENAI_MODEL || 'gpt-5.4-nano';
 
 const SYSTEM_INTRO = [
   'You are the public Dream Chat assistant, a friendly guide to dreams, sleep, and the strange states in between.',
