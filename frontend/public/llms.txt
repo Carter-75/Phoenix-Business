@@ -57,7 +57,7 @@ The client provides their goals, specifications, and brand assets. Phoenix Websi
 Phoenix Websites AI provides an interactive project configurator (https://phoenixwebsites.ai/#configurator) backed by an authoritative backend pricing engine. Seasonal promotions can lower the listed prices; the configurator always shows the exact current price.
 
 ## Free Website Audit and Website Makeover
-- Free Website Audit: https://phoenixwebsites.ai/audit (also at https://audit.phoenixwebsites.ai). A free automated check of any website, scored out of 100 across conversion, speed, phone experience, local presence and trust, and technical health, with the top problems listed in plain English and a full report by email.
+- Free Website Audit: https://phoenixwebsites.ai/audit. A free automated check of any website, scored out of 100 across conversion, speed, phone experience, local presence and trust, and technical health, with the top problems listed in plain English and a full report by email.
 - Website Makeover: a one-time redesign service, flat $549 before any current promotion, with no subscription, no monthly fee, and no long-term commitment.
 
 ### Base Project Tiers (Setup Fee + Mandatory Monthly Care):

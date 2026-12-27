@@ -185,7 +185,7 @@ export class ConnectPanelComponent implements AfterViewInit, OnDestroy {
   @ViewChild('barRoot') private barRoot?: ElementRef<HTMLElement>;
 
   readonly links: ConnectLink[] = [
-    { label: 'Free website audit', url: 'https://phoenixwebsites.ai', icon: 'fa-solid fa-fire' },
+    { label: 'Free website audit', url: 'https://phoenixwebsites.ai/audit', icon: 'fa-solid fa-fire' },
     { label: 'YouTube', url: 'https://www.youtube.com/@phoenixwebsites', icon: 'fa-brands fa-youtube' },
     { label: 'TikTok', url: 'https://www.tiktok.com/@phoenixwebsites.ai', icon: 'fa-brands fa-tiktok' },
     { label: 'Facebook', url: 'https://www.facebook.com/61595196375218', icon: 'fa-brands fa-facebook-f' },
