@@ -79,8 +79,20 @@ import { ApiService, CartItem } from '../services/api.service';
             <button (click)="removeDiscount()" class="text-green-400/50 hover:text-red-400 text-xs transition-colors cursor-pointer">Remove</button>
           </div>
 
+          <!-- Welcome discount, applied automatically (no code exists for the customer to see or type) -->
+          <div *ngIf="!appliedDiscount() && welcomeAuto()" class="flex items-center justify-between p-4 rounded-xl bg-green-500/10 border border-green-500/20">
+            <div class="flex items-center gap-3">
+              <span class="text-green-400 text-lg">✓</span>
+              <div>
+                <p class="text-green-400 font-bold text-xs uppercase tracking-widest">Welcome discount</p>
+                <p class="text-green-400/60 text-[10px]">{{ welcomeAuto()!.percent }}% off, applied automatically. It is on your account, no code needed.</p>
+              </div>
+            </div>
+            <button (click)="welcomeAuto.set(null)" class="text-green-400/50 hover:text-red-400 text-xs transition-colors cursor-pointer">Use a code instead</button>
+          </div>
+
           <!-- Discount input -->
-          <div *ngIf="!appliedDiscount()" class="flex gap-3">
+          <div *ngIf="!appliedDiscount() && !welcomeAuto()" class="flex gap-3">
             <input id="checkout-discount" [(ngModel)]="discountInput" 
                    (keydown.enter)="applyDiscount()"
                    placeholder="Enter code" 
@@ -104,15 +116,15 @@ import { ApiService, CartItem } from '../services/api.service';
             </div>
 
             <!-- Coupon Reduction Line Item -->
-            <div *ngIf="appliedDiscount() && couponSavings() > 0" class="flex items-center justify-between text-xs text-emerald-400 font-bold">
-              <span>Coupon Reduction ({{ appliedDiscount()!.code }} -{{ appliedDiscount()!.percentage }}%):</span>
+            <div *ngIf="(appliedDiscount() || welcomeAuto()) && couponSavings() > 0" class="flex items-center justify-between text-xs text-emerald-400 font-bold">
+              <span>{{ savingsLabel() }}:</span>
               <span class="font-mono text-emerald-400">-{{ couponSavings() | currency }}</span>
             </div>
 
             <div class="pt-3 border-t border-white/10 flex items-center justify-between">
               <span class="text-white/70 font-bold text-sm uppercase tracking-widest">Setup due today</span>
               <div class="text-right">
-                <span *ngIf="appliedDiscount() && couponSavings() > 0" class="text-white/30 line-through text-base mr-3">{{ subtotal() | currency }}</span>
+                <span *ngIf="(appliedDiscount() || welcomeAuto()) && couponSavings() > 0" class="text-white/30 line-through text-base mr-3">{{ subtotal() | currency }}</span>
                 <span class="text-3xl font-black text-white">{{ finalTotal() | currency }}</span>
               </div>
             </div>
@@ -124,8 +136,8 @@ import { ApiService, CartItem } from '../services/api.service';
               <span>Monthly Recurring Cloud Care:</span>
               <span class="text-white font-mono font-bold">{{ monthlyTotal() | currency }}/mo</span>
             </div>
-            <div *ngIf="appliedDiscount() && monthlyCouponSavings() > 0" class="flex justify-between items-center text-emerald-400 font-bold">
-              <span>Coupon Monthly Reduction ({{ appliedDiscount()!.code }}):</span>
+            <div *ngIf="(appliedDiscount() || welcomeAuto()) && monthlyCouponSavings() > 0" class="flex justify-between items-center text-emerald-400 font-bold">
+              <span>{{ monthlySavingsLabel() }}:</span>
               <span class="font-mono">-{{ monthlyCouponSavings() | currency }}/mo</span>
             </div>
             <p class="text-[11px] text-white/50 pt-1">First monthly payment due after 30-day deferred trial. 12-month initial commitment.</p>
@@ -157,6 +169,10 @@ export class CheckoutComponent implements OnInit {
 
   dataBlockPrice = 137; // Default, can be overridden
   discountInput = '';
+  // The signed-in account's welcome discount, fetched on load and
+  // applied to the shown totals automatically. The server applies the
+  // real coupon at checkout; the code is never shown to the customer.
+  welcomeAuto = signal<{ percent: number } | null>(null);
   discountLoading = signal(false);
   discountError = signal<string | null>(null);
   paymentLoading = signal(false);
@@ -167,7 +183,7 @@ export class CheckoutComponent implements OnInit {
   private amount(kind: 'setup' | 'monthly', extra = true): number {
     const config = this.pricing();
     if (!config) return 0;
-    const percent = Math.min(100, (config.discountPercentage || 0) + (extra ? this.appliedDiscount()?.percentage || 0 : 0));
+    const percent = Math.min(100, (config.discountPercentage || 0) + (extra ? (this.appliedDiscount()?.percentage || this.welcomeAuto()?.percent || 0) : 0));
     return this.cartItems().reduce((total, item) => total + Math.round((config.basePrices[item.tierId + '_' + kind] || 0) * (1 - percent / 100)), 0) / 100;
   }
   subtotal = computed(() => this.amount('setup', false));
@@ -194,7 +210,26 @@ export class CheckoutComponent implements OnInit {
           this.api.setDiscount(null);
         }
       });
+    } else if (this.api.currentUser()) {
+      this.api.get<any>('stripe/welcome-offer').subscribe({
+        next: (res) => {
+          if (res && res.percent) this.welcomeAuto.set({ percent: res.percent });
+        },
+        error: () => { /* the offer is a bonus; checkout works without it */ }
+      });
     }
+  }
+
+  savingsLabel(): string {
+    const d = this.appliedDiscount();
+    if (d) return `Coupon Reduction (${d.code} -${d.percentage}%)`;
+    return `Welcome Discount (-${this.welcomeAuto()?.percent || 0}%)`;
+  }
+
+  monthlySavingsLabel(): string {
+    const d = this.appliedDiscount();
+    if (d) return `Coupon Monthly Reduction (${d.code})`;
+    return `Welcome Monthly Reduction (-${this.welcomeAuto()?.percent || 0}%)`;
   }
 
   removeItem(index: number) {

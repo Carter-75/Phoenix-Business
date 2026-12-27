@@ -6,11 +6,16 @@ const { SUBJECT_WORD_NOTICE } = require('./policy-notice');
 /**
  * The welcome email: sent the first time an account accepts the
  * current terms at login (the re-check flow), including old accounts
- * accepting the updated terms. It carries a 5% off code (99% with
+ * accepting the updated terms. It carries a 5% off discount (99% with
  * floor bypass for the pipeline test accounts listed below) that is
- * unique to that account: generated from the current time plus
- * randomness, bound to the account (issuedToUserId), usable once.
- * One welcome per account, ever, guarded by user.welcomeEmailSentAt.
+ * unique to that account. Internally the discount is a coupon:
+ * generated from the current time plus randomness, bound to the
+ * account (issuedToUserId), usable once. The customer never sees or
+ * enters that code (Carter, Dec 27, 2026): the email says the
+ * discount is on their account, and checkout applies it
+ * automatically while they are signed in (see findUnusedWelcomeCoupon
+ * and its use in stripe.service). One welcome per account, ever,
+ * guarded by user.welcomeEmailSentAt.
  */
 
 function makeWelcomeCode() {
@@ -105,9 +110,8 @@ async function mintAndSendWelcome(user) {
   const base = process.env.PROD_FRONTEND_URL || 'https://phoenixwebsites.ai';
   const text = [
     `Hi ${user.firstName || 'there'}, welcome to Phoenix Websites AI.`,
-    `Your account is all set under the current terms. As a welcome, here is ${offer.percent}% off, made only for your account and good for one checkout:`,
-    code,
-    `Enter it in the discount code field when you build your site at ${base}/services. It is tied to your account, so it only works while you are signed in as ${user.email}.`,
+    `Your account is all set under the current terms. As a welcome, ${offer.percent}% off is attached to your account, good for one checkout when you build your site at ${base}/services.`,
+    `There is no code to enter or keep track of. The discount is tied to your account and applies automatically at checkout while you are signed in as ${user.email}.`,
     `You will also get occasional group buy and event announcement emails (a few times a year at most). To stop those, reply with UNSUBSCRIBE or use the unsubscribe link in any announcement.`,
     SUBJECT_WORD_NOTICE
   ].join('\n');
@@ -115,11 +119,28 @@ async function mintAndSendWelcome(user) {
   await getTransporter().sendMail({
     from: `"Phoenix Websites AI" <${process.env.EMAIL_USER}>`,
     to: user.email,
-    subject: `Welcome to Phoenix Websites AI: your ${offer.percent}% code is inside`,
+    subject: `Welcome to Phoenix Websites AI: your ${offer.percent}% discount is on your account`,
     text,
     html
   });
   return code;
 }
 
-module.exports = { makeWelcomeCode, mintAndSendWelcome, welcomeOfferFor, WELCOME_TEST_ACCOUNTS };
+/**
+ * The account's welcome coupon when it exists and has not been spent
+ * yet, or null. "Unspent" means the coupon itself is still valid
+ * (enabled, inside its window, usage limit not reached) and the
+ * account has not already redeemed it. Checkout auto-apply and the
+ * welcome-offer endpoint both read through here so the rule lives in
+ * exactly one place.
+ */
+async function findUnusedWelcomeCoupon(user) {
+  if (!user) return null;
+  const coupon = await Coupon.findOne({ issuedToUserId: String(user._id), createdBy: 'welcome', enabled: true });
+  if (!coupon) return null;
+  if (!coupon.isValidNow().valid) return null;
+  if ((user.usedDiscountCodes || []).includes(coupon.code)) return null;
+  return coupon;
+}
+
+module.exports = { makeWelcomeCode, mintAndSendWelcome, welcomeOfferFor, findUnusedWelcomeCoupon, WELCOME_TEST_ACCOUNTS };

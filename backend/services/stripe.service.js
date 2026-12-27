@@ -352,6 +352,24 @@ const createServiceCheckout = async (req, res) => {
                 dbCoupon = await Coupon.findOne({ code: String(discountCode).trim().toUpperCase(), enabled: true });
             }
 
+            // No code typed: the account's own welcome discount applies
+            // automatically (Carter, Dec 27, 2026). Customers never see
+            // or enter the welcome code; it lives on their account and
+            // is spent through this lookup. A typed code always wins,
+            // and the welcome discount then stays unused for later.
+            if (!dbCoupon) {
+                try {
+                    const { findUnusedWelcomeCoupon } = require('../services/welcome.service');
+                    const welcomeCoupon = await findUnusedWelcomeCoupon(user);
+                    if (welcomeCoupon) {
+                        dbCoupon = welcomeCoupon;
+                        calcInput.discountCode = welcomeCoupon.code;
+                    }
+                } catch (e) {
+                    console.error('[STRIPE] Welcome auto-apply lookup failed:', e.message);
+                }
+            }
+
             // Account-bound codes (group buy discounts) redeem only for
             // the account they were issued to.
             if (dbCoupon && dbCoupon.issuedToUserId && String(dbCoupon.issuedToUserId) !== String(user._id)) {
@@ -728,6 +746,24 @@ const createServiceCheckout = async (req, res) => {
  * Uses subscription mode if any service tiers are present (data becomes one-time add-on).
  * Uses payment mode if only data blocks.
  */
+/**
+ * GET /api/stripe/welcome-offer
+ * Tells the signed-in customer whether a welcome discount is waiting
+ * on their account, and its percent. The code itself is never exposed:
+ * customers do not see it, type it, or share it (Dec 27, 2026).
+ */
+const welcomeOffer = async (req, res) => {
+    try {
+        if (!req.user) return res.json({ percent: null });
+        const { findUnusedWelcomeCoupon } = require('../services/welcome.service');
+        const coupon = await findUnusedWelcomeCoupon(req.user);
+        return res.json({ percent: coupon ? coupon.amount : null });
+    } catch (err) {
+        console.error('WELCOME OFFER ERROR:', err.message);
+        return res.json({ percent: null });
+    }
+};
+
 const unifiedCheckout = async (req, res) => {
     const items = req.body.cartItems;
     if (!Array.isArray(items) || items.length !== 1 || items[0].type !== 'service') {
@@ -1889,6 +1925,7 @@ module.exports = {
   checkoutStatus,
   freeOrderStatus,
   validateDiscount,
+  welcomeOffer,
   verifyStripe,
   createServiceCheckout,
   unifiedCheckout,

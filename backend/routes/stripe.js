@@ -5,6 +5,7 @@ const {
   checkoutStatus,
   freeOrderStatus,
   validateDiscount,
+  welcomeOffer,
   verifyStripe,
   createServiceCheckout,
   unifiedCheckout,
@@ -19,6 +20,7 @@ const {
 router.get('/checkout-status', checkoutStatus);
 router.get('/free-order-status', freeOrderStatus);
 router.post('/validate-discount', validateDiscount);
+router.get('/welcome-offer', welcomeOffer);
 router.post('/checkout', retiredDataSales, verifyStripe, createServiceCheckout);
 router.post('/unified-checkout', retiredDataSales, verifyStripe, unifiedCheckout);
 const { createMakeoverCheckout } = require('../services/makeover.service');

@@ -70,7 +70,11 @@ test('minting for the special email creates a 99% floor-bypassing coupon', async
   assert.equal(coupon.issuedToUserId, String(user._id));
   assert.equal(sentMail.length, 1);
   assert.match(sentMail[0].text, /99% off/);
-  assert.match(sentMail[0].subject, /your 99% code/);
+  assert.match(sentMail[0].subject, /your 99% discount is on your account/);
+  // Dec 27, 2026: the customer never sees the code. The email says the
+  // discount is on the account and applies automatically instead.
+  assert.ok(!sentMail[0].text.includes(code), 'welcome email must not contain the code');
+  assert.match(sentMail[0].text, /applies automatically at checkout/);
 });
 
 test('minting for a normal email still creates the standard 5% coupon', async () => {
@@ -84,7 +88,9 @@ test('minting for a normal email still creates the standard 5% coupon', async ()
   assert.equal(coupon.bypassFloors, false);
   assert.equal(sentMail.length, 1);
   assert.match(sentMail[0].text, /5% off/);
-  assert.match(sentMail[0].subject, /your 5% code/);
+  assert.match(sentMail[0].subject, /your 5% discount is on your account/);
+  assert.ok(!sentMail[0].text.includes(code), 'welcome email must not contain the code');
+  assert.match(sentMail[0].text, /applies automatically at checkout/);
 });
 
 function postPromoAmounts(result) {
