@@ -78,7 +78,7 @@ import { VoiceCallService } from '../services/voice-call.service';
               <div class="text-orange-500 font-black text-xl">02</div>
               <h3 class="text-xl font-bold">Grounded Customer Chatbots</h3>
               <p class="text-sm text-white/60 leading-relaxed">
-                Trained exclusively on your business policies, pricing parameters, and service catalog with strict negative constraints against hallucinations or off-topic responses.
+                Trained exclusively on your business policies, pricing parameters, and service catalog, with strict guardrails that keep answers grounded in that information and say so when an answer is not covered, instead of guessing.
               </p>
             </div>
             <div class="p-8 rounded-2xl bg-white/[0.02] border border-white/5 space-y-4">
@@ -102,7 +102,7 @@ import { VoiceCallService } from '../services/voice-call.service';
           </div>
           <div class="grid sm:grid-cols-3 gap-6 text-sm text-white/70">
             <div class="space-y-2 border-l border-orange-500/40 pl-4">
-              <h3 class="text-white font-bold">Zero Hallucinations</h3>
+              <h3 class="text-white font-bold">Grounded Answers, No Guessing</h3>
               <p>The model is instructed to explicitly state when information is unavailable and offer human follow-up rather than guessing.</p>
             </div>
             <div class="space-y-2 border-l border-orange-500/40 pl-4">

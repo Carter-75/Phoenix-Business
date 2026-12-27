@@ -21,7 +21,7 @@ import { Router } from '@angular/router';
             {{ isUpdateMode() ? 'Update Your Review' : 'How did we do?' }}
           </h4>
           <p class="text-slate-400 text-[10px] uppercase tracking-widest mt-1">
-            {{ isUpdateMode() ? 'We noticed a low rating.' : 'Tap to review your order' }}
+            {{ isUpdateMode() ? 'We noticed a low rating.' : 'Tap to review ' + (activeItem()?.projectName || 'your order') }}
           </p>
         </div>
         
@@ -43,12 +43,34 @@ export class ReviewPopupComponent implements OnInit {
   router = inject(Router);
 
   showCornerPopup = signal(false);
-  cornerDismissed = signal(false);
-  
+
   rawItems = signal<any[]>([]);
+
+  // Per-contract dismissals, persisted in localStorage. Dismissal used
+  // to be one in-memory flag for the whole account: dismissing the ask
+  // for one service hid the ask for every service, and a reload brought
+  // them all back (Dec 23, 2026). Now each service's ask is its own.
+  dismissedIds = signal<string[]>(this.loadDismissed());
+
+  private loadDismissed(): string[] {
+    try {
+      const parsed = JSON.parse(localStorage.getItem('phx-review-dismissed') || '[]');
+      return Array.isArray(parsed) ? parsed.map(String) : [];
+    } catch {
+      return [];
+    }
+  }
 
   reviewItems = computed(() => {
     return this.rawItems().filter(item => {
+      // A cancelled or breached contract is not a completed service;
+      // never prompt for it.
+      if (item.contractStatus === 'cancelled' || item.contractStatus === 'breached') return false;
+      // Contracts already handed off to Google are done here (the same
+      // predicate the leave-review page uses; this popup used to lack
+      // it, so a handed-off contract with a stored rating could
+      // resurface as an update prompt).
+      if (item.viaGoogle) return false;
       // Keep if no review exists
       if (!item.hasReview) return true;
       // Keep if review exists, is <= 3.5, and has NOT been dismissed
@@ -57,11 +79,18 @@ export class ReviewPopupComponent implements OnInit {
     });
   });
 
+  // The one service this prompt is about: the first eligible item the
+  // client has not dismissed. Prompts are keyed per service, so one
+  // service's state never speaks for another's.
+  activeItem = computed(() => {
+    const dismissed = this.dismissedIds();
+    return this.reviewItems().find(item => !dismissed.includes(String(item.contractId))) || null;
+  });
+
   isUpdateMode = computed(() => {
-    // If the active item in the carousel would be an update
-    const items = this.reviewItems();
-    if (items.length === 0) return false;
-    return items[0].hasReview && items[0].rating <= 3.5;
+    const item = this.activeItem();
+    if (!item) return false;
+    return item.hasReview && item.rating <= 3.5;
   });
 
   constructor() {
@@ -83,10 +112,15 @@ export class ReviewPopupComponent implements OnInit {
     this.api.get<any[]>('reviews/status').subscribe({
       next: (res: any) => {
         this.rawItems.set(res);
-        if (this.reviewItems().length > 0 && !this.cornerDismissed()) {
-          // Check if we should auto-route to /leave-review (if coming from checkout)
+        const active = this.activeItem();
+        if (active) {
+          // Auto-route only when the URL names this specific contract.
+          // A bare success=true used to route the client into a review
+          // prompt for whichever unreviewed contract happened to be
+          // first on the account, including unrelated older ones
+          // (Dec 23, 2026).
           const params = new URLSearchParams(window.location.search);
-          if (params.get('success') === 'true') {
+          if (params.get('success') === 'true' && params.get('contractId') === String(active.contractId)) {
             this.goToReviews();
           } else {
             this.showCornerPopup.set(true);
@@ -100,13 +134,27 @@ export class ReviewPopupComponent implements OnInit {
   }
 
   goToReviews() {
+    const active = this.activeItem();
     this.showCornerPopup.set(false);
-    this.router.navigate(['/leave-review']);
+    if (active) {
+      this.router.navigate(['/leave-review'], { queryParams: { contractId: active.contractId } });
+    } else {
+      this.router.navigate(['/leave-review']);
+    }
   }
 
   dismissCorner(event: Event) {
     event.stopPropagation();
-    this.showCornerPopup.set(false);
-    this.cornerDismissed.set(true);
+    const active = this.activeItem();
+    if (active) {
+      const next = [...this.dismissedIds(), String(active.contractId)];
+      this.dismissedIds.set(next);
+      try {
+        localStorage.setItem('phx-review-dismissed', JSON.stringify(next));
+      } catch {}
+    }
+    // If another service is still waiting for its one ask, the popup
+    // now speaks for that service instead; otherwise it closes.
+    this.showCornerPopup.set(!!this.activeItem());
   }
 }
