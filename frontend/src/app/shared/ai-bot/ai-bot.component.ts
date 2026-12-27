@@ -60,9 +60,9 @@ interface ChatMessage {
 
         <!-- Quick Questions (shown until the first message is sent) -->
         <div *ngIf="messages().length === 0" class="flex flex-wrap gap-2">
-          <button (click)="askQuick('What packages do you offer and what do they cost?')" class="press-spring text-xs font-semibold text-white/85 bg-white/5 hover:bg-white/10 border border-white/15 rounded-full px-3.5 py-2">Packages and pricing</button>
-          <button (click)="askQuick('I would like a free website audit.')" class="press-spring text-xs font-semibold text-white/85 bg-white/5 hover:bg-white/10 border border-white/15 rounded-full px-3.5 py-2">Free website audit</button>
-          <button (click)="askQuick('How do you build websites?')" class="press-spring text-xs font-semibold text-white/85 bg-white/5 hover:bg-white/10 border border-white/15 rounded-full px-3.5 py-2">How do you build?</button>
+          <button (click)="askQuick('What packages do you offer and what do they cost?')" class="press-spring text-xs font-semibold text-white/85 bg-white/5 hover:bg-white/10 border border-white/15 rounded-full px-3 py-2">Packages and pricing</button>
+          <button (click)="askQuick('I would like a free website audit.')" class="press-spring text-xs font-semibold text-white/85 bg-white/5 hover:bg-white/10 border border-white/15 rounded-full px-3 py-2">Free website audit</button>
+          <button (click)="askQuick('How do you build websites?')" class="press-spring text-xs font-semibold text-white/85 bg-white/5 hover:bg-white/10 border border-white/15 rounded-full px-3 py-2">How do you build?</button>
         </div>
 
         <ng-container *ngFor="let msg of messages()">
@@ -103,7 +103,7 @@ interface ChatMessage {
             [(ngModel)]="currentInput"
             name="message"
             placeholder="Type your message..."
-            class="flex-1 min-w-0 bg-white/[0.04] border border-white/10 focus:border-[#FF4D00]/60 rounded-full px-5 py-3.5 text-sm text-white placeholder-white/30 outline-none transition-colors"
+            class="flex-1 min-w-0 bg-white/[0.04] border border-white/10 focus:border-[#FF4D00]/60 rounded-full px-5 py-3 text-sm text-white placeholder-white/30 outline-none transition-colors"
             [disabled]="isTyping()"
             autocomplete="off"
           >
@@ -113,7 +113,7 @@ interface ChatMessage {
             [disabled]="!currentInput.trim() || isTyping()"
             class="press-spring w-11 h-11 shrink-0 flex items-center justify-center bg-[#FF4D00] hover:bg-[#f97316] disabled:opacity-40 rounded-full text-white shadow-[0_10px_25px_rgba(255,77,0,0.35)]"
           >
-            <i class="fa-solid fa-paper-plane text-sm ml-[-1px]"></i>
+            <i class="fa-solid fa-paper-plane text-sm -ml-px"></i>
           </button>
         </form>
         <div class="text-center mt-2">

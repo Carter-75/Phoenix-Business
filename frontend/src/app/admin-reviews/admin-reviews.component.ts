@@ -52,7 +52,7 @@ import { ApiService } from '../services/api.service';
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap">
                     <div class="flex items-center text-orange-500 font-bold text-base gap-1">
-                      <span>{{ r.rating }}</span> <i class="fa-solid fa-star text-xs relative top-[1px]"></i>
+                      <span>{{ r.rating }}</span> <i class="fa-solid fa-star text-xs relative top-px"></i>
                     </div>
                   </td>
                   <td class="px-6 py-4">

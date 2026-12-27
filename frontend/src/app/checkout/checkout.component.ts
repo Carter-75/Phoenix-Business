@@ -119,7 +119,7 @@ import { ApiService, CartItem } from '../services/api.service';
           </div>
 
           <!-- Monthly Recurring Care with Coupon Reduction -->
-          <div class="p-3.5 rounded-xl bg-black/40 border border-white/5 mb-6 space-y-1.5 text-xs">
+          <div class="p-4 rounded-xl bg-black/40 border border-white/5 mb-6 space-y-1.5 text-xs">
             <div class="flex justify-between items-center text-white/70">
               <span>Monthly Recurring Cloud Care:</span>
               <span class="text-white font-mono font-bold">{{ monthlyTotal() | currency }}/mo</span>
