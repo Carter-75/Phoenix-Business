@@ -266,6 +266,7 @@ export class AuditComponent implements OnInit, OnDestroy {
     }
     this.formError.set('');
     this.errorMsg.set('');
+    this.checkedUrl.set(url);
     this.phase.set('running');
     this.stageIdx.set(0);
     this.elapsed.set(0);
