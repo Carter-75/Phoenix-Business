@@ -42,4 +42,15 @@ export class AuditApiService {
   saveIntent(id: string, intent: string): Observable<{ ok: boolean }> {
     return this.http.post<{ ok: boolean }>(`/api/checks/${id}/intent`, { intent });
   }
+
+  // Real review data for the proof strip. Same public endpoints the
+  // /reviews page reads: headline totals (site + Google combined) and
+  // the merged public review list.
+  getReviewSummary(): Observable<any> {
+    return this.http.get<any>('/api/reviews/summary');
+  }
+
+  getPublicReviews(): Observable<any[]> {
+    return this.http.get<any[]>('/api/reviews/public');
+  }
 }

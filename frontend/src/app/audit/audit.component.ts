@@ -69,6 +69,19 @@ const INTENT_OPTIONS = [
           }
           <p class="mt-6 text-sm text-zinc-400">Free. No sign-up to see your score.</p>
           <p class="mt-3 text-sm text-zinc-400">No website, just a Facebook page? <a href="/#audit" class="underline underline-offset-4 hover:text-white">Request a free audit instead</a>.</p>
+          @if (proofCount() > 0) {
+            <div class="mt-10 max-w-xl mx-auto">
+              <p class="text-sm text-zinc-300"><span class="text-[#FF4D00]">{{ starsFor(proofAverage()) }}</span> {{ proofAverage() }} average from {{ proofCount() }} review{{ proofCount() === 1 ? '' : 's' }}</p>
+              <div class="mt-4 space-y-3 text-left">
+                @for (r of proofReviews(); track r.name + r.text) {
+                  <figure class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                    <blockquote class="text-sm text-zinc-200 leading-relaxed">&ldquo;{{ r.text }}&rdquo;</blockquote>
+                    <figcaption class="text-xs text-zinc-400 mt-2">{{ r.name }} <span class="text-[#FF4D00]">{{ starsFor(r.rating) }}</span></figcaption>
+                  </figure>
+                }
+              </div>
+            </div>
+          }
         </section>
       }
 
@@ -226,6 +239,12 @@ export class AuditComponent implements OnInit, OnDestroy {
   elapsed = signal(0);
   intentAnswer = signal('');
   readonly intentOptions = INTENT_OPTIONS;
+  // Proof strip state (Dec 27, 2026): real reviews only, shown only
+  // when the combined average is at least 4.0. Stays empty, and the
+  // strip stays hidden, until real reviews exist.
+  proofCount = signal(0);
+  proofAverage = signal(0);
+  proofReviews = signal<{ name: string; rating: number; text: string }[]>([]);
 
   siteUrl = '';
   email = '';
@@ -256,6 +275,40 @@ export class AuditComponent implements OnInit, OnDestroy {
         'offers': { '@type': 'Offer', 'priceCurrency': 'USD', 'price': '0' }
       }
     });
+    this.loadProof();
+  }
+
+  private loadProof(): void {
+    this.api.getReviewSummary().subscribe({
+      next: (s) => {
+        const count = s?.combined?.count ?? s?.count ?? 0;
+        const average = s?.combined?.average ?? s?.average ?? 0;
+        if (!count || average < 4) return;
+        this.api.getPublicReviews().subscribe({
+          next: (list) => {
+            const picks = (list || [])
+              .filter(r => (r.rating ?? 0) >= 4 && (r.message || '').trim().length > 0)
+              .slice(0, 2)
+              .map(r => ({
+                name: `${r.firstName || ''} ${(r.lastName || '').charAt(0)}`.trim() + (((r.lastName || '').length) ? '.' : ''),
+                rating: r.rating || 0,
+                text: (r.message || '').trim().slice(0, 140)
+              }));
+            if (!picks.length) return;
+            this.proofCount.set(count);
+            this.proofAverage.set(Math.round(average * 10) / 10);
+            this.proofReviews.set(picks);
+          },
+          error: () => { /* proof is a bonus; the page works without it */ }
+        });
+      },
+      error: () => { /* proof is a bonus; the page works without it */ }
+    });
+  }
+
+  starsFor(n: number): string {
+    const full = Math.max(0, Math.min(5, Math.round(n)));
+    return '★'.repeat(full) + '☆'.repeat(5 - full);
   }
 
   run(): void {
