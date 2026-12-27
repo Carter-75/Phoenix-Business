@@ -464,6 +464,10 @@ import { ApiService, PendingIntent } from '../../../services/api.service';
                     <span class="text-white/90 block font-bold mb-0.5">&bull; Intellectual Property:</span>
                     Phoenix Websites AI retains core engineering assets; a separate source code IP buyout is available.
                   </div>
+                  <div>
+                    <span class="text-white/90 block font-bold mb-0.5">&bull; Google Business Profile:</span>
+                    Your profile stays yours and under your control. Google reviews show on your site once you complete Google's owner verification; a step by step guide is included in your emails.
+                  </div>
                 </div>
               </div>
 

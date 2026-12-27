@@ -19,7 +19,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
              class="mt-10 max-w-xl rounded-[1.75rem] border border-[var(--theme-primary)]/30 bg-white/[0.03] backdrop-blur-xl p-6 sm:p-7 shadow-[0_0_45px_var(--theme-glow)]">
       <div class="flex items-center gap-4">
         <span class="flex items-center justify-center w-12 h-12 shrink-0 rounded-2xl bg-[var(--theme-primary)]/15 border border-[var(--theme-primary)]/30">
-          <i class="fa-solid fa-fire text-[var(--theme-primary)] text-xl" aria-hidden="true"></i>
+          <img src="/hero-logo.webp" alt="" aria-hidden="true" class="w-9 h-9 object-contain rounded-xl">
         </span>
         <span class="text-4xl sm:text-5xl font-black tracking-tight text-white">{{ banner().discountPercent }}% OFF</span>
       </div>

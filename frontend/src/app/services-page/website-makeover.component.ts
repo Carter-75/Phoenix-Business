@@ -179,7 +179,7 @@ import { ApiService } from '../services/api.service';
           <p class="text-base text-white/70 max-w-xl mx-auto mb-8">
             Run the free instant website check first. It scores your site and shows the top money leaks in plain English, no email required to see your score.
           </p>
-          <a href="https://audit.phoenixwebsites.ai" class="btn-ghost press-spring">Run the free website check</a>
+          <a routerLink="/audit" class="btn-ghost press-spring">Run the free website check</a>
         </section>
       </div>
     </main>

@@ -7,7 +7,7 @@ This project follows a decoupled MEAN stack architecture.
 - **Backend**: Node/Express + Mongoose (located in `/backend`)
 
 ## Portfolio Requirements
-- **Security**: Iframe headers are set to allow embedding in `carter-portfolio.fyi`.
+- **Security**: Iframe headers are set to allow embedding in `carter-portfolio.fyi` (the legacy portfolio domain, kept in the allow list while that site stays live; the portfolio itself now lives at `phoenixwebsites.ai/portfolio`).
 - **CSS**: Using tailwind.
 - **Features**: Physics (Matter), Animations (Anime), Confetti.
 - **Vercel Watcher**: Persistent sync enabled via `pre-push` git hook.

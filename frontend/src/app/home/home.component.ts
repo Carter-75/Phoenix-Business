@@ -32,26 +32,31 @@ export class HomeComponent implements OnInit, OnDestroy {
   submitting = signal(false);
   success = signal(false);
   errorMessage = signal('');
-  fieldErrors = signal<{ name?: string; email?: string }>({});
+  fieldErrors = signal<{ name?: string; email?: string; businessOrWebsite?: string }>({});
   
+  // Concept demos, described as what each one actually is (verified
+  // against the demo apps on Dec 23, 2026): the ice cream demo is a
+  // truck tracker, not a shop; the bakery demo has browsing but no
+  // ordering flow; the coffee demo is a roast showcase, not a
+  // subscription service. The URLs were always correct.
   clients = [
     {
-      name: 'Ice Cream Shop Concept', 
-      type: 'Concept Build: E-Commerce', 
+      name: 'Ice Cream Truck Tracker Concept', 
+      type: 'Concept Build: Live Tracker', 
       url: 'https://example1-icecream.vercel.app/',
-      desc: 'A working demo shop for an ice cream store: product galleries, a cart, and a checkout flow, laid out for a small shop.'
+      desc: 'A working demo for an ice cream truck fleet: live truck search by neighborhood or park, with truck cards showing current location, status, and today\'s route.'
     },
     {
       name: 'Bakery Storefront Concept', 
       type: 'Concept Build: Retail', 
       url: 'https://example2-cookies.vercel.app/',
-      desc: 'A working demo storefront for a bakery: warm colors, product browsing, and an ordering flow that fits a small shop.'
+      desc: 'A working demo storefront for a cookie bakery: warm colors and product browsing with cookie cards, prices, and ingredients, laid out for a small shop.'
     },
     {
-      name: 'Coffee Subscription Concept', 
-      type: 'Concept Build: Subscription', 
+      name: 'Coffee Roaster Showcase Concept', 
+      type: 'Concept Build: Retail / Showcase', 
       url: 'https://example3-coffee.vercel.app/',
-      desc: 'A working demo for a coffee subscription business: recurring orders, delivery scheduling, and customer accounts.'
+      desc: 'A working demo for a coffee roaster: a roast collection presented with origins, tasting notes, intensity, and prices.'
     }
   ];
 
@@ -78,7 +83,7 @@ export class HomeComponent implements OnInit, OnDestroy {
             'founder': {
               '@type': 'Person',
               'name': 'Carter Moyer',
-              'url': 'https://carter-portfolio.fyi'
+              'url': 'https://phoenixwebsites.ai/portfolio'
             },
             'sameAs': [
               'https://www.youtube.com/channel/UCfawV121RAj1CYU69Nk69Rg',
@@ -159,11 +164,17 @@ export class HomeComponent implements OnInit, OnDestroy {
     const formData = new FormData(form);
     const nameValue = String(formData.get('name') || '').trim();
     const emailValue = String(formData.get('email') || '').trim();
-    const errors: { name?: string; email?: string } = {};
+    const businessValue = String(formData.get('businessName') || '').trim();
+    const websiteValue = String(formData.get('website') || '').trim();
+    const errors: { name?: string; email?: string; businessOrWebsite?: string } = {};
     if (!nameValue) errors.name = 'Your name: enter your name, so Carter knows who he is replying to.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) errors.email = 'Email address: enter a valid email address, like you@business.com.';
+    // The form asks for the business name OR the website; neither one
+    // alone is required, but an empty pair leaves Carter nothing to
+    // look up, so the pair is validated together (Dec 23, 2026).
+    if (!businessValue && !websiteValue) errors.businessOrWebsite = 'Business name or website: enter at least one of the two, so Carter can find your business.';
     this.fieldErrors.set(errors);
-    if (errors.name || errors.email) return;
+    if (errors.name || errors.email || errors.businessOrWebsite) return;
     
     const payload = {
       name: formData.get('name'),

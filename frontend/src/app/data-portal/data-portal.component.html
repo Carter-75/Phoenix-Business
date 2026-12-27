@@ -265,7 +265,7 @@
             Dual AI + Human-in-the-Loop Precision
           </h2>
           <p class="text-white/60 text-sm leading-relaxed mb-6">
-            Many generic data entry freelancers rely on crude automated tools that corrupt dates, scramble phone formatting, and miss subtle errors. Carter's process combines modern AI prompting for rapid structuring with meticulous human manual auditing for guaranteed precision.
+            Many generic data entry freelancers rely on crude automated tools that corrupt dates, scramble phone formatting, and miss subtle errors. Carter's process combines modern AI prompting for rapid structuring with meticulous human manual auditing, so errors are caught before delivery instead of after.
           </p>
           <div class="space-y-4">
             <div class="flex items-start gap-4">
@@ -286,14 +286,14 @@
               <div class="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 font-bold shrink-0">3</div>
               <div>
                 <h4 class="text-sm font-bold text-white">Human-in-the-Loop Audit (Carter)</h4>
-                <p class="text-xs text-white/40">Every record is audited, verified, and cross-referenced to eliminate hallucinated or corrupted entries.</p>
+                <p class="text-xs text-white/40">Every record is audited, verified, and cross-referenced to catch and remove hallucinated or corrupted entries.</p>
               </div>
             </div>
             <div class="flex items-start gap-4">
               <div class="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 font-bold shrink-0">4</div>
               <div>
                 <h4 class="text-sm font-bold text-white">Mathematical Integrity Checks</h4>
-                <p class="text-xs text-white/40">Excel checksums, VLOOKUP/XLOOKUP validations, and hash deduplication guarantee zero anomalies.</p>
+                <p class="text-xs text-white/40">Excel checksums, VLOOKUP/XLOOKUP validations, and hash deduplication are run on every file to catch anomalies before delivery.</p>
               </div>
             </div>
           </div>
@@ -324,7 +324,7 @@
             </div>
           </div>
           <div class="flex flex-col gap-2">
-            <a href="https://carter-portfolio.fyi" target="_blank" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-center text-xs font-bold uppercase tracking-widest text-white/80 hover:text-white transition-all">
+            <a href="https://phoenixwebsites.ai/portfolio" target="_blank" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-center text-xs font-bold uppercase tracking-widest text-white/80 hover:text-white transition-all">
               View Carter's Full Portfolio →
             </a>
             <button (click)="openInquiry()" class="w-full py-3 rounded-xl bg-orange-600/20 hover:bg-orange-600/30 border border-orange-500/40 text-center text-xs font-bold uppercase tracking-widest text-orange-400 hover:text-white transition-all cursor-pointer">
@@ -360,7 +360,7 @@
       <div class="flex items-center gap-4">
         <span>Phoenix Data Operations © 2026</span>
         <span>•</span>
-        <a href="https://carter-portfolio.fyi" target="_blank" class="hover:text-orange-400 transition-colors">Carter's Portfolio</a>
+        <a href="https://phoenixwebsites.ai/portfolio" target="_blank" class="hover:text-orange-400 transition-colors">Carter's Portfolio</a>
       </div>
     </footer>
 
@@ -806,8 +806,13 @@
       <p class="text-white/40 text-sm mb-6">Sign in to view your purchased data blocks.</p>
     </div>
 
+    <!-- Loading Purchases -->
+    <div *ngIf="api.currentUser() && purchasesLoading() && !selectedPurchase()" class="text-center py-20" role="status">
+      <p class="text-white/40 text-sm font-bold uppercase tracking-widest">Loading your purchases...</p>
+    </div>
+
     <!-- No Purchases -->
-    <div *ngIf="api.currentUser() && purchases().length === 0 && !selectedPurchase()" class="text-center py-20">
+    <div *ngIf="api.currentUser() && !purchasesLoading() && purchases().length === 0 && !selectedPurchase()" class="text-center py-20">
       <p class="text-5xl mb-6 opacity-20">📦</p>
       <h3 class="text-2xl font-black uppercase tracking-tighter mb-2">No Purchases Yet</h3>
       <p class="text-white/40 text-sm mb-6">Search for data and add blocks to your cart to get started.</p>

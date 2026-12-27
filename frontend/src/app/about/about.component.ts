@@ -51,7 +51,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
               <ul class="space-y-5 sm:space-y-8 text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-white/40">
                 <li class="flex items-center gap-4 sm:gap-6"><div class="w-6 sm:w-8 h-[1px] bg-[#FF4D00] flex-shrink-0"></div> Fast loading for every visitor</li>
                 <li class="flex items-center gap-4 sm:gap-6"><div class="w-6 sm:w-8 h-[1px] bg-[#FF4D00] flex-shrink-0"></div> Smart tools that save you time</li>
-                <li class="flex items-center gap-4 sm:gap-6"><div class="w-6 sm:w-8 h-[1px] bg-[#FF4D00] flex-shrink-0"></div> Code you can own outright</li>
+                <li class="flex items-center gap-4 sm:gap-6"><div class="w-6 sm:w-8 h-[1px] bg-[#FF4D00] flex-shrink-0"></div> A buyout path to owning your code outright</li>
               </ul>
             </div>
             <div class="aspect-video glass-panel border border-white/5 flex items-center justify-center group relative overflow-hidden">
@@ -59,7 +59,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
                <div class="text-center space-y-3 px-6">
                  <p class="text-sm font-bold text-white/70">Custom code. No templates.</p>
                  <p class="text-sm font-bold text-white/70">Checked by a human before it ships.</p>
-                 <p class="text-sm font-bold text-white/70">Yours to own.</p>
+                 <p class="text-sm font-bold text-white/70">Full ownership available through the buyout.</p>
                </div>
             </div>
           </div>

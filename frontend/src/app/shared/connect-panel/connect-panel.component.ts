@@ -49,6 +49,16 @@ interface ConnectLink {
     </div>
   `,
   styles: [`
+    /* The host must never be crushed by a flex parent: in the footer
+       row at desktop widths the bar was squeezed to ~143px while the
+       pill inside keeps its natural ~248px, so the collapsed Connect
+       pill spilled outside the outlined bar (verified at 1024px and
+       1440px, Dec 23, 2026). flex: none keeps the bar its real size
+       and lets the footer row wrap instead. */
+    :host {
+      display: block;
+      flex: none;
+    }
     .cbar {
       display: inline-flex;
       align-items: center;
@@ -185,7 +195,7 @@ export class ConnectPanelComponent implements AfterViewInit, OnDestroy {
   @ViewChild('barRoot') private barRoot?: ElementRef<HTMLElement>;
 
   readonly links: ConnectLink[] = [
-    { label: 'Free website audit', url: 'https://phoenixwebsites.ai', icon: 'fa-solid fa-fire' },
+    { label: 'Free website audit', url: 'https://phoenixwebsites.ai/audit', icon: 'fa-solid fa-fire' },
     { label: 'YouTube', url: 'https://www.youtube.com/@phoenixwebsites', icon: 'fa-brands fa-youtube' },
     { label: 'TikTok', url: 'https://www.tiktok.com/@phoenixwebsites.ai', icon: 'fa-brands fa-tiktok' },
     { label: 'Facebook', url: 'https://www.facebook.com/61595196375218', icon: 'fa-brands fa-facebook-f' },

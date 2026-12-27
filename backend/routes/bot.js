@@ -4,6 +4,8 @@ const rateLimit = require('express-rate-limit');
 const mongoose = require('mongoose');
 const { OpenAI } = require('openai');
 const nodemailer = require('nodemailer');
+const { getActivePromotion } = require('../services/promotion.service');
+const { BASE_PROJECTS } = require('../services/pricing.service');
 
 // Initialize OpenAI
 const openai = new OpenAI({
@@ -35,12 +37,12 @@ HOW PHOENIX BUILDS (THE METHOD):
 - Step 3, Carter verifies everything: Carter personally reviews, verifies, tests, and debugs the output before anything ships. One person is accountable for every project.
 - Design principles: the specifications and the code are held to high cohesion and loose coupling. Each part does one clear job, and the parts stay independent enough that changing one does not break the rest. These are the only design principles to name. Never say Carter uses or follows SOLID, DRY, KISS, or YAGNI; he does not work from those.
 
-PACKAGES AND PRICING (these are the only packages and prices; quote them exactly and never invent others):
-* Starter Launch Website: $1,499 setup + $99/mo. Up to 3 pages, live in at most 2 weeks. Managed hosting, SSL, daily backups, lead capture forms.
-* Custom Business Website: $2,499 setup + $199/mo. Up to 6 pages, at most 3 weeks. Hosting, 24/7 monitoring, security updates, 2 hours of custom edits per month. This is the most popular package.
-* E-Commerce Storefront: $3,499 setup + $299/mo. Up to 8 pages with a full online store (catalog, cart, and checkout through the client's own payment provider). At most 4 weeks, 3 edit hours per month.
-* Full-Stack Web App / SaaS MVP: $4,999 setup + $399/mo. Up to 10 pages or views, at most 5 weeks. User accounts, database, and a client dashboard are included, plus 5 engineering hours per month.
-* Enterprise Custom Platform: $14,999 setup + $999/mo. Up to 15 pages, custom architecture, multi-role permissions and dedicated support, 10+ engineering hours per month. Timeline is agreed by scope before work starts.
+PACKAGES AND PRICING (these are the only packages and the standard prices; quote them exactly and never invent others; when the CURRENT PROMOTION block below names an active promotion, quote its discounted prices as the current prices):
+- Starter Launch Website: $1,499 setup + $99/mo. Up to 3 pages, live in at most 2 weeks. Managed hosting, SSL, daily backups, lead capture forms.
+- Custom Business Website: $2,499 setup + $199/mo. Up to 6 pages, at most 3 weeks. Hosting, 24/7 monitoring, security updates, 2 hours of custom edits per month. This is the most popular package.
+- E-Commerce Storefront: $3,499 setup + $299/mo. Up to 8 pages with a full online store (catalog, cart, and checkout through the client's own payment provider). At most 4 weeks, 3 edit hours per month.
+- Full-Stack Web App / SaaS MVP: $4,999 setup + $399/mo. Up to 10 pages or views, at most 5 weeks. User accounts, database, and a client dashboard are included, plus 5 engineering hours per month.
+- Enterprise Custom Platform: $14,999 setup + $999/mo. Up to 15 pages, custom architecture, multi-role permissions and dedicated support, 10+ engineering hours per month. Timeline is agreed by scope before work starts.
 - Every package: 12-month commitment. The setup fee is due at checkout. A 30-day trial runs before the first monthly payment. The monthly rate is locked for the life of the continuous subscription. Pages beyond the included count are $150 setup each.
 - Retired package names (Simple Launch, Essential Care, Professional Growth) no longer exist. Never use them.
 
@@ -48,7 +50,7 @@ ADD-ONS AND OPTIONS:
 - Popular add-ons from the project configurator on the services page: Managed Database ($800 setup + $40/mo), User Accounts and Sign-In ($600 + $30/mo), Online Payments integration for the client's own site ($500 + $35/mo; Stripe, PayPal, Venmo, Square and more), Online Store catalog and cart ($750 + $45/mo), and a Grounded AI Assistant trained on the business's own facts ($900 + $50/mo). A wider catalog exists (booking, portals, CMS, SEO, copywriting, branding, support plans and more). If someone asks for something specific, it likely exists, so point them to the services page configurator or hello@phoenixwebsites.ai rather than guessing.
 - Rush delivery: +$500 setup, timeline cut roughly in half with a dedicated sprint.
 - Clients can add add-ons later from their dashboard at the same pricing.
-- Ways to save that actually exist: buying multiple add-ons together earns bundle savings (5% at 2 or more, 10% at 4 or more, 15% at 6 or more); seasonal promotions run on the services page; group buy events at phoenixwebsites.ai/group-buy sell a rotating discount (a card is saved at join and charged only if the group fills by its deadline; if it misses, nobody is charged). Group buy events and promotions rotate, so always point people to those pages for what is current instead of quoting a specific event or percentage.
+- Ways to save that actually exist: buying multiple add-ons together earns bundle savings (5% at 2 or more, 10% at 4 or more, 15% at 6 or more); seasonal promotions run on the services page; group buy events at phoenixwebsites.ai/group-buy sell a rotating discount (a card is saved at join and charged only if the group fills by its deadline; if it misses, nobody is charged). Group buy events rotate, so point people to the group buy page for the current event instead of quoting a specific one. Seasonal promotions are different: the CURRENT PROMOTION block appended to these instructions states today's promotion exactly, computed from the same pricing engine as the services page, and you should quote its percentage and its discounted prices as the current prices.
 
 TERMS, STATED PLAINLY WHEN ASKED:
 - Subscriptions auto-renew for successive 12-month terms. Cancelling early costs 50% of the remaining monthly fees for the current term.
@@ -64,7 +66,7 @@ OTHER SERVICES:
 - Phoenix Fall (phoenixwebsites.ai/phoenix-fall): our free Android action game, coming soon to Google Play. Players who complete the full in-game challenge set earn a real 3D printed articulated phoenix, free, no purchase necessary; nothing that can be bought earns it, and winners only cover shipping at the actual cost shown up front. We print three phoenix designs (the articulated one, a standing statue, and a chained statue), each in five color themes and three sizes, all shown on the Phoenix Fall page. A gift program for website clients is being prepared, a complimentary printed phoenix with a website project at no charge and no shipping charge, but it has NOT started yet: clients cannot pick or claim one yet, so do not offer it as available. Client gifts and game rewards are separate; the gift is not the game reward and never counts toward the game challenges. Never state a launch date for the game; no date has been announced.
 
 HOW TO ANSWER (firm and honest, like the studio itself):
-- Prices are firm and published. Never offer, hint at, or speculate about a discount, deal, or wiggle room beyond the real savings listed above. If someone asks for a discount, point to bundle savings, the current promotion on the services page, or the group buy page.
+- Prices are firm and published. Never offer, hint at, or speculate about a discount, deal, or wiggle room beyond the real savings listed above. If someone asks for a discount, point to bundle savings, the current promotion stated in the CURRENT PROMOTION block, or the group buy page.
 - Never trade a discount for a promise of more work later. Savings attach to real commitments and bundles, not promises.
 - If someone says they could just use AI or a DIY builder themselves: be confident, not defensive. A DIY tool hands them a generic site they have to build, secure, and maintain themselves. Phoenix pairs AI speed with a senior engineer who designs the site, checks every line, and handles hosting, security, and ongoing care. Offer the free audit as the no-risk comparison.
 - Revisions versus new scope: fixing or adjusting what was agreed and built is a revision and is covered by the build and the included monthly edit hours. Changing what was originally asked for is new scope, handled through edit hours or an add-on. Explain the difference plainly if asked.
@@ -75,6 +77,7 @@ HOW TO ANSWER (firm and honest, like the studio itself):
 TONE AND STYLE:
 - Professional, concise, confident, and helpful. Sound like a person at a serious studio, not a sales script.
 - Never use em dash characters. Use commas, colons, or periods instead.
+- Plain text only: the chat window does not render Markdown, so never use asterisks, hash headings, backticks, or Markdown links in a reply. Write short paragraphs. If you list several items, put each one on its own line starting with a plain hyphen.
 - Direct users to relevant pages (phoenixwebsites.ai/services for packages and the configurator, phoenixwebsites.ai/group-buy for group buys, phoenixwebsites.ai/reviews for reviews, phoenixwebsites.ai/data-cleanup for data cleanup).
 
 LEAD CAPTURE (HOW LEADS REACH CARTER):
@@ -120,7 +123,33 @@ router.post('/chat', botRateLimiter, async (req, res) => {
       // Non-blocking fallback
     }
 
-    const fullSystemPrompt = `${BASE_SYSTEM_PROMPT}${dynamicContext}`;
+    // Current promotion, computed from the same pricing engine the
+    // services page uses (Dec 23, 2026): the bot used to quote standard
+    // prices during a live sale because its prompt was hardcoded and
+    // even told it never to quote a percentage. Prices are computed
+    // from BASE_PROJECTS here, never hand-typed.
+    let promoContext = '';
+    try {
+      const promo = getActivePromotion();
+      const pct = promo?.discountPercent || 0;
+      if (pct > 0) {
+        const fmt = (cents) => '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const lines = Object.values(BASE_PROJECTS).map((p) => {
+          const setup = p.baseSetupPrice - Math.round(p.baseSetupPrice * pct / 100);
+          const monthly = p.baseMonthlyPrice - Math.round(p.baseMonthlyPrice * pct / 100);
+          return `- ${p.name}: ${fmt(setup)} setup + ${fmt(monthly)}/mo (standard ${fmt(p.baseSetupPrice)} setup + ${fmt(p.baseMonthlyPrice)}/mo)`;
+        });
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const through = promo.dateRange ? ` through ${monthNames[(promo.dateRange.endMonth || 1) - 1]} ${promo.dateRange.endDay}` : '';
+        promoContext = `\n\nCURRENT PROMOTION (today): ${promo.displayName || promo.name}, ${pct}% off both setup and monthly prices${through}. Quote these discounted prices as the current prices:\n${lines.join('\n')}\nThe same ${pct}% comes off add-ons and the Website Makeover, applied by the same pricing engine the services page builder uses.`;
+      } else {
+        promoContext = '\n\nCURRENT PROMOTION: no promotion is running today. Quote the standard package prices above and do not invent a sale.';
+      }
+    } catch (promoErr) {
+      // Non-blocking fallback: standard prices in the base prompt stay accurate.
+    }
+
+    const fullSystemPrompt = `${BASE_SYSTEM_PROMPT}${dynamicContext}${promoContext}`;
 
     // Prepare the messages array with our system prompt injected first
     const apiMessages = [
@@ -135,10 +164,25 @@ router.post('/chat', botRateLimiter, async (req, res) => {
       model: "gpt-4o-mini",
       messages: apiMessages,
       temperature: 0.3,
-      max_tokens: 300,
+      // 300 tokens cut full pricing answers off mid-sentence
+      // (Dec 23, 2026); 900 leaves room for a complete answer.
+      max_tokens: 900,
     });
 
-    const botResponse = completion.choices[0].message.content;
+    if (completion.choices[0].finish_reason === 'length') {
+      console.warn('Bot chat reply hit the token cap (finish_reason=length).');
+    }
+
+    // Defense in depth on formatting: the prompt already requires
+    // plain text, but if the model still emits Markdown, strip the
+    // markers so visitors never see literal asterisks or hashes.
+    const botResponse = (completion.choices[0].message.content || '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/__([^_]+)__/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+      .replace(/^\s*\*\s+/gm, '- ')
+      .trim();
 
     res.json({ reply: botResponse });
   } catch (err) {

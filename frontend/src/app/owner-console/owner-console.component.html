@@ -223,7 +223,7 @@
           <div *ngIf="adminPromotions()?.activePromotion as act; else loadingPromo">
             <div class="flex items-center justify-between mb-2">
               <span class="text-base font-black text-white">{{ act.displayName }} ({{ act.id }})</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs font-black">{{ act.discountPercentage }}% Global Discount</span>
+              <span *ngIf="act.discountPercentage != null" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs font-black">{{ act.discountPercentage }}% Global Discount</span>
             </div>
             <p class="text-xs text-white/60 mb-1"><strong>Banner:</strong> "{{ act.bannerText }}"</p>
             <p class="text-[10px] text-white/40">Calendar Window: {{ act.startDate || 'Evergreen' }} to {{ act.endDate || 'Ongoing' }}</p>
@@ -568,9 +568,9 @@
                 <span class="text-[10px] text-white/40">{{ ord.createdAt | date:'short' }}</span>
               </div>
               <div class="flex gap-4 text-white/70 text-[11px]">
-                <span>Due Today: <strong class="text-white">${{ ord.finalPrices?.dueToday }}</strong></span>
-                <span>Monthly: <strong class="text-white">${{ ord.finalPrices?.recurringMonthly }}/mo</strong></span>
-                <span>Promo: <strong class="text-orange-400">{{ ord.discounts?.globalPromotion?.discountPercentage }}%</strong></span>
+                <span *ngIf="ord.finalPrices?.dueToday != null">Due Today: <strong class="text-white">${{ ord.finalPrices?.dueToday }}</strong></span>
+                <span *ngIf="ord.finalPrices?.recurringMonthly != null">Monthly: <strong class="text-white">${{ ord.finalPrices?.recurringMonthly }}/mo</strong></span>
+                <span *ngIf="ord.discounts?.globalPromotion?.discountPercentage != null">Promo: <strong class="text-orange-400">{{ ord.discounts?.globalPromotion?.discountPercentage }}%</strong></span>
               </div>
             </div>
           </div>

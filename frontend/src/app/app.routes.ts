@@ -35,6 +35,14 @@ export const routes: Routes = [
     path: 'phoenix-fall',
     loadComponent: () => import('./phoenix-fall/phoenix-fall.component').then(m => m.PhoenixFallComponent)
   },
+  {
+    path: 'audit',
+    loadComponent: () => import('./audit/audit.component').then(m => m.AuditComponent)
+  },
+  {
+    path: 'portfolio',
+    loadComponent: () => import('./portfolio/portfolio.component').then(m => m.PortfolioComponent)
+  },
   { 
     path: 'services/custom-websites', 
     loadComponent: () => import('./services-page/custom-websites.component').then(m => m.CustomWebsitesComponent) 

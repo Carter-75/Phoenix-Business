@@ -2,7 +2,6 @@ import { Component, inject, signal, effect, ElementRef, ViewChild, AfterViewChec
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
-import { LottiePlayerComponent } from '../lottie/lottie-player.component';
 import { loadThinkingOrbs } from '../animation/anim-loader';
 
 interface ChatMessage {
@@ -13,18 +12,19 @@ interface ChatMessage {
 @Component({
   selector: 'app-ai-bot',
   standalone: true,
-  imports: [CommonModule, FormsModule, LottiePlayerComponent],
+  imports: [CommonModule, FormsModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <!-- Floating Chat Button: icon-only tab tucked into the right
-         edge (Carter, Dec 1, 2026). No text at all: the flame icon is
-         the whole button. The tab's empty right part sits off-screen;
-         on hover or focus the tab slides fully out. Clicking it opens
-         the chat panel. -->
+         edge (Carter, Dec 1, 2026). No text at all: the phoenix head
+         is the whole button (Carter, Dec 22, 2026: the phoenix head
+         replaces the old flame icon as the mark here). The tab's
+         empty right part sits off-screen; on hover or focus the tab
+         slides fully out. Clicking it opens the chat panel. -->
     <button *ngIf="!isOpen()" (click)="toggleChat()" aria-label="Chat with Phoenix" title="Chat with Phoenix"
             class="fixed right-0 top-1/2 z-[200] h-14 w-16 -translate-y-1/2 translate-x-[18px] hover:translate-x-0 focus-visible:translate-x-0 transition-transform duration-300 rounded-l-full bg-[#050508]/70 backdrop-blur-2xl border border-r-0 border-white/10 shadow-[0_24px_55px_rgba(0,0,0,0.55),0_0_25px_rgba(255,77,0,0.25)] flex items-center justify-start pl-2 text-white hover:border-[#FF4D00]/40 hover:shadow-[0_24px_55px_rgba(0,0,0,0.55),0_0_35px_rgba(255,77,0,0.45)]">
       <span class="relative flex items-center justify-center w-9 h-9 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/40 shrink-0">
-        <i class="fa-solid fa-fire text-[#FF4D00]"></i>
+        <img src="/hero-logo.webp" alt="" aria-hidden="true" class="w-7 h-7 object-contain rounded-full">
         <span class="absolute -top-0.5 -left-0.5 w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
       </span>
     </button>
@@ -36,8 +36,7 @@ interface ChatMessage {
       <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
           <div class="relative w-11 h-11 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/40 flex items-center justify-center text-[#FF4D00] shrink-0 overflow-hidden">
-            <i class="fa-solid fa-fire text-lg"></i>
-            <app-lottie-player src="/lottie/flame.json" [loop]="true" class="absolute inset-0 m-auto w-8 h-8 pointer-events-none"></app-lottie-player>
+            <img src="/hero-logo.webp" alt="" aria-hidden="true" class="w-9 h-9 object-contain rounded-full">
           </div>
           <div>
             <h3 class="text-white font-black tracking-wide text-sm leading-tight">Phoenix</h3>

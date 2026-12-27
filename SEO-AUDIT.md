@@ -128,7 +128,7 @@ All JSON-LD is consolidated into valid, clean `@graph` structures without duplic
 1. **`Organization` Schema:**
    - Identity: `Phoenix Websites AI`
    - URL: `https://phoenixwebsites.ai`
-   - Founder: `Carter Moyer` (`https://carter-portfolio.fyi`)
+   - Founder: `Carter Moyer` (`https://phoenixwebsites.ai/portfolio`)
    - Region: Wisconsin, US
    - Contact: `hello@phoenixwebsites.ai`, `+1-760-334-7874`
    - Social: YouTube & Patreon profiles

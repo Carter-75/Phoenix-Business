@@ -177,11 +177,18 @@
   @media (min-width: 640px) {
     .method-h2 { @apply text-[clamp(2.5rem,10vw,6rem)] leading-[0.9] tracking-[-0.04em]; }
   }
-  .fluid-h3 { 
-    @apply text-[clamp(1.25rem,4vw,3rem)] leading-snug tracking-[-0.01em] break-words;
+  /* Card and section titles: words never split mid-word (same rule as
+     fluid-h1-page). The old break-words plus a 5vw size broke titles
+     inside words at laptop widths ("Architectu/re", "Veloc/ity") where
+     multi-column cards are narrow; 2.8vw keeps the longest title words
+     whole inside a 3-up card from 1024px up. */
+  .fluid-h3 {
+    @apply text-[clamp(1.25rem,4vw,3rem)] leading-snug tracking-[-0.01em];
+    overflow-wrap: normal;
+    word-break: normal;
   }
   @media (min-width: 640px) {
-    .fluid-h3 { @apply text-[clamp(1.5rem,5vw,3rem)] leading-tight tracking-[-0.02em]; }
+    .fluid-h3 { @apply text-[clamp(1.5rem,2.8vw,3rem)] leading-tight tracking-[-0.02em]; }
   }
   .fluid-p { @apply text-[clamp(0.9rem,1.2vw,1.25rem)] text-white/50 leading-relaxed; }
   .fluid-tiny { @apply text-[10px] font-black uppercase tracking-[0.25em] text-white/40; }
@@ -189,8 +196,13 @@
     .fluid-tiny { @apply tracking-[0.4em]; }
   }
 
+  /* Padding tops out at 3rem: the old lg:p-20 (5rem per side) left a
+     70px-wide text ribbon inside the 4-up process cards and squeezed
+     3-up feature cards at 1024px, which is also what forced titles to
+     break mid-word. Wide screens keep the airy feel from the larger
+     card widths instead of larger padding. */
   .glass-card {
-    @apply backdrop-blur-3xl bg-white/[0.02] border border-white/[0.08] p-5 sm:p-12 lg:p-20 relative overflow-hidden;
+    @apply backdrop-blur-3xl bg-white/[0.02] border border-white/[0.08] p-5 sm:p-10 lg:p-12 relative overflow-hidden;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
   }
 

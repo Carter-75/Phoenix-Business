@@ -24,7 +24,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
             <!-- Logo -->
             <a href="/" (click)="navGo($event, '/')" class="press-spring flex items-center gap-2.5 shrink-0" aria-label="Phoenix Websites AI home">
               <span class="flex items-center justify-center w-8 h-8 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/30">
-                <i class="fa-solid fa-fire text-[#FF4D00] text-sm" aria-hidden="true"></i>
+                <img src="/hero-logo.webp" alt="" aria-hidden="true" class="w-6 h-6 object-contain rounded-full">
               </span>
               <span class="text-[11px] sm:text-xs font-black uppercase tracking-[0.22em] text-white whitespace-nowrap">Phoenix <span class="text-[#FF4D00]">Websites AI</span></span>
             </a>
@@ -39,7 +39,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
               <a href="/phoenix-fall" (click)="navGo($event, '/phoenix-fall')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/phoenix-fall'">Phoenix Fall</a>
               <a *ngIf="api.currentUser()" href="/dashboard" (click)="navGo($event, '/dashboard')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/dashboard'">Dashboard</a>
               <a *ngIf="isOwner()" href="/owner" (click)="navGo($event, '/owner')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/owner'">Owner</a>
-              <a href="https://carter-portfolio.fyi" target="_blank" class="nav-link !py-2 !px-1.5 !tracking-[0.28em] !text-orange-500/80 hover:!text-orange-500">Portfolio</a>
+              <a href="/portfolio" (click)="navGo($event, '/portfolio')" class="nav-link !py-2 !px-1.5 !tracking-[0.28em]" [class.nav-on]="currentPath() === '/portfolio'">Portfolio</a>
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -65,7 +65,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
 
               <!-- Deal pill: shown only while a deal is running -->
               <a *ngIf="deal().discountPercent > 0" [href]="deal().ctaLink || '/services'" (click)="navGo($event, deal().ctaLink || '/services')" class="press-spring hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[var(--theme-primary)]/15 border border-[var(--theme-primary)]/40 text-[var(--theme-primary)] hover:bg-[var(--theme-primary)] hover:text-white text-[9px] font-black uppercase tracking-widest transition-colors">
-                <i class="fa-solid fa-fire" aria-hidden="true"></i>
+                <img src="/hero-logo.webp" alt="" aria-hidden="true" class="w-4 h-4 object-contain rounded-full">
                 <span>{{ deal().discountPercent }}% Off</span>
               </a>
 
@@ -117,7 +117,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
 
             <div class="w-12 h-[1px] bg-white/10 my-3"></div>
 
-            <a href="https://carter-portfolio.fyi" target="_blank" class="text-base font-black uppercase tracking-[0.18em] py-2 text-orange-500/80 hover:text-orange-500 transition-colors">Carter's Portfolio</a>
+            <a href="/portfolio" (click)="navGo($event, '/portfolio')" class="text-base font-black uppercase tracking-[0.18em] py-2 text-orange-500/80 hover:text-orange-500 transition-colors">Carter's Portfolio</a>
             <a *ngIf="api.currentUser()" href="/dashboard" (click)="navGo($event, '/dashboard')" class="text-base font-black uppercase tracking-[0.18em] py-2 text-[#FF4D00] hover:text-white transition-colors flex items-center gap-3">
               <i class="fa-solid fa-gauge text-sm"></i> Dashboard
             </a>
@@ -143,7 +143,7 @@ import { ThemePromotionService } from '../../services/theme-promotion.service';
             <button *ngIf="api.currentUser()" (click)="api.logout(); closeMobileMenu()" class="text-xs font-black uppercase tracking-[0.35em] py-2 mt-1 text-white/50 hover:text-red-500 transition-colors">Logout</button>
 
             <a *ngIf="deal().discountPercent > 0" [href]="deal().ctaLink || '/services'" (click)="navGo($event, deal().ctaLink || '/services')" class="mt-4 w-full py-4 rounded-full border border-[var(--theme-primary)]/40 bg-[var(--theme-primary)]/15 text-[var(--theme-primary)] text-xs font-black uppercase tracking-[0.25em] transition-colors text-center flex items-center justify-center gap-2">
-              <i class="fa-solid fa-fire" aria-hidden="true"></i>
+              <img src="/hero-logo.webp" alt="" aria-hidden="true" class="w-5 h-5 object-contain rounded-full">
               <span>{{ deal().discountPercent }}% Off: {{ deal().name }}</span>
             </a>
 

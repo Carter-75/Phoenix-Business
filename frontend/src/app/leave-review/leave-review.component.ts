@@ -79,7 +79,7 @@ import { RouterLink, ActivatedRoute } from '@angular/router';
                 <i class="fa-brands fa-google text-4xl text-white"></i>
               </div>
               <h2 class="text-2xl font-black text-white uppercase tracking-tighter mb-3">Write Your Review on <span class="text-orange-500">Google</span></h2>
-              <p class="text-slate-400 text-sm leading-relaxed max-w-md mx-auto mb-8">Our reviews live on Google, where everyone can verify them. Tap the button, write your review there, then come back to this tab: we will confirm it here, and it shows on our reviews page automatically.</p>
+              <p class="text-slate-400 text-sm leading-relaxed max-w-md mx-auto mb-8">Our reviews live on Google, where everyone can verify them. Tap the button, write your review there, then come back to this tab: we watch for it here, and it shows on our reviews page automatically once Google publishes it.</p>
               <button type="button" (click)="goToGoogleDirect()" class="inline-flex items-center gap-2 px-8 py-4 bg-white hover:bg-slate-200 text-slate-900 transition-all rounded-full text-sm font-bold uppercase tracking-widest"><i class="fa-brands fa-google"></i> Write a Review on Google</button>
               <p class="text-slate-600 text-[11px] leading-relaxed mt-6">Already posted it? It appears on our reviews page on its own once Google publishes it.</p>
             </div>
@@ -187,7 +187,8 @@ import { RouterLink, ActivatedRoute } from '@angular/router';
                   <i class="fa-brands fa-google text-4xl"></i>
                 </div>
                 <h3 class="text-2xl font-black text-white uppercase tracking-tight mb-2">Finish on Google, Then Come Back</h3>
-                <p class="text-slate-400 text-sm leading-relaxed max-w-md mx-auto mb-8">Google opened in a new tab. Write your review there and tap Post, then come back to this tab. We check automatically, confirm it here, and it joins our reviews page on its own.</p>
+                <p class="text-slate-400 text-sm leading-relaxed max-w-md mx-auto mb-8">Google opened in a new tab. Write your review there and tap Post, then come back to this tab. We check the public feed automatically while you are gone, and it joins our reviews page on its own once Google publishes it.</p>
+                <p *ngIf="handoffNote()" class="text-amber-400/90 text-xs leading-relaxed max-w-md mx-auto mb-6">{{ handoffNote() }}</p>
                 <p class="text-slate-500 text-[11px] font-bold uppercase tracking-widest mb-6"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Watching for your review to appear</p>
                 <a *ngIf="googleReviewUrl()" [href]="googleReviewUrl()" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-slate-200 text-slate-900 transition-all rounded-full text-xs font-bold uppercase tracking-widest"><i class="fa-brands fa-google"></i> Open Google Again</a>
               </div>
@@ -198,8 +199,8 @@ import { RouterLink, ActivatedRoute } from '@angular/router';
                 <div class="w-20 h-20 rounded-full bg-green-500/10 text-green-500 flex items-center justify-center mx-auto mb-6">
                   <i class="fa-solid fa-check text-4xl"></i>
                 </div>
-                <h3 class="text-2xl font-black text-white uppercase tracking-tight mb-2">Your Review Is Live</h3>
-                <p class="text-slate-400 text-sm mb-8">It is posted on Google and now shows on our reviews page too. Thank you!</p>
+                <h3 class="text-2xl font-black text-white uppercase tracking-tight mb-2">A Review Under Your Name Is Live</h3>
+                <p class="text-slate-400 text-sm mb-8">We found a Google review posted under the name {{ draftName() }} just now, and it shows on our reviews page. We can only match by name, so if that one was not yours, yours may still be publishing. Thank you!</p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                   <a routerLink="/reviews" class="btn-fire press-spring">See It on Our Reviews Page</a>
                   <a routerLink="/" class="btn-ghost press-spring">Back to Home</a>
@@ -240,6 +241,9 @@ export class LeaveReviewComponent implements OnInit, OnDestroy {
   
   reviewItems = computed(() => {
     return this.rawItems().filter(item => {
+      // A cancelled or breached contract is not a completed service;
+      // never prompt for it (same predicate as the review popup).
+      if (item.contractStatus === 'cancelled' || item.contractStatus === 'breached') return false;
       // Keep if no review exists
       if (!item.hasReview) return true;
       // Contracts already handed off to Google are done, not editable here
@@ -272,6 +276,7 @@ export class LeaveReviewComponent implements OnInit, OnDestroy {
   // Google handoff state: the review is written here, posted on Google, and
   // this page then watches for it to appear in the synced Google feed.
   handoffStep = signal<'idle' | 'waiting' | 'found' | 'timeout'>('idle');
+  handoffNote = signal('');
   handoffActive = computed(() => this.handoffStep() !== 'idle');
   draftText = signal('');
   draftName = signal('');
@@ -434,10 +439,16 @@ export class LeaveReviewComponent implements OnInit, OnDestroy {
 
   /**
    * The direct flow (industry standard): the button opens Google's own
-   * review form, and this page then watches the synced Google feed for the
-   * client's review to appear so it can confirm it. Nothing is stored as a
+   * review form, and this page then watches the synced Google feed for
+   * a review under the client's name to appear. Nothing is stored as a
    * website review; the handoff is only logged so the dashboard stops
-   * listing the contract as unreviewed.
+   * listing the contract as unreviewed. A handoff is a record that the
+   * client was sent to Google, never proof that a review was posted.
+   *
+   * The handoff is recorded only when the Google tab actually opens
+   * (Dec 23, 2026): if the review URL failed to load, this used to log
+   * the handoff anyway, suppressing the contract's review prompts for
+   * a visit to Google that never happened.
    */
   goToGoogleDirect() {
     const user = this.api.currentUser();
@@ -445,7 +456,12 @@ export class LeaveReviewComponent implements OnInit, OnDestroy {
     this.draftName.set(name);
     this.draftText.set('');
     const url = this.googleReviewUrl();
-    if (url) window.open(url, '_blank', 'noopener');
+    if (!url) {
+      this.formError.set('We could not open Google reviews just now. Please try again in a moment, or email hello@phoenixwebsites.ai and we will send you the review link directly.');
+      return;
+    }
+    window.open(url, '_blank', 'noopener');
+    this.handoffNote.set('');
     this.postHandoff();
     this.handoffStep.set('waiting');
     this.startReturnWatch();
@@ -457,7 +473,15 @@ export class LeaveReviewComponent implements OnInit, OnDestroy {
     const body: any = {};
     if (this.reviewToken()) body.token = this.reviewToken();
     else body.contractId = active.contractId;
-    this.api.post<any>('reviews/handoff', body).subscribe({ next: () => {}, error: () => {} });
+    this.api.post<any>('reviews/handoff', body).subscribe({
+      next: () => {},
+      error: () => {
+        // The Google tab is already open and the review still counts;
+        // say plainly that the visit was not logged on our side
+        // instead of swallowing the failure (Dec 23, 2026).
+        this.handoffNote.set('Note: we could not log this visit on our side, but your Google review still counts and will appear on our reviews page on its own once Google publishes it.');
+      }
+    });
   }
 
   startReturnWatch() {
@@ -510,6 +534,14 @@ export class LeaveReviewComponent implements OnInit, OnDestroy {
     const gName = norm(`${r.firstName || ''} ${r.lastName || ''}`);
     const dName = norm(this.draftName());
     if (!gName || !dName || gName !== dName) return false;
+    // Recency gate (Dec 23, 2026): the candidate must have been
+    // published at or after this watch started (one minute of clock
+    // grace). Without it, an older review under the same name, or a
+    // different person with the same name, matched on the first poll
+    // and was presented as this order's review. A name match is a
+    // likely match only, never proof a specific order was reviewed.
+    const publishedAt = r.createdAt ? Date.parse(r.createdAt) : NaN;
+    if (!Number.isNaN(publishedAt) && this.watchStartedAt && publishedAt < this.watchStartedAt - 60000) return false;
     const dText = norm(this.draftText());
     // Direct-to-Google flow: the review was written entirely on Google, so
     // the author's name is the only identity signal available for the

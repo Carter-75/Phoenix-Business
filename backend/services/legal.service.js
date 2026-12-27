@@ -40,6 +40,7 @@ ${commitmentText}
 3. Automatic Renewal & Statutory Notice Window (Wis. Stat. § 134.49 Compliance)
 To prevent disruption of mission-critical business websites, subscriptions automatically renew for successive twelve (12) month periods upon expiration of the initial term.
 In compliance with Wisconsin business contract standards (Wis. Stat. § 134.49(3) & (4)), Phoenix Websites AI delivers written statutory reminder notifications via electronic mail to the client's registered email address between fifteen (15) and sixty (60) days prior to the non-renewal notice deadline. To decline renewal, the client must submit notice of non-renewal at least thirty (30) days prior to the annual expiration date via the authenticated client portal or by emailing hello@phoenixwebsites.ai. Upon timely non-renewal, all services remain 100% active through the final day of the current term, terminating automatically with zero ($0) early-termination liquidated damages or cancellation penalties.
+Late Notice of Non-Renewal: If notice of non-renewal is submitted later than thirty (30) days prior to the annual expiration date, later notice also adds a charge of 50% of the next 12-month term.
 
 4. Early Termination & Stipulated Liquidated Damages (Wassenaar v. Panos Standard)
 In the event of an early termination of the 12-month commitment initiated by the client prior to the standard notice window, the client shall be responsible for early-termination liquidated damages equal to 50% of the remaining monthly retainer fees through the end of the current commitment term.
@@ -72,6 +73,9 @@ ${clientCommunicationPolicy(12)}
 
 13. Group Buys and Event Emails
 Phoenix Websites AI occasionally runs group buys: a small number of customers join to unlock a group discount, and nobody is charged unless the group reaches its stated size by its stated deadline, exactly as described on the group buy page at the time of joining. A group buy sells a discount only; it does not include a website by itself. By creating an account and accepting these Terms, you agree to receive occasional group buy and event announcement emails from us. You may stop those announcement emails at any time by replying to any announcement with the word UNSUBSCRIBE, or by using the unsubscribe link included in every announcement email. Unsubscribing stops announcement emails only; transactional emails about your orders, account, and this policy will still be sent.
+
+14. Your Google Business Profile
+Your Google Business Profile is yours: you own it, you control it, and you stay in charge of it, including your business details, hours, and photos. Where your website shows Google reviews, those reviews come from your Google Business Profile. Phoenix Websites AI sets up everything on the website side, including connecting your website to your profile so your reviews can appear on your site. Google requires the business owner to verify the profile before it goes public, and Google only allows the business owner to complete that verification (usually a short video recorded on the owner's phone at the business). Because of Google's rule, completing verification is your responsibility; Phoenix Websites AI cannot complete it for you. A step by step verification guide is included in the emails you receive from us. Once your profile is verified, your Google reviews appear on your website automatically. Until then, the Google reviews section of your website stays in an under construction state. An unverified profile does not affect the rest of your website or any other part of your service.
         `,
         PRIVACY_POLICY: `
 PRIVACY POLICY
@@ -247,6 +251,9 @@ module.exports = {
     getDynamicPolicies,
     // Canonical account terms version. Bump when the Terms change in a
     // way account holders must re-accept. 2026.6 added section 13
-    // (Group Buys and Event Emails).
-    ACCOUNT_TERMS_VERSION: '2026.6'
+    // (Group Buys and Event Emails). 2026.7 added the late
+    // non-renewal charge in section 3 (later notice adds 50% of the
+    // next 12-month term). 2026.8 added section 14 (Your Google
+    // Business Profile).
+    ACCOUNT_TERMS_VERSION: '2026.8'
 };
