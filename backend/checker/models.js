@@ -24,6 +24,10 @@ const CheckSchema = new mongoose.Schema({
   screenshot: { type: String, default: null },
   report: { type: Object, default: null },
   requesterIp: { type: String, default: null },
+  // Why the visitor said they ran the check, from the one-tap question
+  // on the wait screen (Dec 27, 2026). One of the fixed keys in
+  // routes/checks.js, or null when they never answered.
+  intent: { type: String, default: null },
   startedAt: { type: Date, default: null },
   completedAt: { type: Date, default: null }
 }, { timestamps: true });
@@ -38,6 +42,7 @@ const LeadSchema = new mongoose.Schema({
   score: { type: Number, default: null },
   topLeaks: { type: Array, default: [] },
   checkId: { type: mongoose.Schema.Types.ObjectId, ref: 'Check', default: null },
+  intent: { type: String, default: null },
   source: { type: String, default: 'website-checker' },
   marketingOptIn: { type: Boolean, default: true },
   reportSentAt: { type: Date, default: null },

@@ -13,6 +13,16 @@ const STAGES = [
   'Checking local presence'
 ];
 
+// The one-tap question asked during the wait (added Dec 27, 2026 from
+// the behavior research: ask after the visitor has committed, not on
+// landing). Keys are what the backend stores; labels are what shows.
+const INTENT_OPTIONS = [
+  { key: 'not-enough-customers', label: 'Not enough calls or customers' },
+  { key: 'looks-outdated', label: 'My site looks outdated' },
+  { key: 'just-curious', label: 'Just curious how it scores' },
+  { key: 'thinking-new-site', label: 'Thinking about a new website' }
+];
+
 // The Website Checker, native to the main site (moved in Dec 26, 2026;
 // before that it lived on its own subdomain). The flow and copy are the
 // checker's own: one score, the top problems, the phone screenshot, and
@@ -22,7 +32,7 @@ const STAGES = [
   standalone: true,
   imports: [FormsModule],
   template: `
-  <main class="min-h-screen bg-[#020205] text-white pt-40 pb-32 px-6 sm:px-12 lg:px-24">
+  <main class="min-h-screen bg-[#020205] text-white pt-28 sm:pt-36 pb-32 px-6 sm:px-12 lg:px-24">
     <div class="max-w-3xl mx-auto">
       @if (phase() === 'form' || phase() === 'error') {
         <section class="text-center">
@@ -31,19 +41,21 @@ const STAGES = [
             <span class="text-orange-600 font-black uppercase tracking-[0.4em] text-xs">The Free Website Audit</span>
             <div class="w-12 h-[1px] bg-orange-600"></div>
           </div>
-          <h1 class="text-4xl sm:text-6xl font-black uppercase tracking-tight leading-tight">How good is your website, <span class="text-[#FF4D00]">really?</span></h1>
+          <h1 class="text-4xl sm:text-6xl font-black uppercase tracking-tight leading-tight">Get your free website <span class="text-[#FF4D00]">audit</span></h1>
           <p class="mt-6 text-white/70 text-base sm:text-lg leading-relaxed max-w-xl mx-auto">
-            Paste your website address. In about 30 seconds you get one honest score, the biggest
-            problems costing you customers, and a photo of what your customers see on their phones.
+            Your website could be costing you customers, and you might not even know it. Paste your
+            website address and find out what is holding your site back: one honest score, the biggest
+            problems, and a photo of what your customers see on their phones, in about 30 seconds.
           </p>
           <div class="max-w-xl mx-auto text-left mt-10">
             <label for="siteUrl" class="block text-sm font-semibold mb-2">Your website address <span class="text-[#FF4D00]" aria-hidden="true">*</span></label>
           </div>
           <form (ngSubmit)="run()" novalidate class="mt-3 flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
-            <input id="siteUrl" type="text" name="siteUrl" [(ngModel)]="siteUrl" required
+            <input id="siteUrl" type="url" name="siteUrl" [(ngModel)]="siteUrl" required
                    placeholder="yourbusiness.com"
                    class="flex-1 rounded-full bg-white/5 border border-white/15 px-5 py-4 text-base placeholder:text-zinc-500 focus:outline-none focus:border-[#FF4D00]"
-                   autocomplete="url" inputmode="url" />
+                   autocomplete="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"
+                   (paste)="onPaste()" />
             <button type="submit"
                     class="rounded-full bg-[#FF4D00] hover:bg-[#EA580C] transition-colors px-7 py-4 font-bold text-white whitespace-nowrap">
               Check my website
@@ -56,6 +68,7 @@ const STAGES = [
             <p class="mt-5 text-[#DC2626] font-semibold">{{ errorMsg() }}</p>
           }
           <p class="mt-6 text-sm text-zinc-400">Free. No sign-up to see your score.</p>
+          <p class="mt-3 text-sm text-zinc-400">No website, just a Facebook page? <a href="/#audit" class="underline underline-offset-4 hover:text-white">Request a free audit instead</a>.</p>
         </section>
       }
 
@@ -69,6 +82,24 @@ const STAGES = [
               <span class="h-2 w-10 rounded-full" [class]="i <= stageIdx() ? 'bg-[#FF4D00]' : 'bg-white/10'"></span>
             }
           </div>
+          @if (elapsed() >= 50) {
+            <p class="text-zinc-400 mt-6">Still working. Some sites take a little longer, and your score is next.</p>
+          }
+          @if (!intentAnswer()) {
+            <div class="mt-12 max-w-xl mx-auto">
+              <p class="font-bold">While you wait, one tap: what made you check your site today?</p>
+              <div class="mt-4 grid gap-2 text-left">
+                @for (opt of intentOptions; track opt.key) {
+                  <button type="button" (click)="answerIntent(opt.key)"
+                          class="rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold hover:border-[#FF4D00] transition-colors">
+                    {{ opt.label }}
+                  </button>
+                }
+              </div>
+            </div>
+          } @else {
+            <p class="text-zinc-400 mt-12 text-sm">Thanks, noted. Your score is on its way.</p>
+          }
         </section>
       }
 
@@ -192,11 +223,15 @@ export class AuditComponent implements OnInit, OnDestroy {
   submitting = signal(false);
   checkedUrl = signal('');
   formError = signal('');
+  elapsed = signal(0);
+  intentAnswer = signal('');
+  readonly intentOptions = INTENT_OPTIONS;
 
   siteUrl = '';
   email = '';
 
   private checkId: string | null = null;
+  private pendingIntent: string | null = null;
   private pollTimer: ReturnType<typeof setInterval> | null = null;
   private stageTimer: ReturnType<typeof setInterval> | null = null;
   private pollCount = 0;
@@ -233,14 +268,24 @@ export class AuditComponent implements OnInit, OnDestroy {
     this.errorMsg.set('');
     this.phase.set('running');
     this.stageIdx.set(0);
+    this.elapsed.set(0);
+    this.intentAnswer.set('');
+    this.pendingIntent = null;
     this.pollCount = 0;
+    // Stage pacing follows real elapsed time (research, Dec 27, 2026):
+    // the old 4-second steps maxed the bar out at 12 seconds while real
+    // checks run 30 to 90, which reads as stuck. Thresholds now spread
+    // across the honest wait.
     this.stageTimer = setInterval(() => {
-      this.stageIdx.update(i => Math.min(i + 1, STAGES.length - 1));
-    }, 4000);
+      const e = this.elapsed() + 1;
+      this.elapsed.set(e);
+      this.stageIdx.set(e < 10 ? 0 : e < 25 ? 1 : e < 45 ? 2 : 3);
+    }, 1000);
 
     this.api.startCheck(url).subscribe({
       next: (res) => {
         this.checkId = res.id;
+        if (this.pendingIntent) { this.sendIntent(this.pendingIntent); this.pendingIntent = null; }
         this.pollTimer = setInterval(() => this.pollOnce(), 2500);
         this.pollOnce();
       },
@@ -301,10 +346,36 @@ export class AuditComponent implements OnInit, OnDestroy {
   reset(): void {
     this.stopTimers();
     this.checkId = null;
+    this.pendingIntent = null;
     this.result.set(null);
     this.siteUrl = '';
     this.email = '';
+    this.elapsed.set(0);
+    this.intentAnswer.set('');
     this.phase.set('form');
+  }
+
+  onPaste(): void {
+    // A paste is a ready answer: once the field holds a plausible
+    // address, start the check without making them tap again.
+    setTimeout(() => {
+      const url = this.siteUrl.trim();
+      if (url && url.includes('.') && this.phase() !== 'running') this.run();
+    }, 0);
+  }
+
+  answerIntent(key: string): void {
+    if (this.intentAnswer()) return;
+    this.intentAnswer.set(key);
+    if (this.checkId) this.sendIntent(key);
+    else this.pendingIntent = key;
+  }
+
+  private sendIntent(key: string): void {
+    if (!this.checkId) return;
+    this.api.saveIntent(this.checkId, key).subscribe({
+      error: () => { /* the answer is a bonus; never block the check on it */ }
+    });
   }
 
   leakHeading(): string {

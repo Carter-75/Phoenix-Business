@@ -24,6 +24,19 @@ const reportLimiter = rateLimit({
   message: { error: 'Too many report requests. Give it a few minutes and try again.' }
 });
 
+const intentLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Too many answers. Give it a few minutes and try again.' }
+});
+
+// The wait-screen question's fixed answers (Dec 27, 2026). Anything
+// outside this set is rejected, so the stored value is always one of
+// the four the page offered.
+const INTENT_KEYS = ['not-enough-customers', 'looks-outdated', 'just-curious', 'thinking-new-site'];
+
 // POST /api/checks { url } -> { id, status }
 router.post('/', startLimiter, async (req, res) => {
   let parsed;
@@ -71,6 +84,28 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+// POST /api/checks/:id/intent { intent } -> stores the visitor's
+// one-tap answer to "what made you check your site today?" from the
+// wait screen. First answer wins; later posts are accepted but do not
+// overwrite, so an accidental second tap cannot rewrite the data.
+router.post('/:id/intent', intentLimiter, async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ error: 'That check was not found.' });
+  const intent = String((req.body && req.body.intent) || '');
+  if (!INTENT_KEYS.includes(intent)) return res.status(400).json({ error: 'That answer is not one of the choices.' });
+  try {
+    const check = await Check.findById(req.params.id);
+    if (!check) return res.status(404).json({ error: 'That check was not found.' });
+    if (!check.intent) {
+      check.intent = intent;
+      await check.save();
+    }
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error('[checks] intent failed:', err.message);
+    return res.status(503).json({ error: 'That answer could not be saved just now.' });
+  }
+});
+
 // POST /api/checks/:id/report { email } -> sends the full report by
 // email, stores the lead, and joins the address to the marketing list
 // (disclosed at the form). An address that already unsubscribed stays
@@ -105,6 +140,7 @@ router.post('/:id/report', reportLimiter, async (req, res) => {
       score: check.score,
       topLeaks: check.topLeaks,
       checkId: check._id,
+      intent: check.intent || null,
       marketingOptIn: !stillUnsubscribed
     });
 

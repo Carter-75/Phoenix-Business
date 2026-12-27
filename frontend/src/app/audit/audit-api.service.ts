@@ -38,4 +38,8 @@ export class AuditApiService {
   requestReport(id: string, email: string): Observable<{ ok: boolean }> {
     return this.http.post<{ ok: boolean }>(`/api/checks/${id}/report`, { email });
   }
+
+  saveIntent(id: string, intent: string): Observable<{ ok: boolean }> {
+    return this.http.post<{ ok: boolean }>(`/api/checks/${id}/intent`, { intent });
+  }
 }

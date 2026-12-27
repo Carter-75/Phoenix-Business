@@ -162,6 +162,13 @@ async function sendReportEmail({ to, url, report, screenshot }) {
 // notification (an email to the Phoenix inbox with the lead's details),
 // so the checker lead lands in the Phoenix Mail flow the same way an
 // audit request does and the email watch picks it up as a real lead.
+const INTENT_LABELS = {
+  'not-enough-customers': 'Not enough calls or customers',
+  'looks-outdated': 'My site looks outdated',
+  'just-curious': 'Just curious how it scores',
+  'thinking-new-site': 'Thinking about a new website'
+};
+
 async function sendLeadNotification({ lead, report }) {
   const to = process.env.LEAD_NOTIFY_EMAIL || 'hello@phoenixwebsites.ai';
   const leaks = (lead.topLeaks || []).map((l, i) => `${i + 1}. ${l.title}`).join('\n');
@@ -169,6 +176,7 @@ async function sendLeadNotification({ lead, report }) {
     `Email: ${lead.email}`,
     `Website: ${lead.website}`,
     `Website Score: ${lead.score} / 100`,
+    `Why they checked: ${lead.intent ? (INTENT_LABELS[lead.intent] || lead.intent) : '(no answer)'}`,
     `Top leaks:`,
     leaks || '(none)',
     `Marketing list: joined (disclosed at the form)`,
