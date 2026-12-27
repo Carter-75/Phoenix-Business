@@ -40,6 +40,14 @@ export const routes: Routes = [
     loadComponent: () => import('./audit/audit.component').then(m => m.AuditComponent)
   },
   {
+    path: 'dreams',
+    loadComponent: () => import('./dreams/dreams.component').then(m => m.DreamsComponent)
+  },
+  {
+    path: 'dreams/privacy',
+    loadComponent: () => import('./dreams/dreams-privacy.component').then(m => m.DreamsPrivacyComponent)
+  },
+  {
     path: 'portfolio',
     loadComponent: () => import('./portfolio/portfolio.component').then(m => m.PortfolioComponent)
   },

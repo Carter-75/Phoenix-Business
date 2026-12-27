@@ -123,6 +123,12 @@
        views only (no cookies, no personal data). -->
   <script defer src="/_vercel/insights/script.js"></script>
 
+  <!-- Google Identity Services: renders the Google sign in button on
+       the Dream Chat page (/dreams) for Dream Chat accounts. Loaded
+       site wide because this file is the shell for every route; the
+       button itself is only rendered on /dreams. -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
   <!-- Non-blocking Icon Stylesheet -->
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>

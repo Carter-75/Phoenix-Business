@@ -401,6 +401,18 @@ app.use('/checks', checkerDbGate, checkerChecksRouter);
 app.use('/api', checkerDbGate, checkerIndexRouter);
 app.use('/', checkerDbGate, checkerIndexRouter);
 
+// Dream Chat (moved into this project from its own app on
+// Dec 26, 2026). Its engine, models, and routes live under ./dreams
+// on a dedicated connection to the dream-chat database, gated by
+// dreamsDbGate so only its account paths wait on that database.
+// Everything lives under /api/dreams so it can never collide with
+// the main site's own /api/auth accounts. Mounted ahead of the
+// feature routes for the same reason as the checker.
+const { dreamsDbGate } = require('./dreams/gate');
+const dreamsRouter = require('./dreams/routes/index');
+app.use('/api/dreams', dreamsDbGate, dreamsRouter);
+app.use('/dreams', dreamsDbGate, dreamsRouter);
+
 // Mount routes
 const featureRoutes = [
   { path: '/auth', router: authRouter },

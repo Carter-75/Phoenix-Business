@@ -448,6 +448,75 @@ const routes = [
     }
   },
   {
+    path: '/dreams',
+    title: 'Dream Chat: ask about dreams, lucid dreaming, and the Gateway Process | Phoenix Websites AI',
+    description: 'A free dream chat with no sign up. Interpret dreams, learn lucid dreaming, and explore sleep paralysis, Mall World, and the Gateway Process, with sources labeled.',
+    canonicalUrl: 'https://phoenixwebsites.ai/dreams',
+    heading: 'Dream Chat',
+    content: `
+      <article class="service-detail">
+        <h1>Dream Chat: ask about dreams, lucid dreaming, and the Gateway Process</h1>
+        <p>Dream Chat is a free website where anyone can chat with an AI dream guide. No sign up is required. Describe a dream and get an interpretation, learn lucid dreaming step by step, or explore sleep paralysis, Mall World, the Gateway Process, dreams within dreams, stones and crystals for dreaming, reincarnation research, and more. Answers come from a labeled library of documented research, videos, firsthand accounts, and traditions, kept separate so you always know what kind of claim you are hearing.</p>
+        <h2>What you can ask</h2>
+        <ul>
+          <li>Interpret my dream: what did it mean?</li>
+          <li>How do I lucid dream? (reality checks, wake back to bed, SSILD, MILD)</li>
+          <li>What is sleep paralysis, and who is the Hat Man?</li>
+          <li>What is Mall World?</li>
+          <li>What is the Gateway Process and the Gateway Tapes?</li>
+          <li>What stone or crystal is used for lucid dreaming or dream recall?</li>
+          <li>Do children remember past lives? What did Ian Stevenson find?</li>
+          <li>Can anxiety medication affect my dreams?</li>
+        </ul>
+        <h2>Frequently asked questions</h2>
+        <p><strong>What is Dream Chat?</strong> A free website where you chat with an AI dream guide. It interprets dreams, teaches lucid dreaming, and explains sleep paralysis, Mall World, and the Gateway Process, with sources labeled.</p>
+        <p><strong>Is it free? Do I need an account?</strong> Chatting is free and no account is needed. You can optionally sign in with Google or an email and password to save your conversations, and rename, archive, or delete them later.</p>
+        <p><strong>What is Mall World?</strong> A shared dream setting many people independently report: an endless mall that dreamers revisit across many nights.</p>
+        <p><strong>What is the Gateway Process?</strong> A consciousness training system from the Monroe Institute using Hemi-Sync audio and Focus levels, studied in a declassified CIA document.</p>
+        <p><strong>What is sleep paralysis?</strong> Waking while the body's REM paralysis is still on, often with a sensed presence or figures like the Hat Man. Cultures worldwide have folklore for it.</p>
+        <p><a href="/dreams/privacy">Dream Chat privacy policy</a></p>
+      </article>
+    `,
+    schema: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Dream Chat",
+          "url": "https://phoenixwebsites.ai/dreams",
+          "description": "A free website where anyone can chat with an AI guide about dreams, lucid dreaming, sleep paralysis, Mall World, and the Gateway Process, with sources labeled."
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Dream Chat",
+          "url": "https://phoenixwebsites.ai/dreams",
+          "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "Any",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "What is Dream Chat?", "acceptedAnswer": { "@type": "Answer", "text": "Dream Chat is a free website where you chat with an AI dream guide. It interprets dreams, teaches lucid dreaming, and explains sleep paralysis, Mall World, and the Gateway Process. Answers come from a labeled knowledge base of documented research, videos, firsthand accounts, and traditions." } },
+            { "@type": "Question", "name": "Is Dream Chat free? Do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, chatting is free and no account is needed. You can optionally sign in with Google or an email and password to save your conversations, and rename, archive, or delete them later." } },
+            { "@type": "Question", "name": "Can Dream Chat interpret my dream?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Describe your dream and the guide explores its symbols, feelings, and transformations from a few angles, treating meanings as possibilities, not certainties, and drawing on documented interpretation practice and firsthand accounts." } },
+            { "@type": "Question", "name": "What is Mall World?", "acceptedAnswer": { "@type": "Answer", "text": "Mall World is a shared dream setting many people independently report: an endless mall with shops, food courts, and back rooms that dreamers revisit across many nights. Dream Chat explains the reports and the competing explanations." } },
+            { "@type": "Question", "name": "What is the Gateway Process?", "acceptedAnswer": { "@type": "Answer", "text": "The Gateway Process is a meditation and consciousness training system from the Monroe Institute, studied in a declassified CIA document. It uses Hemi-Sync audio and Focus levels. Dream Chat separates the documented material from later claims." } },
+            { "@type": "Question", "name": "What is sleep paralysis?", "acceptedAnswer": { "@type": "Answer", "text": "Sleep paralysis is waking up while the body's REM sleep paralysis is still on: you cannot move, and many people sense a presence or see figures such as the Hat Man. Cultures worldwide have folklore for it. Dream Chat explains the science, the folklore, and how people enter or escape it." } }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    path: '/dreams/privacy',
+    title: 'Dream Chat Privacy Policy | Phoenix Websites AI',
+    description: 'What Dream Chat keeps and why: guest chat stores nothing, accounts are just an email, and saved conversations stay private to your account.',
+    canonicalUrl: 'https://phoenixwebsites.ai/dreams/privacy',
+    heading: 'Dream Chat Privacy Policy',
+    content: `<h1>Privacy Policy</h1><p>Dream Chat is a free website for asking questions about dreams and sleep. Guest chat stores no account details; accounts are just an email, and saved conversations are private to your account.</p>`
+  },
+  {
     path: '/services/automation',
     title: 'Business Process Automation Services | Phoenix Websites AI',
     description: 'Streamline customer intake, lead notifications, SMS alerts, and CRM integrations with custom workflow automation from Phoenix Websites AI.',

@@ -100,12 +100,13 @@ import { SeoService } from '../services/seo.service';
           <article class="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
             <h3 class="text-lg font-bold">Dream Chat</h3>
             <p class="text-zinc-400 text-sm leading-relaxed mt-2">
-              A public, no-login AI chat product at dreamchat.fyi, grounded in a source-labeled
+              A public, no-login AI chat product grounded in a source-labeled
               knowledge base with keyword retrieval over chunked content, so answers cite
-              documented research instead of free generation. Rate limited and shipped as an
-              installable PWA.
+              documented research instead of free generation. Rate limited, with optional
+              accounts that save conversations. It started on its own domain and now runs
+              natively on this site.
             </p>
-            <a href="https://dreamchat.fyi" target="_blank" rel="noopener" class="inline-block mt-3 text-sm font-bold text-[#FF4D00] hover:text-[#EA580C] transition-colors">dreamchat.fyi</a>
+            <a routerLink="/dreams" class="inline-block mt-3 text-sm font-bold text-[#FF4D00] hover:text-[#EA580C] transition-colors">Open Dream Chat</a>
           </article>
           <article class="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
             <h3 class="text-lg font-bold">Wild Rise Sourdough</h3>
@@ -185,6 +186,7 @@ import { SeoService } from '../services/seo.service';
         <div class="mt-6 flex flex-wrap justify-center gap-3">
           <a routerLink="/services" class="rounded-full bg-[#FF4D00] hover:bg-[#EA580C] transition-colors px-7 py-4 font-bold text-white">See the website packages</a>
           <a routerLink="/audit" class="rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/60 px-7 py-4 font-bold transition-colors">Run the free audit</a>
+          <a href="https://carter-portfolio.fyi" target="_blank" rel="noopener" class="rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/60 px-7 py-4 font-bold transition-colors">Check out more projects on my portfolio</a>
         </div>
       </section>
 
