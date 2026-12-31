@@ -206,7 +206,7 @@ import { SeoService } from '../services/seo.service';
               <p class="text-slate-400 text-sm leading-relaxed mb-8">Until the first reviews land, judge us by the protections in writing instead: a written agreement on every project, a refund if we completely fail to deliver the core service you bought, a monthly rate that never increases while your plan stays active, and a 30-day trial before monthly billing starts.</p>
               <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <a routerLink="/services" class="btn-fire press-spring">See Packages and Prices</a>
-                <a routerLink="/" fragment="audit" class="btn-ghost press-spring">Free Website Audit</a>
+                <a routerLink="/" fragment="audit-form" class="btn-ghost press-spring">Free Website Audit</a>
                 <a *ngIf="googleInfo()?.reviewUrl" [href]="googleInfo()!.reviewUrl" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-white hover:bg-slate-200 text-slate-900 transition-all rounded-full text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2"><i class="fa-brands fa-google"></i> {{ (googleInfo()?.count ?? 0) === 0 ? 'Be the first to review us on Google' : 'Rate on Google' }}</a>
               </div>
             </div>

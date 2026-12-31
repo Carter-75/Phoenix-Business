@@ -35,7 +35,7 @@ import { SeoService } from '../services/seo.service';
             Stop losing leads to slow follow-up, and hours to copy-paste work. We connect your website, email, SMS alerts, and internal systems so the information moves on its own, and a person only touches it when a person should.
           </p>
           <div class="flex flex-wrap gap-4 sm:gap-6 pt-4">
-            <a routerLink="/" fragment="audit" class="btn-fire press-spring">
+            <a routerLink="/" fragment="audit-form" class="btn-fire press-spring">
               Request Automation Review
             </a>
             <a routerLink="/services" class="btn-ghost press-spring">
@@ -160,7 +160,7 @@ import { SeoService } from '../services/seo.service';
             <p class="text-sm text-white/70 leading-relaxed mb-6">
               Standard lead capture and routing automations are included in our managed website plans. Standalone automation projects and custom API integrations are quoted transparently based on the specific services being connected and data complexity.
             </p>
-            <a routerLink="/" fragment="audit" class="btn-fire press-spring">
+            <a routerLink="/" fragment="audit-form" class="btn-fire press-spring">
               Request An Automation Quote
             </a>
           </div>

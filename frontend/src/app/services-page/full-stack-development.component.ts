@@ -40,7 +40,7 @@ import { ProjectConfiguratorComponent } from '../shared/components/configurator/
             <a href="#configurator" class="btn-fire press-spring">
               Configure Web App
             </a>
-            <a routerLink="/" fragment="audit" class="btn-ghost press-spring">
+            <a routerLink="/" fragment="audit-form" class="btn-ghost press-spring">
               Request Technical Review
             </a>
           </div>

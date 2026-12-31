@@ -40,7 +40,7 @@ import { VoiceCallService } from '../services/voice-call.service';
               <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
               Test Live Web Call Demo
             </button>
-            <a routerLink="/" fragment="audit" class="btn-ghost press-spring">
+            <a routerLink="/" fragment="audit-form" class="btn-ghost press-spring">
               Request AI Solution Quote
             </a>
           </div>
@@ -158,7 +158,7 @@ import { VoiceCallService } from '../services/voice-call.service';
               <a routerLink="/services" class="btn-fire press-spring">
                 See Website Packages
               </a>
-              <a routerLink="/" fragment="audit" class="btn-ghost press-spring">
+              <a routerLink="/" fragment="audit-form" class="btn-ghost press-spring">
                 Request Custom AI Scope
               </a>
             </div>

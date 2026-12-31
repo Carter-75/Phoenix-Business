@@ -32,7 +32,7 @@ const INTENT_OPTIONS = [
   standalone: true,
   imports: [FormsModule],
   template: `
-  <main class="min-h-screen bg-[#020205] text-white pt-28 sm:pt-36 pb-32 px-6 sm:px-12 lg:px-24">
+  <main class="min-h-screen bg-[#020205] text-white pt-20 sm:pt-36 pb-32 px-6 sm:px-12 lg:px-24">
     <div class="max-w-3xl mx-auto">
       @if (phase() === 'form' || phase() === 'error') {
         <section class="text-center">
@@ -47,7 +47,7 @@ const INTENT_OPTIONS = [
             website address and find out what is holding your site back: one honest score, the biggest
             problems, and a photo of what your customers see on their phones, in about 30 seconds.
           </p>
-          <div class="max-w-xl mx-auto text-left mt-10">
+          <div class="max-w-xl mx-auto text-left mt-8">
             <label for="siteUrl" class="block text-sm font-semibold mb-2">Your website address <span class="text-[#FF4D00]" aria-hidden="true">*</span></label>
           </div>
           <form (ngSubmit)="run()" novalidate class="mt-3 flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
@@ -58,7 +58,7 @@ const INTENT_OPTIONS = [
                    (paste)="onPaste()" />
             <button type="submit"
                     class="rounded-full bg-[#FF4D00] hover:bg-[#EA580C] transition-colors px-7 py-4 font-bold text-white whitespace-nowrap">
-              Check my website
+              Get My Free Audit
             </button>
           </form>
           @if (formError()) {
@@ -67,8 +67,8 @@ const INTENT_OPTIONS = [
           @if (phase() === 'error') {
             <p class="mt-5 text-[#DC2626] font-semibold">{{ errorMsg() }}</p>
           }
-          <p class="mt-6 text-sm text-zinc-400">Free. No sign-up to see your score.</p>
-          <p class="mt-3 text-sm text-zinc-400">No website, just a Facebook page? <a href="/#audit" class="underline underline-offset-4 hover:text-white">Request a free audit instead</a>.</p>
+          <p class="mt-6 text-sm text-zinc-400">Your score and the biggest problems costing you customers appear right here in about 30 seconds. Free, and no purchase required.</p>
+          <p class="mt-3 text-sm text-zinc-400">No website, just a Facebook page? <a href="/#audit-form" class="underline underline-offset-4 hover:text-white">Request a free audit instead</a>.</p>
           @if (proofCount() > 0) {
             <div class="mt-10 max-w-xl mx-auto">
               <p class="text-sm text-zinc-300"><span class="text-[#FF4D00]">{{ starsFor(proofAverage()) }}</span> {{ proofAverage() }} average from {{ proofCount() }} review{{ proofCount() === 1 ? '' : 's' }}</p>
@@ -216,7 +216,7 @@ const INTENT_OPTIONS = [
       }
 
       <p class="text-center text-sm text-zinc-400 mt-16">
-        Rather hand it over? <a href="/#audit" class="underline underline-offset-4 hover:text-white">Request a free audit instead</a>.
+        Rather hand it over? <a href="/#audit-form" class="underline underline-offset-4 hover:text-white">Request a free audit instead</a>.
       </p>
     </div>
   </main>

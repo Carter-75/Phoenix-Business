@@ -35,7 +35,7 @@ import { SeoService } from '../services/seo.service';
             You hire Phoenix Websites AI to handle your entire web project from architecture to launch. We build custom, fast web applications, not bloated DIY website builder templates.
           </p>
           <div class="flex flex-wrap gap-4 sm:gap-6 pt-4">
-            <a routerLink="/" fragment="audit" class="btn-fire press-spring">
+            <a routerLink="/" fragment="audit-form" class="btn-fire press-spring">
               Request Free Website Audit
             </a>
             <a routerLink="/services" class="btn-ghost press-spring">
@@ -202,7 +202,7 @@ import { SeoService } from '../services/seo.service';
           <p class="text-base text-white/70 max-w-xl mx-auto mb-8">
             Start with a free review of your current site, or discuss your upcoming project goals directly with Carter.
           </p>
-          <a routerLink="/" fragment="audit" class="btn-fire press-spring">
+          <a routerLink="/" fragment="audit-form" class="btn-fire press-spring">
             Request A Free Website Audit
           </a>
         </section>

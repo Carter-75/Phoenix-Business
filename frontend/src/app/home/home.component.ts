@@ -61,6 +61,14 @@ export class HomeComponent implements OnInit, OnDestroy {
   ];
 
   ngOnInit() {
+    // Deep links to the audit (the /#audit links on the checker page,
+    // older shared links) arrive as a full page load, where nothing
+    // scrolls for the hash. Honor it here and land on the form itself
+    // (Dec 31, 2026 funnel fix).
+    const hash = window.location.hash;
+    if (hash === '#audit' || hash === '#audit-form') {
+      window.setTimeout(() => this.scrollToAudit(), 350);
+    }
     // The sticky mobile audit/packages bar is fixed to the viewport
     // bottom; this body class gives the footer matching bottom padding
     // on phones so the bar never covers footer content.
@@ -209,7 +217,12 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   scrollToAudit() {
-    document.getElementById('audit')?.scrollIntoView({ behavior: 'smooth' });
+    // Land on the audit form itself, not the top of the audit section
+    // (Dec 31, 2026 funnel fix: visitors were landing on the section
+    // heading, above the checker card and the voice card, and never
+    // reaching the form). The form card carries scroll-mt-24 so it
+    // stops just under the floating nav.
+    document.getElementById('audit-form')?.scrollIntoView({ behavior: 'smooth' });
   }
 
 }

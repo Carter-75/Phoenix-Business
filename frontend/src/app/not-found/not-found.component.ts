@@ -19,7 +19,7 @@ import { Meta } from '@angular/platform-browser';
           <a routerLink="/services" class="btn-ghost press-spring">
             View Services
           </a>
-          <a routerLink="/" fragment="audit" class="btn-ghost press-spring">
+          <a routerLink="/" fragment="audit-form" class="btn-ghost press-spring">
             Get a Free Website Audit
           </a>
         </div>

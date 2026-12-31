@@ -118,7 +118,7 @@ import { ScrollRevealDirective } from '../shared/directives/scroll-reveal.direct
             <p class="text-white/50 text-sm leading-relaxed max-w-xl">Phoenix Websites AI is based in La Crosse, Wisconsin and works with businesses anywhere. Email <a href="mailto:hello@phoenixwebsites.ai" class="text-orange-400 underline">hello@phoenixwebsites.ai</a> (put NEW, OUTREACH, or ORDER in the subject line, so your email reaches the right workflow) or call <a href="tel:+17603347874" class="text-orange-400 underline">+1 (760) 334-7874</a>.</p>
           </div>
           <div class="flex flex-col sm:flex-row gap-4 shrink-0">
-            <a routerLink="/" fragment="audit" class="btn-fire press-spring text-center">Free Website Audit</a>
+            <a routerLink="/" fragment="audit-form" class="btn-fire press-spring text-center">Free Website Audit</a>
             <a routerLink="/services" class="btn-ghost press-spring text-center">See Packages and Prices</a>
           </div>
         </div>
