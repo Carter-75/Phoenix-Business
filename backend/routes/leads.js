@@ -17,6 +17,8 @@ const transporter = nodemailer.createTransport({
 });
 
 const Lead = require('../models/Lead');
+const EmailFirstSignup = require('../models/EmailFirstSignup');
+const { createEmailFirstHandler, sendOfferEmail } = require('../services/email-first.service');
 
 /**
  * @route POST /api/leads/capture
@@ -54,6 +56,28 @@ router.post('/game-launch', rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, stan
     if (!ok) return res.status(503).json({ error: 'The list is unavailable right now. Please try again.' });
     res.json({ ok: true });
 });
+/**
+ * @route POST /api/leads/email-first
+ * @desc Email-first capture (Jan 1, 2027): an email address only,
+ * from the homepage hero block or the /audit page block. Saves an
+ * EmailFirstSignup (source 'home' or 'audit', so the daily funnel
+ * loop counts these apart from audit leads), joins the address to
+ * the marketing list under source 'email-first-capture', sends the
+ * offer email immediately (free audit plus the welcome discount),
+ * and notifies the owner inbox like the audit form does.
+ */
+router.post('/email-first', rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: 'draft-8', legacyHeaders: false }), createEmailFirstHandler({
+    Signup: EmailFirstSignup,
+    subscribe: email => subscribeToMarketingList(email, 'email-first-capture', null),
+    sendOffer: sendOfferEmail,
+    notifyOwner: data => transporter.sendMail({
+        from: process.env.EMAIL_USER,
+        to: process.env.EMAIL_USER,
+        replyTo: data.email,
+        subject: `New email-first signup (${data.source})`,
+        text: `Email: ${data.email}\nSource: ${data.source}\nReturning signup: ${data.returning ? 'yes' : 'no'}\nThe offer email (free audit plus welcome discount) was sent to them automatically.`
+    })
+}));
 router.get('/requests', ownerOnly, async (req, res) => {
     try { res.json(await Request.find().sort({ createdAt: -1 }).limit(100).lean()); }
     catch { res.status(503).json({ error: 'Cannot load requests.' }); }

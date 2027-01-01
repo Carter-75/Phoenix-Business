@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuditApiService, TeaserResult } from './audit-api.service';
+import { EmailFirstCaptureComponent } from '../shared/email-first-capture/email-first-capture.component';
 import { ConversionService } from '../services/conversion.service';
 import { SeoService } from '../services/seo.service';
 
@@ -30,7 +31,7 @@ const INTENT_OPTIONS = [
 @Component({
   selector: 'app-audit',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, EmailFirstCaptureComponent],
   template: `
   <main class="min-h-screen bg-[#020205] text-white pt-20 sm:pt-36 pb-32 px-6 sm:px-12 lg:px-24">
     <div class="max-w-3xl mx-auto">
@@ -69,6 +70,12 @@ const INTENT_OPTIONS = [
           }
           <p class="mt-6 text-sm text-zinc-400">Your score and the biggest problems costing you customers appear right here in about 30 seconds. Free, and no purchase required.</p>
           <p class="mt-3 text-sm text-zinc-400">No website, just a Facebook page? <a href="/#audit-form" class="underline underline-offset-4 hover:text-white">Request a free audit instead</a>.</p>
+          <!-- Email-first capture (Jan 1, 2027): the parallel door on
+               this page, aimed at visitors with no website to paste
+               into the audit. The audit flow itself is unchanged. -->
+          <div class="mt-10 max-w-xl mx-auto">
+            <app-email-first-capture source="audit" variant="audit"></app-email-first-capture>
+          </div>
           @if (proofCount() > 0) {
             <div class="mt-10 max-w-xl mx-auto">
               <p class="text-sm text-zinc-300"><span class="text-[#FF4D00]">{{ starsFor(proofAverage()) }}</span> {{ proofAverage() }} average from {{ proofCount() }} review{{ proofCount() === 1 ? '' : 's' }}</p>

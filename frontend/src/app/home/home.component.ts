@@ -12,11 +12,12 @@ import { SeoService } from '../services/seo.service';
 import { GroupBuyStripComponent } from '../shared/group-buy-strip/group-buy-strip.component';
 import { LottiePlayerComponent } from '../shared/lottie/lottie-player.component';
 import { DealCardComponent } from '../shared/deal-card/deal-card.component';
+import { EmailFirstCaptureComponent } from '../shared/email-first-capture/email-first-capture.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, CommonModule, ScrollRevealDirective, LightTrackDirective, TiltCardDirective, SafePipe, GroupBuyStripComponent, LottiePlayerComponent, DealCardComponent],
+  imports: [RouterLink, CommonModule, ScrollRevealDirective, LightTrackDirective, TiltCardDirective, SafePipe, GroupBuyStripComponent, LottiePlayerComponent, DealCardComponent, EmailFirstCaptureComponent],
   templateUrl: './home.component.html'
 })
 export class HomeComponent implements OnInit, OnDestroy {

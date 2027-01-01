@@ -3,11 +3,11 @@
   <section class="min-h-screen flex flex-col justify-center section-padding relative overflow-hidden">
     <div class="glow-orb top-[-10%] left-[-10%] w-[800px] h-[800px]"></div>
     <!-- Mobile clearance for the fixed navbar so the eyebrow never slides under it -->
-    <div class="h-16 sm:h-0 shrink-0" aria-hidden="true"></div>
+    <div class="h-12 sm:h-0 shrink-0" aria-hidden="true"></div>
 
     <div class="max-w-[1400px] mx-auto w-full">
-      <header class="mb-12 [container-type:inline-size]">
-        <div class="flex items-center gap-3 sm:gap-4 mb-6 hero-in">
+      <header class="mb-6 sm:mb-12 [container-type:inline-size]">
+        <div class="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6 hero-in">
           <div class="w-8 sm:w-12 h-[1px] bg-orange-600 flex-shrink-0"></div>
           <span class="text-orange-600 font-black uppercase tracking-[0.15em] sm:tracking-[0.35em] text-[10px] sm:text-xs">Phoenix Websites AI</span>
         </div>
@@ -16,7 +16,7 @@
             CUSTOM WEBSITES<br class="sm:hidden"> BUILT FOR<br>
             <span class="text-white/70">YOUR BUSINESS</span>
           </h1>
-          <img src="/hero-logo.webp" alt="Phoenix Websites AI Logo" width="96" height="96" class="w-16 h-16 sm:w-28 sm:h-28 object-contain mb-2 sm:mb-4 opacity-80 hover:opacity-100 transition-opacity duration-700">
+          <img src="/hero-logo.webp" alt="Phoenix Websites AI Logo" width="96" height="96" class="w-10 h-10 sm:w-28 sm:h-28 object-contain mb-2 sm:mb-4 opacity-80 hover:opacity-100 transition-opacity duration-700">
         </div>
       </header>
 
@@ -28,8 +28,17 @@
            button row in the column below. -->
       <div class="sm:hidden mb-10 hero-in hero-in-d1">
         <p class="text-lg font-bold text-white leading-snug">Your website could be costing you customers.</p>
-        <p class="text-sm text-white/60 leading-relaxed mt-2">Get your free website audit: one honest score, the biggest problems holding your site back, and what to fix first. Free, no purchase required.</p>
-        <button (click)="scrollToAudit()" class="btn-fire press-spring w-full mt-4 !py-4 !text-[11px]">Get your free website audit</button>
+        <p class="text-sm text-white/60 leading-relaxed mt-2">One honest score, the biggest problems holding your site back, and what to fix first. Free, no purchase required.</p>
+        <button (click)="scrollToAudit()" class="btn-fire press-spring w-full mt-3 !py-3 !text-[11px]">Get your free website audit</button>
+        <!-- Email-first capture (Jan 1, 2027): the parallel door for
+             visitors who will not fill the audit form on a first
+             visit, including visitors with no website yet. One email
+             field, the offer email goes out immediately. Compact
+             variant so the form stays usable inside the first
+             screen, above the sticky bottom bar. -->
+        <div class="mt-3">
+          <app-email-first-capture source="home" [compact]="true"></app-email-first-capture>
+        </div>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-end">
@@ -48,6 +57,12 @@
             <a routerLink="/services" class="btn-ghost press-spring !px-8 !py-4 !text-[11px]">See Packages and Prices</a>
           </div>
           <app-deal-card></app-deal-card>
+          <!-- Email-first capture, desktop placement (Jan 1, 2027):
+               same block as the mobile first screen, in the hero
+               column under the deal card. -->
+          <div class="hidden sm:block mt-8 max-w-xl">
+            <app-email-first-capture source="home"></app-email-first-capture>
+          </div>
           <p class="mt-8 text-base sm:text-lg italic font-medium text-white/70">Let your business <span class="text-orange-500">soar</span> and your brand <span class="text-orange-500">blaze</span>.</p>
         </div>
 
