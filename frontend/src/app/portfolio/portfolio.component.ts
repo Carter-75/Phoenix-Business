@@ -28,7 +28,7 @@ import { SeoService } from '../services/seo.service';
           for small businesses, and shipping them live.
         </p>
         <p class="mt-4 text-zinc-400 text-sm sm:text-base">
-          B.S. Computer Science, University of Wisconsin-La Crosse, December 2026.
+          Graduated in Computer Science, University of Wisconsin-La Crosse, December 2026.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <a href="https://www.linkedin.com/in/carter-moyer-66993b24a" target="_blank" rel="noopener" class="rounded-full border border-white/15 bg-white/5 hover:border-[#FF4D00]/60 px-6 py-3 text-xs font-black uppercase tracking-widest transition-colors">LinkedIn</a>
@@ -171,7 +171,7 @@ import { SeoService } from '../services/seo.service';
           </div>
         </div>
         <p class="text-zinc-400 text-sm leading-relaxed mt-6">
-          Education: B.S. Computer Science, University of Wisconsin-La Crosse, December 2026.
+          Education: Graduated in Computer Science, University of Wisconsin-La Crosse, December 2026.
           Certification: Microsoft Office Specialist in Excel, Word, and PowerPoint.
         </p>
       </section>
