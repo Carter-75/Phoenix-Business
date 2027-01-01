@@ -9,8 +9,13 @@
 //    least one rewrite source in vercel.json.
 // 2. Every redirect destination in vercel.json that points at a local
 //    path resolves to a real route.
+// 3. No source file still links to a retired location. Added in the
+//    January 2027 gardening pass: when the Website Checker moved onto
+//    the main site (f0cce2d) its old subdomain stayed linked from four
+//    places until a follow-up sweep (597a46d), and the portfolio repo
+//    needed the same fix separately (58c9eaf there).
 // Run with: node scripts/check-routes.mjs
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -63,8 +68,30 @@ for (const redirect of vercel.redirects || []) {
   }
 }
 
+const retiredLocations = ['audit.phoenixwebsites.ai'];
+function scanDir(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      scanDir(full);
+    } else if (/\.(ts|html|js|mjs|json|txt)$/.test(entry.name)) {
+      const text = readFileSync(full, 'utf8');
+      for (const retired of retiredLocations) {
+        if (text.includes(retired)) {
+          console.log(`FAIL  ${full.slice(root.length + 1)} still references retired location ${retired}`);
+          failures++;
+        }
+      }
+    }
+  }
+}
+for (const dir of ['frontend/src', 'frontend/public', 'backend']) {
+  scanDir(join(root, dir));
+}
+
 if (failures === 0) {
-  console.log(`PASS  all ${routes.length} routes have a vercel.json rewrite, and every local redirect destination resolves`);
+  console.log(`PASS  all ${routes.length} routes have a vercel.json rewrite, every local redirect destination resolves, and no source references a retired location`);
 } else {
   console.log(`FAIL  ${failures} route problem(s) found`);
   process.exit(1);
